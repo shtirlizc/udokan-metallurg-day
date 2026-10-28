@@ -38,7 +38,7 @@ const cards = [
 								<span class='resources__hint' aria-hidden='true'>Нажмите, чтобы перевернуть</span>
 							</span>
 							<span class='resources__face resources__face--back'>
-								<span class='resources__title'>{card.front}</span>
+								<span class='resources__title' aria-hidden='true'>{card.front}</span>
 								<span class='resources__back-text'>{card.back}</span>
 							</span>
 						</button>
@@ -50,11 +50,15 @@ const cards = [
 </section>
 
 <script>
-	document.querySelectorAll<HTMLButtonElement>('.resources__card').forEach((card) => {
-		card.addEventListener('click', () => {
-			card.setAttribute('aria-pressed', String(card.getAttribute('aria-pressed') !== 'true'));
+	const initFlipCards = () => {
+		document.querySelectorAll<HTMLButtonElement>('.resources__card:not([data-initialized])').forEach((card) => {
+			card.dataset.initialized = 'true';
+			card.addEventListener('click', () => {
+				card.setAttribute('aria-pressed', String(card.getAttribute('aria-pressed') !== 'true'));
+			});
 		});
-	});
+	};
+	document.addEventListener('astro:page-load', initFlipCards);
 </script>
 
 <style>
@@ -84,7 +88,7 @@ const cards = [
 		flex-direction: column;
 		align-items: center;
 		gap: 16px;
-		margin: 48px -102px;
+		margin: 48px max(-102px, calc((781px - 100vw) / 2 + 20px));
 		text-align: center;
 
 		p {

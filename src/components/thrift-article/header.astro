@@ -6,13 +6,13 @@ import Logo from '../safety-workers-processes/logo.astro';
 	<div class='article-header__logo'>
 		<Logo />
 	</div>
-	<nav class='article-header__nav' aria-label='Навигация по статье'>
+	<nav class='article-header__nav' id='article-nav' aria-label='Навигация по статье'>
 		<a href='#value'>Ценность</a>
 		<a href='#practice'>На деле</a>
 		<a href='#order'>5S</a>
 		<a href='#checklist'>Чек-лист</a>
 	</nav>
-	<button class='article-header__btn' type='button' aria-label='Меню'>
+	<button class='article-header__btn' type='button' aria-label='Меню' aria-controls='article-nav' aria-expanded='false'>
 		<svg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'>
 			<path d='M3 6H21M3 12H21M3 18H21' stroke='#19324B' stroke-width='2' stroke-linecap='round'></path>
 		</svg>
@@ -20,14 +20,21 @@ import Logo from '../safety-workers-processes/logo.astro';
 </header>
 
 <script>
-	const btn = document.querySelector('.article-header__btn');
-	const menu = document.querySelector('.article-header__nav');
-	if (menu && btn) {
-		btn.addEventListener('click', () => menu.classList.toggle('article-header__nav--active'));
-		menu.querySelectorAll('a').forEach((link) => {
-			link.addEventListener('click', () => menu.classList.remove('article-header__nav--active'));
-		});
-	}
+	const initArticleMenu = () => {
+		const btn = document.querySelector<HTMLButtonElement>('.article-header__btn');
+		const menu = document.querySelector<HTMLElement>('.article-header__nav');
+		if (!menu || !btn || btn.dataset.initialized) return;
+		btn.dataset.initialized = 'true';
+		const setOpen = (open: boolean) => {
+			menu.classList.toggle('article-header__nav--active', open);
+			btn.setAttribute('aria-expanded', String(open));
+		};
+		btn.addEventListener('click', () => setOpen(!menu.classList.contains('article-header__nav--active')));
+		menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+		menu.addEventListener('keydown', (event) => event.key === 'Escape' && setOpen(false));
+		btn.addEventListener('keydown', (event) => event.key === 'Escape' && setOpen(false));
+	};
+	document.addEventListener('astro:page-load', initArticleMenu);
 </script>
 
 <style>

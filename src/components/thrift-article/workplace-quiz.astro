@@ -4,19 +4,19 @@ import Placeholder from './placeholder.astro';
 // Hotspot positions are provisional until the workplace illustration arrives.
 const riskPoints = [
 	{
-		title: 'Инструмент лежит не на своём месте.',
+		title: 'Инструмент лежит не на своём месте',
 		text: 'Верно! Нужно убрать инструмент на его место.',
 	},
 	{
-		title: 'Шкаф с оборудованием открыт.',
+		title: 'Шкаф с оборудованием открыт',
 		text: 'Верно! Шкаф нужно закрывать: так инструменты не теряются, а проход остаётся свободным.',
 	},
 	{
-		title: 'На самом удобном месте лежит инструмент, которым пользуются раз в месяц.',
+		title: 'На самом удобном месте лежит инструмент, которым пользуются раз в месяц',
 		text: 'Верно! Сварочный аппарат используется редко, поэтому его удобнее хранить на складе.',
 	},
 	{
-		title: 'Мусор лежит на пути и занимает место.',
+		title: 'Мусор лежит на пути и занимает место',
 		text: 'Верно! Отходы нужно утилизировать.',
 	},
 ];
@@ -65,66 +65,72 @@ const riskPoints = [
 </section>
 
 <script>
-	const map = document.querySelector<HTMLElement>('.risk-map');
-	if (map) {
-		const title = map.querySelector<HTMLElement>('[data-risk-display-title]');
-		const text = map.querySelector<HTMLElement>('[data-risk-display-text]');
-		const placeholder = map.querySelector<HTMLElement>('[data-risk-placeholder]');
-		const scene = map.querySelector<HTMLElement>('.risk-map__scene');
-		const bubble = map.querySelector<HTMLElement>('[data-risk-bubble]');
-		const bubbleTitle = map.querySelector<HTMLElement>('[data-risk-bubble-title]');
-		const bubbleText = map.querySelector<HTMLElement>('[data-risk-bubble-text]');
-		const points = map.querySelectorAll<HTMLButtonElement>('.risk-map__point');
-		const mobile = window.matchMedia('(width < 960px)');
+	const initWorkplaceQuiz = () => {
+		const map = document.querySelector<HTMLElement>('.risk-map');
+		if (map && !map.dataset.initialized) {
+			map.dataset.initialized = 'true';
+			const title = map.querySelector<HTMLElement>('[data-risk-display-title]');
+			const text = map.querySelector<HTMLElement>('[data-risk-display-text]');
+			const placeholder = map.querySelector<HTMLElement>('[data-risk-placeholder]');
+			const scene = map.querySelector<HTMLElement>('.risk-map__scene');
+			const bubble = map.querySelector<HTMLElement>('[data-risk-bubble]');
+			const bubbleTitle = map.querySelector<HTMLElement>('[data-risk-bubble-title]');
+			const bubbleText = map.querySelector<HTMLElement>('[data-risk-bubble-text]');
+			const points = map.querySelectorAll<HTMLButtonElement>('.risk-map__point');
+			const mobile = window.matchMedia('(width < 960px)');
 
-		const setActive = (active: HTMLButtonElement | null) => {
-			points.forEach((item) => {
-				const isActive = item === active;
-				item.classList.toggle('risk-map__point--active', isActive);
-				item.setAttribute('aria-pressed', String(isActive));
+			const setActive = (active: HTMLButtonElement | null) => {
+				points.forEach((item) => {
+					const isActive = item === active;
+					item.classList.toggle('risk-map__point--active', isActive);
+					item.setAttribute('aria-pressed', String(isActive));
+				});
+			};
+
+			const closeBubble = () => {
+				if (!bubble) return;
+				bubble.hidden = true;
+				setActive(null);
+			};
+
+			// on mobile the description appears next to the point, like the characters' speech bubbles
+			const openBubble = (point: HTMLButtonElement) => {
+				if (!bubble || !scene || !bubbleTitle || !bubbleText) return;
+				bubbleTitle.textContent = point.dataset.title ?? '';
+				bubbleText.textContent = point.dataset.text ?? '';
+				bubble.hidden = false;
+				const sceneRect = scene.getBoundingClientRect();
+				const pointRect = point.getBoundingClientRect();
+				const x = pointRect.left + pointRect.width / 2 - sceneRect.left;
+				const y = pointRect.top + pointRect.height / 2 - sceneRect.top;
+				const below = y < sceneRect.height / 2;
+				bubble.classList.toggle('risk-map__bubble--below', below);
+				bubble.style.top = below ? `${y + 26}px` : '';
+				bubble.style.bottom = below ? '' : `${sceneRect.height - y + 26}px`;
+				bubble.style.setProperty('--tail-x', `${x - bubble.offsetLeft}px`);
+			};
+
+			points.forEach((point) => {
+				point.addEventListener('click', (event) => {
+					event.stopPropagation();
+					setActive(point);
+					if (title && text && placeholder) {
+						placeholder.hidden = true;
+						title.textContent = point.dataset.title ?? '';
+						text.textContent = point.dataset.text ?? '';
+					}
+					if (mobile.matches) openBubble(point);
+				});
 			});
-		};
 
-		const closeBubble = () => {
-			if (!bubble) return;
-			bubble.hidden = true;
-			setActive(null);
-		};
-
-		// on mobile the description appears next to the point, like the characters' speech bubbles
-		const openBubble = (point: HTMLButtonElement) => {
-			if (!bubble || !scene || !bubbleTitle || !bubbleText) return;
-			bubbleTitle.textContent = point.dataset.title ?? '';
-			bubbleText.textContent = point.dataset.text ?? '';
-			bubble.hidden = false;
-			const sceneRect = scene.getBoundingClientRect();
-			const pointRect = point.getBoundingClientRect();
-			const x = pointRect.left + pointRect.width / 2 - sceneRect.left;
-			const y = pointRect.top + pointRect.height / 2 - sceneRect.top;
-			const below = y < sceneRect.height / 2;
-			bubble.classList.toggle('risk-map__bubble--below', below);
-			bubble.style.top = below ? `${y + 26}px` : '';
-			bubble.style.bottom = below ? '' : `${sceneRect.height - y + 26}px`;
-			bubble.style.setProperty('--tail-x', `${x - bubble.offsetLeft}px`);
-		};
-
-		points.forEach((point) => {
-			point.addEventListener('click', (event) => {
-				event.stopPropagation();
-				setActive(point);
-				if (title && text && placeholder) {
-					placeholder.hidden = true;
-					title.textContent = point.dataset.title ?? '';
-					text.textContent = point.dataset.text ?? '';
-				}
-				if (mobile.matches) openBubble(point);
-			});
-		});
-
-		map.querySelector('[data-risk-bubble-close]')?.addEventListener('click', closeBubble);
-		document.addEventListener('click', () => bubble && !bubble.hidden && closeBubble());
-		mobile.addEventListener('change', () => bubble && (bubble.hidden = true));
-	}
+			map.querySelector('[data-risk-bubble-close]')?.addEventListener('click', closeBubble);
+			const onDocumentClick = () => bubble && !bubble.hidden && closeBubble();
+			document.addEventListener('click', onDocumentClick);
+			document.addEventListener('astro:before-swap', () => document.removeEventListener('click', onDocumentClick), { once: true });
+			mobile.addEventListener('change', () => bubble && (bubble.hidden = true));
+		}
+	};
+	document.addEventListener('astro:page-load', initWorkplaceQuiz);
 </script>
 
 <style>
@@ -166,6 +172,9 @@ const riskPoints = [
 		h3 {
 			margin: 0 0 20px;
 			font-weight: bold;
+			&:empty {
+				display: none;
+			}
 		}
 
 		p {
