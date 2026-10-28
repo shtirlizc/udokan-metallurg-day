@@ -1,0 +1,243 @@
+---
+import Placeholder from './placeholder.astro';
+
+const cards = [
+	{
+		front: 'Снизили энергопотребление на производстве',
+		back: 'Благодаря оптимизации производственных процессов в прошлом году нам удалось более чем на 20% сократить потребление электроэнергии на одну тонну переработанной руды — до 36,4 кВт·ч, а ещё снизить стоимость отдельного киловатт-часа. Всё это дало прямой экономический эффект почти в 185 млн рублей.',
+	},
+	{
+		front: 'Выпустили в реку Чара около 200 000 мальков',
+		back: 'В рамках программы по выпуску сибирского осетра — вида, занесённого в красный список Международного союза охраны природы. Это часть нашей долгосрочной программы восстановления биоресурсов до 2030 года.',
+	},
+];
+---
+
+<section class='resources'>
+	<div class='resources__inner'>
+		<h2>Рациональное использование ресурсов</h2>
+		<p class='resources__text'>
+			Бережливость и рациональность — важный мостик между Кодексом Удокана, нашими ценностями и концепцией устойчивого развития. Рациональное использование природных ресурсов и минимизация негативных экологических последствий при добыче полезных ископаемых — наши ключевые приоритеты, встроенные в ежедневные производственные процессы.
+		</p>
+		<blockquote class='resources__quote'>
+			<span class='resources__mark' aria-hidden='true'>!</span>
+			<p>Один из пунктов Кодекса фиксирует: «Я действую бережливо, рационально использую ресурсы, ценю время и усилия команды»</p>
+		</blockquote>
+		<p class='resources__text'>
+			На практике это означает, что мы не только бережно расходуем ресурсы и оптимизируем расходы, но и заботимся о сохранении климата и биоразнообразия. А забота о ресурсах компании — это в то же время забота о природе.
+		</p>
+		<p class='resources__fact'>В 2025 году «Удоканская медь» направила более 130 млн рублей на природоохранную деятельность.</p>
+		<ul class='resources__cards'>
+			{
+				cards.map((card) => (
+					<li>
+						<button class='resources__card' type='button' aria-pressed='false'>
+							<span class='resources__face resources__face--front'>
+								<Placeholder />
+								<span class='resources__title'>{card.front}</span>
+								<span class='resources__hint' aria-hidden='true'>Нажмите, чтобы перевернуть</span>
+							</span>
+							<span class='resources__face resources__face--back'>
+								<span class='resources__title'>{card.front}</span>
+								<span class='resources__back-text'>{card.back}</span>
+							</span>
+						</button>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<script>
+	document.querySelectorAll<HTMLButtonElement>('.resources__card').forEach((card) => {
+		card.addEventListener('click', () => {
+			card.setAttribute('aria-pressed', String(card.getAttribute('aria-pressed') !== 'true'));
+		});
+	});
+</script>
+
+<style>
+	.resources {
+		display: flex;
+		justify-content: center;
+		padding: 100px 20px;
+		background: #eaebe8;
+		color: #0a140e;
+	}
+	.resources__inner {
+		width: 100%;
+		max-width: 781px;
+	}
+	h2 {
+		font-size: 54px;
+		font-weight: 600;
+		line-height: 1;
+	}
+	.resources__text {
+		margin-top: 32px;
+		font-size: 20px;
+		line-height: 28px;
+	}
+	.resources__quote {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 16px;
+		margin: 48px -102px;
+		text-align: center;
+
+		p {
+			color: #0a140f;
+			font-size: 40px;
+			font-weight: 600;
+			line-height: 48px;
+		}
+	}
+	.resources__mark {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 80px;
+		height: 80px;
+		border-radius: 50%;
+		background: #e0f68a;
+		color: #223535;
+		font-size: 44px;
+		font-weight: 700;
+	}
+	.resources__fact {
+		margin-top: 32px;
+		padding: 16px 24px;
+		border-left: 5px solid #e0f68a;
+		background: rgba(224, 246, 138, 0.35);
+		color: #223535;
+		font-size: 28px;
+		font-weight: 600;
+		line-height: 36px;
+	}
+	.resources__cards {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		margin: 48px -58px 0;
+		padding: 0;
+		list-style: none;
+
+		li:first-child {
+			margin-top: 40px;
+		}
+	}
+	.resources__card {
+		position: relative;
+		display: grid;
+		width: 100%;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--black-100);
+		text-align: left;
+		cursor: pointer;
+		perspective: 1600px;
+	}
+	.resources__face {
+		grid-area: 1 / 1;
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		padding: 20px 20px 40px;
+		background: var(--color-white);
+		backface-visibility: hidden;
+		transition: transform 0.6s ease;
+	}
+	.resources__face--back {
+		justify-content: center;
+		background: #233738;
+		color: var(--white-0);
+		transform: rotateY(180deg);
+	}
+	.resources__card[aria-pressed='true'] {
+		.resources__face--front {
+			transform: rotateY(-180deg);
+		}
+		.resources__face--back {
+			transform: rotateY(0);
+		}
+	}
+	@media (hover: hover) {
+		.resources__card:hover {
+			.resources__face--front {
+				transform: rotateY(-180deg);
+			}
+			.resources__face--back {
+				transform: rotateY(0);
+			}
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.resources__face {
+			transition: none;
+		}
+	}
+	.resources__title {
+		font-size: 24px;
+		font-weight: 600;
+		line-height: 29px;
+	}
+	.resources__hint {
+		color: #43596b;
+		font-size: 14px;
+		@media (hover: hover) {
+			display: none;
+		}
+	}
+	.resources__back-text {
+		font-size: 16px;
+		line-height: 24px;
+	}
+
+	@media (width < 960px) {
+		.resources {
+			padding: 56px 20px 80px;
+		}
+		h2 {
+			font-size: 30px;
+			line-height: 32px;
+		}
+		.resources__text {
+			margin-top: 20px;
+			font-size: 17px;
+			line-height: 26px;
+		}
+		.resources__quote {
+			margin: 40px 0;
+			p {
+				font-size: 24px;
+				line-height: 30px;
+			}
+		}
+		.resources__mark {
+			width: 56px;
+			height: 56px;
+			font-size: 32px;
+		}
+		.resources__fact {
+			font-size: 20px;
+			line-height: 26px;
+		}
+		.resources__cards {
+			grid-template-columns: 1fr;
+			gap: 16px;
+			margin: 40px 0 0;
+			li:first-child {
+				margin-top: 0;
+			}
+		}
+		.resources__face {
+			padding: 16px 16px 24px;
+		}
+		.resources__title {
+			font-size: 20px;
+			line-height: 24px;
+		}
+	}
+</style>

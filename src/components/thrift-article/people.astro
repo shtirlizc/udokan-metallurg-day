@@ -1,0 +1,272 @@
+---
+import Placeholder from './placeholder.astro';
+
+const cards = [
+	'Просчитываем и планируем свои действия для достижения максимальной эффективности',
+	'Бережно относимся к ресурсам компании, отвечаем за свое рабочее место и оборудование',
+];
+const notThrift = ['Экономить на оборудовании и расходниках', 'Увеличивать рабочую нагрузку', 'Эксплуатировать технику на износ'];
+const thrift = ['Планировать работу заранее', 'Беречь дорогостоящее оборудование', 'Рационально использовать ресурсы', 'Ценить время — свое и коллег'];
+---
+
+<section class='people'>
+	<div class='people__inner'>
+		<h2>Мы — люди Удокана</h2>
+		<ul class='people__cards'>
+			{
+				cards.map((card) => (
+					<li class='people__card'>
+						<Placeholder />
+						<h3>{card}</h3>
+					</li>
+				))
+			}
+		</ul>
+		<p class='people__text'>
+			Бережливость проявляется в заранее продуманном плане работы, бережном отношении к технике, разумном использовании ресурсов и порядке на рабочем месте. Кажется, что один убранный на место инструмент почти ничего не меняет — но именно из таких ежедневных решений складывается эффективность всей компании.
+		</p>
+		<div class='people__lists'>
+			<ul class='people__list people__list--no' aria-label='Бережливость — это не'>
+				{notThrift.map((item) => <li>{item}</li>)}
+			</ul>
+			<ul class='people__list people__list--yes' aria-label='Бережливость — это'>
+				{thrift.map((item) => <li>{item}</li>)}
+			</ul>
+		</div>
+		<div class='people__statement'>
+			<span class='people__mark' aria-hidden='true'>!</span>
+			<p>Бережливость помогает нам добиваться лучшего результата без лишних затрат и потерь ресурсов</p>
+		</div>
+	</div>
+	<div class='people__edge' aria-hidden='true'></div>
+</section>
+
+<style>
+	.people {
+		position: relative;
+		display: flex;
+		justify-content: center;
+		padding: 230px 20px 220px;
+		overflow: hidden;
+		background: #233738;
+		color: var(--white-0);
+	}
+	.people::before,
+	.people::after {
+		position: absolute;
+		content: '';
+		width: 1517px;
+		height: 1097px;
+		border-radius: 50%;
+		background: #85fe7d;
+		opacity: 0.23;
+		filter: blur(300px);
+		pointer-events: none;
+	}
+	.people::before {
+		left: 44%;
+		top: -20%;
+	}
+	.people::after {
+		right: 40%;
+		bottom: -40%;
+	}
+	.people__inner {
+		position: relative;
+		width: 100%;
+		max-width: 896px;
+		z-index: 1;
+	}
+	h2 {
+		font-size: 70px;
+		font-weight: 600;
+		line-height: 1;
+		text-align: center;
+	}
+	.people__cards {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		align-items: start;
+		margin-top: 80px;
+		list-style: none;
+		padding: 0;
+	}
+	.people__card {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		padding: 20px 20px 40px;
+		background: var(--color-white);
+		color: var(--black-100);
+
+		h3 {
+			font-size: 24px;
+			font-weight: 600;
+			line-height: 29px;
+		}
+		/* the cards overlap the layout's vertical rhythm as in the design */
+		&:first-child {
+			margin-top: 40px;
+		}
+	}
+	.people__text {
+		max-width: 780px;
+		margin: 120px auto 0;
+		font-size: 20px;
+		line-height: 28px;
+	}
+	.people__lists {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		max-width: 780px;
+		margin: 38px auto 0;
+		padding-top: 42px;
+		border-top: 1px solid rgba(253, 250, 249, 0.3);
+	}
+	.people__list {
+		display: grid;
+		align-content: start;
+		gap: 30px;
+		padding: 0 34px;
+		list-style: none;
+
+		li {
+			position: relative;
+			padding-left: 46px;
+			font-size: 24px;
+			font-weight: 600;
+			line-height: 29px;
+		}
+		li::before {
+			position: absolute;
+			content: '';
+			left: 0;
+			top: 0;
+			width: 30px;
+			height: 30px;
+			border-radius: 50%;
+		}
+	}
+	.people__list--no {
+		border-right: 1px solid rgba(253, 250, 249, 0.3);
+		color: #a7afaf;
+
+		li::before {
+			background: #a7afaf
+				url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M1 1l8 8M9 1L1 9' stroke='%23233738' stroke-width='2'/%3E%3C/svg%3E")
+				center no-repeat;
+		}
+	}
+	.people__list--yes li::before {
+		background: #e0f68a
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1' fill='none' stroke='%23223535' stroke-width='2'/%3E%3C/svg%3E")
+			center no-repeat;
+	}
+	.people__statement {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 24px;
+		margin: 150px -45px 0;
+		text-align: center;
+
+		p {
+			font-size: 54px;
+			font-weight: 600;
+			line-height: 1;
+			color: #eaebe8;
+		}
+	}
+	.people__mark {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 80px;
+		height: 80px;
+		border-radius: 50%;
+		background: #e0f68a;
+		color: #223535;
+		font-size: 44px;
+		font-weight: 700;
+	}
+	.people__edge {
+		position: absolute;
+		z-index: 2;
+		left: 0;
+		bottom: -1px;
+		width: 100%;
+		height: 70px;
+		background: #eaebe8;
+		clip-path: polygon(0 0, 50% 100%, 100% 0, 100% 100%, 0 100%);
+	}
+
+	@media (width < 960px) {
+		.people {
+			padding: 80px 20px 112px;
+		}
+		h2 {
+			font-size: 34px;
+			line-height: 36px;
+			text-align: left;
+		}
+		.people__cards {
+			grid-template-columns: 1fr;
+			gap: 16px;
+			margin-top: 32px;
+		}
+		.people__card {
+			padding: 16px 16px 24px;
+			h3 {
+				font-size: 20px;
+				line-height: 24px;
+			}
+			&:first-child {
+				margin-top: 0;
+			}
+		}
+		.people__text {
+			margin-top: 40px;
+			font-size: 17px;
+			line-height: 26px;
+		}
+		.people__lists {
+			grid-template-columns: 1fr;
+			gap: 32px;
+			margin-top: 32px;
+			padding-top: 32px;
+		}
+		.people__list {
+			gap: 20px;
+			padding: 0;
+			li {
+				padding-left: 42px;
+				font-size: 18px;
+				line-height: 24px;
+			}
+			li::before {
+				width: 26px;
+				height: 26px;
+			}
+		}
+		.people__list--no {
+			padding-bottom: 32px;
+			border-right: none;
+			border-bottom: 1px solid rgba(253, 250, 249, 0.3);
+		}
+		.people__statement {
+			margin: 64px 0 0;
+			p {
+				font-size: 28px;
+				line-height: 32px;
+			}
+		}
+		.people__mark {
+			width: 56px;
+			height: 56px;
+			font-size: 32px;
+		}
+		.people__edge {
+			height: 32px;
+		}
+	}
+</style>

@@ -1,0 +1,26 @@
+---
+import { getCollection } from "astro:content";
+
+import MainLayout from "../../layouts/main.astro";
+import ValueQuizLayout from "../../layouts/value-quiz-layout.astro";
+import Result from "../../components/value-quiz/result.astro";
+import { QUIZ_STORAGE_KEYS, THRIFT_META } from "../../config/quizzes";
+
+const questions = await getCollection("thriftQuestions");
+const questionNumbers = questions.map(({ data }) => data.questionNumber);
+---
+
+<MainLayout {...THRIFT_META}>
+  <ValueQuizLayout theme="thrift">
+    <Result
+      homePath="/бережливость"
+      questionNumbers={questionNumbers}
+      storageKey={QUIZ_STORAGE_KEYS.thrift}
+      messages={{
+        low: "Бережливость начинается с простых ежедневных решений. Вы уже на верном пути — вместе у нас всё получится!",
+        mid: "Вы с заботой относитесь к ресурсам Удокана и не понаслышке знаете: порядок, планирование и бережное отношение к технике помогают нам добиваться впечатляющих результатов. Так держать!",
+        high: "Вы настоящий мастер бережливого подхода. Благодаря вам техника служит дольше, процессы становятся эффективнее, а рабочее место — комфортнее. Работать с вами на Удокане — одно удовольствие!",
+      }}
+    />
+  </ValueQuizLayout>
+</MainLayout>

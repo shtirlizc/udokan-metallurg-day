@@ -1,0 +1,184 @@
+---
+const tips = [
+	'Планируйте задачи заранее, но будьте готовы к изменениям.',
+	'Относитесь к технике и оборудованию бережно, как к своим вещам.',
+	'Цените и экономьте время команды.',
+	'Предлагайте улучшения, если видите возможность оптимизировать процесс.',
+	'Берегите природные ресурсы.',
+];
+---
+
+<section class='checklist' id='checklist'>
+	<div class='checklist__inner'>
+		<h2>Как применять принципы бережливости</h2>
+		<p class='checklist__text'>
+			Собрали чек-лист, который поможет каждому сотруднику Удокана применять принципы бережливости на работе и в повседневной жизни.
+		</p>
+		<ol class='checklist__list'>
+			{
+				tips.map((tip, index) => (
+					<li>
+						<span>{String(index + 1).padStart(2, '0')}</span>
+						<p>{tip}</p>
+					</li>
+				))
+			}
+		</ol>
+		<figure class='checklist__quote'>
+			<span class='checklist__avatar' aria-hidden='true'></span>
+			<div>
+				<p class='checklist__label'>Слово мастера</p>
+				<blockquote>
+					«Удокан — современный комбинат с новым дорогостоящим оборудованием. В начале работы я пылинки с него сдувал, так опасался что-то повредить. Сейчас привык, но всё равно очень аккуратно обращаюсь. Я на нём не год-два работать собираюсь, можно сказать, это моё хозяйство, вот я к нему бережно и отношусь».
+				</blockquote>
+			</div>
+		</figure>
+	</div>
+</section>
+
+<style>
+	.checklist {
+		position: relative;
+		display: flex;
+		justify-content: center;
+		padding: 195px 20px 100px;
+		overflow: hidden;
+		background: #233738;
+		color: #f8fafd;
+	}
+	.checklist::before {
+		position: absolute;
+		content: '';
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 70px;
+		background: #eaebe8;
+		clip-path: polygon(0 0, 100% 0, 50% 100%);
+	}
+	.checklist::after {
+		position: absolute;
+		content: '';
+		left: 44%;
+		bottom: -40%;
+		width: 1517px;
+		height: 1097px;
+		border-radius: 50%;
+		background: #85fe7d;
+		opacity: 0.23;
+		filter: blur(300px);
+		pointer-events: none;
+	}
+	.checklist__inner {
+		position: relative;
+		width: 100%;
+		max-width: 780px;
+		z-index: 1;
+	}
+	h2 {
+		font-size: 56px;
+		font-weight: 600;
+		line-height: 1;
+	}
+	.checklist__text {
+		margin-top: 30px;
+		font-size: 20px;
+		line-height: 28px;
+	}
+	.checklist__list {
+		display: grid;
+		gap: 16px;
+		margin-top: 40px;
+		padding: 0;
+		list-style: none;
+		color: var(--black-100);
+
+		li {
+			display: grid;
+			grid-template-columns: 75px 1fr;
+			background: #f8fafd;
+		}
+		span {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background: #c8d2dc;
+			font-size: 16px;
+			font-weight: 500;
+		}
+		p {
+			padding: 24px;
+			font-size: 16.6px;
+			font-weight: 700;
+			line-height: 26px;
+		}
+	}
+	.checklist__quote {
+		display: flex;
+		gap: 28px;
+		margin: 70px 0 0;
+	}
+	.checklist__avatar {
+		flex: none;
+		width: 68px;
+		height: 68px;
+		border-radius: 50%;
+		background: #e0f68a;
+	}
+	.checklist__label {
+		color: #e0f68a;
+		font-size: 14px;
+		font-weight: 600;
+		text-transform: uppercase;
+	}
+	blockquote {
+		margin: 12px 0 0;
+		color: #e8f1f8;
+		font-size: 28px;
+		font-weight: 300;
+		line-height: 39px;
+	}
+
+	@media (width < 960px) {
+		.checklist {
+			padding: 96px 20px 64px;
+		}
+		.checklist::before {
+			height: 32px;
+		}
+		h2 {
+			font-size: 30px;
+			line-height: 32px;
+		}
+		.checklist__text {
+			margin-top: 20px;
+			font-size: 17px;
+			line-height: 26px;
+		}
+		.checklist__list {
+			margin-top: 32px;
+			gap: 8px;
+			li {
+				grid-template-columns: 52px 1fr;
+			}
+			p {
+				padding: 16px;
+				font-size: 16px;
+				line-height: 22px;
+			}
+		}
+		.checklist__quote {
+			flex-direction: column;
+			gap: 16px;
+			margin-top: 48px;
+		}
+		.checklist__avatar {
+			width: 56px;
+			height: 56px;
+		}
+		blockquote {
+			font-size: 20px;
+			line-height: 28px;
+		}
+	}
+</style>

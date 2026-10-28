@@ -1,0 +1,48 @@
+---
+import MainLayout from "../../layouts/main.astro";
+import Progress from "../../components/safety-workers-processes/progress.astro";
+import ArticleHeader from "../../components/thrift-article/header.astro";
+import Hero from "../../components/thrift-article/hero.astro";
+import Code from "../../components/thrift-article/code.astro";
+import People from "../../components/thrift-article/people.astro";
+import Practice from "../../components/thrift-article/practice.astro";
+import Facts from "../../components/thrift-article/facts.astro";
+import Order from "../../components/thrift-article/order.astro";
+import WorkplaceQuiz from "../../components/thrift-article/workplace-quiz.astro";
+import Resources from "../../components/thrift-article/resources.astro";
+import Checklist from "../../components/thrift-article/checklist.astro";
+import Closing from "../../components/thrift-article/closing.astro";
+
+const title = "«Бережливость и рациональное использование ресурсов»";
+const description =
+  "Продолжаем серию интерактивных статей о Кодексе Удокана. Сегодня в фокусе — «Бережливость и рациональное использование ресурсов»: как принципы Кодекса и наши ценности проявляются в реалиях рабочего дня.";
+---
+
+<!-- OG cover: the site default until the article cover is approved. -->
+<MainLayout
+  title="Бережливость и рациональное использование ресурсов"
+  description={description}
+  ogType="article"
+>
+  <Progress />
+  <main class="thrift-article">
+    <ArticleHeader />
+    <Hero title={title} />
+    <Code />
+    <People />
+    <Practice />
+    <Facts />
+    <Order />
+    <WorkplaceQuiz />
+    <Resources />
+    <Checklist />
+    <Closing />
+  </main>
+</MainLayout>
+
+<style>
+  .thrift-article {
+    overflow: hidden;
+    color: var(--black-100);
+  }
+</style>

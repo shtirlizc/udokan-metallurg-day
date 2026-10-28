@@ -1,0 +1,85 @@
+<section class='facts'>
+	<div class='facts__inner'>
+		<h2>А вы знали?</h2>
+		<p>
+			Осенью 2025 года на карьер «Западный» вышел 240-тонный БелАЗ «Елизавета Бурова» под управлением исключительно женского экипажа. Имя машина получила в честь первооткрывательницы Удоканского месторождения меди. На защитном козырьке кузова нарисовали символ Забайкалья — цветок багульника в окружении оттенков меди.
+		</p>
+		<p>
+			За рулём тяжеловоза — опытные водители Елена Полуэктова, Наталья Ершова, Ирина Носова, Евгения Уханова. Стаж каждой из них в управлении карьерной техникой — более 13 лет.
+		</p>
+	</div>
+	<div class='facts__edge' aria-hidden='true'></div>
+</section>
+
+<style>
+	.facts {
+		position: relative;
+		display: flex;
+		justify-content: center;
+		padding: 230px 20px 260px;
+		overflow: hidden;
+		background: #233738;
+		color: var(--white-0);
+	}
+	.facts::before {
+		position: absolute;
+		content: '';
+		left: 44%;
+		top: -60%;
+		width: 1517px;
+		height: 1097px;
+		border-radius: 50%;
+		background: #85fe7d;
+		opacity: 0.23;
+		filter: blur(300px);
+	}
+	.facts__inner {
+		position: relative;
+		width: 100%;
+		max-width: 780px;
+	}
+	h2 {
+		font-size: 70px;
+		font-weight: 600;
+		line-height: 1;
+	}
+	p {
+		margin-top: 28px;
+		font-size: 20px;
+		line-height: 28px;
+
+		h2 + & {
+			margin-top: 44px;
+		}
+	}
+	.facts__edge {
+		position: absolute;
+		z-index: 2;
+		left: 0;
+		bottom: -1px;
+		width: 100%;
+		height: 70px;
+		background: #eaebe8;
+		clip-path: polygon(0 0, 50% 100%, 100% 0, 100% 100%, 0 100%);
+	}
+
+	@media (width < 960px) {
+		.facts {
+			padding: 80px 20px 112px;
+		}
+		h2 {
+			font-size: 34px;
+			line-height: 36px;
+		}
+		p {
+			font-size: 17px;
+			line-height: 26px;
+			h2 + & {
+				margin-top: 24px;
+			}
+		}
+		.facts__edge {
+			height: 32px;
+		}
+	}
+</style>

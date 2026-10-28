@@ -1,0 +1,94 @@
+---
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<section class='hero'>
+	<div class='hero__inner'>
+		<p class='hero__eyebrow'>Наша ценность</p>
+		<h1>{title}</h1>
+		<p class='hero__text'>
+			В рамках масштабной кампании по внедрению Кодекса Удокана в рабочие процессы продолжаем серию интерактивных статей. Сегодня в нашем фокусе — «Бережливость и рациональное использование ресурсов». Расскажем и покажем, как принципы Кодекса и наши ценности проявляются в реалиях рабочего дня на Удокане.
+		</p>
+	</div>
+	<div class='hero__edge' aria-hidden='true'></div>
+</section>
+
+<style>
+	.hero {
+		position: relative;
+		display: flex;
+		align-items: center;
+		min-height: max(640px, min(100svh, 880px));
+		padding: 120px max(20px, calc((100% - 1322px) / 2)) 140px;
+		overflow: hidden;
+		background: #203334;
+		color: var(--color-white);
+	}
+	/* glow in place of the hero photo until it arrives */
+	.hero::before {
+		position: absolute;
+		content: '';
+		right: -10%;
+		bottom: -30%;
+		width: 80%;
+		height: 90%;
+		border-radius: 50%;
+		background: #85fe7d;
+		opacity: 0.2;
+		filter: blur(160px);
+	}
+	.hero__inner {
+		position: relative;
+		max-width: 778px;
+	}
+	.hero__eyebrow {
+		font-size: 14px;
+		font-weight: 600;
+		line-height: 21px;
+	}
+	h1 {
+		margin-top: 16px;
+		font-size: 70px;
+		font-weight: 600;
+		line-height: 1;
+	}
+	.hero__text {
+		max-width: 552px;
+		margin-top: 16px;
+		font-size: 14px;
+		line-height: 20px;
+	}
+	.hero__edge {
+		position: absolute;
+		z-index: 2;
+		left: 0;
+		bottom: -1px;
+		width: 100%;
+		height: 70px;
+		background: #eaebe8;
+		clip-path: polygon(0 0, 50% 100%, 100% 0, 100% 100%, 0 100%);
+	}
+
+	@media (width < 960px) {
+		.hero {
+			align-items: flex-start;
+			min-height: 640px;
+			padding: 104px 20px 120px;
+		}
+		h1 {
+			font-size: 40px;
+			line-height: 40px;
+		}
+		.hero__text {
+			font-size: 17px;
+			line-height: 26px;
+		}
+		.hero__edge {
+			height: 32px;
+		}
+	}
+</style>

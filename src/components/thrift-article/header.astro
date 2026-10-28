@@ -1,0 +1,99 @@
+---
+import Logo from '../safety-workers-processes/logo.astro';
+---
+
+<header class='article-header'>
+	<div class='article-header__logo'>
+		<Logo />
+	</div>
+	<nav class='article-header__nav' aria-label='Навигация по статье'>
+		<a href='#value'>Ценность</a>
+		<a href='#practice'>На деле</a>
+		<a href='#order'>5S</a>
+		<a href='#checklist'>Чек-лист</a>
+	</nav>
+	<button class='article-header__btn' type='button' aria-label='Меню'>
+		<svg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'>
+			<path d='M3 6H21M3 12H21M3 18H21' stroke='#19324B' stroke-width='2' stroke-linecap='round'></path>
+		</svg>
+	</button>
+</header>
+
+<script>
+	const btn = document.querySelector('.article-header__btn');
+	const menu = document.querySelector('.article-header__nav');
+	if (menu && btn) {
+		btn.addEventListener('click', () => menu.classList.toggle('article-header__nav--active'));
+		menu.querySelectorAll('a').forEach((link) => {
+			link.addEventListener('click', () => menu.classList.remove('article-header__nav--active'));
+		});
+	}
+</script>
+
+<style>
+	.article-header {
+		position: fixed;
+		top: 0;
+		left: 0;
+		min-height: 69px;
+		width: 100%;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 18px max(20px, calc((100% - 1240px) / 2)) 12px;
+		background: var(--white-0);
+		border-bottom: 1px solid rgba(206, 208, 219, 0.7);
+		z-index: 1000;
+	}
+	.article-header__nav {
+		display: grid;
+		grid-auto-flow: column;
+		gap: 42px;
+		font-size: 14px;
+		font-weight: 600;
+		color: var(--black-100);
+
+		a {
+			color: inherit;
+			text-decoration: none;
+		}
+	}
+	.article-header__logo :global(.logo svg) {
+		width: 101px;
+		height: auto;
+	}
+	.article-header__btn {
+		display: none;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+	}
+
+	@media (width < 960px) {
+		.article-header {
+			min-height: 64px;
+			padding: 14px 20px 12px;
+			border-bottom: none;
+		}
+		.article-header__nav {
+			position: absolute;
+			display: none;
+			right: 0;
+			top: 64px;
+			padding: 60px 40px;
+			grid-auto-flow: row;
+			gap: 40px;
+			background: var(--white-0);
+			font-size: 16px;
+		}
+		.article-header__nav--active {
+			display: grid;
+		}
+		.article-header__btn {
+			display: flex;
+			width: 24px;
+			height: 24px;
+		}
+	}
+</style>
