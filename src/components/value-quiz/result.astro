@@ -1,6 +1,6 @@
 ---
 import Link from "../link.astro";
-import FlameIcon from "../../assets/flame.svg";
+import ResultIcon from "../../assets/result-icon.svg";
 import type { QuizStorageKey } from "../../config/quizzes";
 import { pageSlide } from "../../transitions/page-slide";
 
@@ -46,7 +46,7 @@ const {
       {
         questionNumbers.map(() => (
           <li>
-            <FlameIcon />
+            <ResultIcon />
           </li>
         ))
       }
