@@ -1,0 +1,20 @@
+---
+import MainLayout from "../../layouts/main.astro";
+import ValueQuizLayout from "../../layouts/value-quiz-layout.astro";
+import Start from "../../components/value-quiz/start.astro";
+import { QUIZ_STORAGE_KEYS, THRIFT_META } from "../../config/quizzes";
+---
+
+<!-- Cover placeholder: the client is choosing between three cover options. -->
+<MainLayout {...THRIFT_META}>
+  <ValueQuizLayout theme="thrift">
+    <Start
+      title="Бережливы ли вы?"
+      text="Пройдите короткий тест и узнайте, насколько сильна в вас наша корпоративная ценность «Бережливость»."
+      buttonText="Начать"
+      homePath="/бережливость"
+      storageKey={QUIZ_STORAGE_KEYS.thrift}
+      buttonView="round"
+    />
+  </ValueQuizLayout>
+</MainLayout>

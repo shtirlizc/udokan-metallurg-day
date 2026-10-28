@@ -15,3 +15,9 @@ export const SAFETY_META = {
   coverSrc: "/safety-cover.jpg",
   coverAlt: "Иван и Арина — Удокан это безопасность",
 } as const;
+
+export const THRIFT_META = {
+  title: "Бережливы ли вы?",
+  description:
+    "Пройдите короткий тест и узнайте, насколько сильна в вас наша корпоративная ценность «Бережливость».",
+} as const;
