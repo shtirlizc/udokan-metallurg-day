@@ -1,0 +1,257 @@
+---
+import Link from "../link.astro";
+import FlameIcon from "../../assets/flame.svg";
+import type { QuizStorageKey } from "../../config/quizzes";
+import { pageSlide } from "../../transitions/page-slide";
+
+interface Props {
+  homePath: string;
+  questionNumbers: string[];
+  storageKey: QuizStorageKey;
+  /** Messages for 0–3, 4–5 and 6+ correct answers. */
+  messages: { low: string; mid: string; high: string };
+}
+
+const { homePath, questionNumbers, storageKey, messages } = Astro.props;
+---
+
+<!--
+  data-safety-result-scene opts the page into the shared result-scene
+  transition handling in head.astro.
+-->
+<div
+  class="result"
+  data-safety-result-scene
+  transition:name="page-content"
+  transition:animate={pageSlide}
+>
+  <div class="result__art" aria-hidden="true"><slot name="art" /></div>
+
+  <div
+    class="result__body"
+    data-quiz-result
+    data-home-path={homePath}
+    data-question-numbers={JSON.stringify(questionNumbers)}
+    data-quiz-storage-key={storageKey}
+    data-messages={JSON.stringify(messages)}
+  >
+    <ul class="result__chart">
+      {
+        questionNumbers.map(() => (
+          <li>
+            <FlameIcon />
+          </li>
+        ))
+      }
+    </ul>
+    <p class="result__legend"></p>
+    <p class="result__text"></p>
+    <Link href={`${homePath}/`}>Сыграть снова</Link>
+  </div>
+</div>
+
+<style>
+  .result {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    color: var(--color-white);
+    min-height: max(640px, 100dvh);
+    background-color: var(--scene-bg);
+
+    /* desktop */
+    @media (width >= 960px) and (orientation: landscape) {
+      align-items: center;
+      min-height: 100vh;
+      height: 100vh;
+    }
+
+    & .result__art {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: -20%;
+        right: -20%;
+        bottom: -35%;
+        height: 70%;
+        border-radius: 50%;
+        background: var(--scene-glow);
+        opacity: 0.45;
+        filter: blur(120px);
+      }
+    }
+
+    & .result__body {
+      position: relative;
+      padding: 56px var(--space20) var(--space20);
+      max-width: 560px;
+      visibility: hidden;
+
+      &.is-open {
+        visibility: visible;
+      }
+
+      /* desktop */
+      @media (width >= 960px) and (orientation: landscape) {
+        padding: 0 59px;
+        max-width: min(46vw, 726px);
+      }
+    }
+
+    & .result__chart {
+      list-style: none;
+      padding: 0;
+      display: flex;
+
+      li {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+
+        /* desktop */
+        @media (width >= 960px) and (orientation: landscape) {
+          width: 78px;
+          height: 78px;
+        }
+      }
+
+      svg {
+        width: 20px;
+        height: auto;
+        opacity: 0.2;
+
+        /* desktop */
+        @media (width >= 960px) and (orientation: landscape) {
+          width: 28px;
+        }
+      }
+    }
+
+    & .result__legend {
+      margin-top: var(--space24);
+      font-family: var(--font-bebas-neue-cyrillic);
+      font-weight: 700;
+      font-size: 56px;
+      line-height: 105%;
+
+      /* desktop */
+      @media (width >= 960px) and (orientation: landscape) {
+        font-size: clamp(64px, 5.6vw, 88px);
+      }
+    }
+
+    & .result__text {
+      margin-top: var(--space16);
+      margin-bottom: var(--space32);
+      font: var(--font-text-regular);
+      line-height: 145%;
+
+      /* fullhd */
+      @media (width >= 1440px) and (orientation: landscape) {
+        font-size: clamp(14px, calc(-4px + 1.25vw), 20px);
+      }
+    }
+  }
+
+  :global(.value-quiz--teamwork) .result {
+    background: radial-gradient(
+        120% 90% at 20% 100%,
+        #b06c45 0%,
+        #7b3d26 45%,
+        #110303 100%
+      )
+      #110303;
+  }
+</style>
+
+<script>
+  import { gsap } from "gsap";
+  import { navigate } from "astro:transitions/client";
+  import { withBase } from "../../utils/paths";
+  import { readStoredQuizResult } from "../../scripts/quiz-result";
+
+  function initValueQuizResult() {
+    const body = document.querySelector<HTMLElement>(
+      ".result [data-quiz-result]",
+    );
+    if (!body || body.dataset.initialized === "true") return;
+
+    const homePath = body.dataset.homePath ?? "/";
+    const result = readStoredQuizResult(
+      body.dataset.quizStorageKey ?? "",
+      JSON.parse(body.dataset.questionNumbers ?? "[]"),
+    );
+
+    if (!result) {
+      navigate(withBase(`${homePath}/1/`), { history: "replace" });
+      return;
+    }
+
+    body.dataset.initialized = "true";
+
+    const messages = JSON.parse(body.dataset.messages ?? "{}");
+    const count = result.correctAnswersCount;
+    const legend = body.querySelector(".result__legend");
+    const text = body.querySelector(".result__text");
+
+    if (legend) {
+      legend.textContent = `${count}/${result.totalAnswers} правильных ответов`;
+    }
+    if (text) {
+      text.textContent =
+        count <= 3 ? messages.low : count <= 5 ? messages.mid : messages.high;
+    }
+
+    const icons = Array.from(
+      body.querySelectorAll<SVGSVGElement>(".result__chart svg"),
+    );
+    const correctIcons = icons.slice(0, count);
+    const revealElements = Array.from(body.children) as HTMLElement[];
+
+    body.classList.add("is-open");
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.set(correctIcons, { opacity: 1 });
+      return;
+    }
+
+    const delay = document.documentElement.hasAttribute(
+      "data-astro-transition",
+    )
+      ? 1.5
+      : 0;
+
+    gsap.from(revealElements, {
+      opacity: 0,
+      y: 12,
+      duration: 0.4,
+      delay: delay + 0.1,
+      stagger: 0.15,
+      ease: "power2.out",
+    });
+
+    if (correctIcons.length > 0) {
+      gsap.to(correctIcons, {
+        keyframes: [
+          { opacity: 1, scale: 1.3, duration: 0.25, ease: "back.out(2)" },
+          { scale: 1, duration: 0.2, ease: "power2.out" },
+        ],
+        delay: delay + 0.6,
+        stagger: 0.1,
+      });
+    }
+
+    document.addEventListener(
+      "astro:before-swap",
+      () => gsap.killTweensOf([...revealElements, ...icons]),
+      { once: true },
+    );
+  }
+
+  document.addEventListener("astro:page-load", initValueQuizResult);
+</script>

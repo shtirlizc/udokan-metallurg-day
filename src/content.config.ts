@@ -40,5 +40,12 @@ const metallurgistQuestions = defineQuestionsCollection(
   "./src/content/metallurgist-day",
 );
 const safetyQuestions = defineQuestionsCollection("./src/content/safety");
+const teamworkQuestions = defineQuestionsCollection("./src/content/teamwork");
+const thriftQuestions = defineQuestionsCollection("./src/content/thrift");
 
-export const collections = { metallurgistQuestions, safetyQuestions };
+export const collections = {
+  metallurgistQuestions,
+  safetyQuestions,
+  teamworkQuestions,
+  thriftQuestions,
+};
