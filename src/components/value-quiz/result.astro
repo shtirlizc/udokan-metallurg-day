@@ -10,9 +10,16 @@ interface Props {
   storageKey: QuizStorageKey;
   /** Messages for 0–3, 4–5 and 6+ correct answers. */
   messages: { low: string; mid: string; high: string };
+  buttonView?: "default" | "round";
 }
 
-const { homePath, questionNumbers, storageKey, messages } = Astro.props;
+const {
+  homePath,
+  questionNumbers,
+  storageKey,
+  messages,
+  buttonView = "default",
+} = Astro.props;
 ---
 
 <!--
@@ -46,7 +53,7 @@ const { homePath, questionNumbers, storageKey, messages } = Astro.props;
     </ul>
     <p class="result__legend"></p>
     <p class="result__text"></p>
-    <Link href={`${homePath}/`}>Сыграть снова</Link>
+    <Link href={`${homePath}/`} view={buttonView}>Сыграть снова</Link>
   </div>
 </div>
 
