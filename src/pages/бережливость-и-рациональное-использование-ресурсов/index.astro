@@ -13,14 +13,14 @@ import Resources from "../../components/thrift-article/resources.astro";
 import Checklist from "../../components/thrift-article/checklist.astro";
 import Closing from "../../components/thrift-article/closing.astro";
 
-const title = "«Бережливость и рациональное использование ресурсов»";
+const title = "Бережливость и рациональное использование ресурсов";
 const description =
-  "Продолжаем серию интерактивных статей о Кодексе Удокана. Сегодня в фокусе — «Бережливость и рациональное использование ресурсов»: как принципы Кодекса и наши ценности проявляются в реалиях рабочего дня.";
+  "Продолжаем серию интерактивных статей о Кодексе Удокана. Сегодня в фокусе — «Бережливость и рациональное использование ресурсов»: как принципы Кодекса и наши ценности проявляются в реалиях рабочего дня.";
 ---
 
 <!-- OG cover: the site default until the article cover is approved. -->
 <MainLayout
-  title="Бережливость и рациональное использование ресурсов"
+  title="Бережливость и рациональное использование ресурсов"
   description={description}
   ogType="article"
 >
@@ -35,8 +35,10 @@ const description =
     <Order />
     <WorkplaceQuiz />
     <Resources />
-    <Checklist />
-    <Closing />
+    <div class="article-footer">
+      <Checklist />
+      <Closing />
+    </div>
   </main>
 </MainLayout>
 
@@ -44,6 +46,34 @@ const description =
   .thrift-article {
     overflow: hidden;
     color: var(--black-100);
+  }
+
+  .article-footer {
+    --footer-slope: 52px;
+    margin-top: calc(-1 * var(--footer-slope));
+    clip-path: polygon(0 var(--footer-slope), 100% 0, 100% 100%, 0 100%);
+    overflow: hidden;
+    background: #233738 url("../../components/thrift-article/assets/pattern.webp") center / 1440px auto;
+    background-blend-mode: multiply;
+  }
+
+  .article-footer :global(.checklist),
+  .article-footer :global(.closing) {
+    overflow: visible;
+    background: none;
+  }
+
+  @media (width < 960px) {
+    .article-footer {
+      --footer-slope: 32px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .thrift-article :global([data-article-reveal]) {
+      opacity: 0;
+      transform: translateY(32px);
+    }
   }
 
   /* anchors from the header land below the fixed header */

@@ -1,5 +1,8 @@
 ---
-import Placeholder from './placeholder.astro';
+import { Image } from 'astro:assets';
+import energyCard from './assets/energy-card.webp';
+import fishCard from './assets/fish-card.webp';
+const cardImages = [energyCard, fishCard];
 
 const cards = [
 	{
@@ -7,7 +10,7 @@ const cards = [
 		back: 'Благодаря оптимизации производственных процессов в прошлом году нам удалось более чем на 20% сократить потребление электроэнергии на одну тонну переработанной руды — до 36,4 кВт·ч, а ещё снизить стоимость отдельного киловатт-часа. Всё это дало прямой экономический эффект почти в 185 млн рублей.',
 	},
 	{
-		front: 'Выпустили в реку Чара около 200 000 мальков',
+		front: 'Выпустили в реку Чару около 200 000 мальков',
 		back: 'В рамках программы по выпуску сибирского осетра — вида, занесённого в красный список Международного союза охраны природы. Это часть нашей долгосрочной программы восстановления биоресурсов до 2030 года.',
 	},
 ];
@@ -21,7 +24,7 @@ const cards = [
 		</p>
 		<blockquote class='resources__quote'>
 			<span class='resources__mark' aria-hidden='true'>!</span>
-			<p>Один из пунктов Кодекса фиксирует: «Я действую бережливо, рационально использую ресурсы, ценю время и усилия команды»</p>
+			<p>Один из пунктов Кодекса фиксирует: «Я действую бережливо, рационально использую ресурсы, ценю время и усилия команды».</p>
 		</blockquote>
 		<p class='resources__text'>
 			На практике это означает, что мы не только бережно расходуем ресурсы и оптимизируем расходы, но и заботимся о сохранении климата и биоразнообразия. А забота о ресурсах компании — это в то же время забота о природе.
@@ -29,11 +32,11 @@ const cards = [
 		<p class='resources__fact'>В 2025 году «Удоканская медь» направила более 130 млн рублей на природоохранную деятельность.</p>
 		<ul class='resources__cards'>
 			{
-				cards.map((card) => (
+				cards.map((card, index) => (
 					<li>
 						<button class='resources__card' type='button' aria-pressed='false'>
 							<span class='resources__face resources__face--front'>
-								<Placeholder />
+								<Image src={cardImages[index]} alt='' class='resources__image' />
 								<span class='resources__title'>{card.front}</span>
 								<span class='resources__hint' aria-hidden='true'>Нажмите, чтобы перевернуть</span>
 							</span>
@@ -67,6 +70,10 @@ const cards = [
 		justify-content: center;
 		padding: 100px 20px;
 		background: #eaebe8;
+		background-image: url('./assets/light-pattern.webp');
+		background-blend-mode: screen;
+		background-size: 1440px auto;
+		background-position: center;
 		color: #0a140e;
 	}
 	.resources__inner {
@@ -113,8 +120,7 @@ const cards = [
 	.resources__fact {
 		margin-top: 32px;
 		padding: 16px 24px;
-		border-left: 5px solid #e0f68a;
-		background: rgba(224, 246, 138, 0.35);
+		border-left: 5px solid #223535;
 		color: #223535;
 		font-size: 28px;
 		font-weight: 600;
@@ -122,6 +128,7 @@ const cards = [
 	}
 	.resources__cards {
 		display: grid;
+		gap: 16px;
 		grid-template-columns: 1fr 1fr;
 		margin: 48px -58px 0;
 		padding: 0;
@@ -150,6 +157,7 @@ const cards = [
 		gap: 20px;
 		padding: 20px 20px 40px;
 		background: var(--color-white);
+		border: 2px solid #425b58;
 		backface-visibility: hidden;
 		transition: transform 0.6s ease;
 	}
@@ -181,6 +189,10 @@ const cards = [
 		.resources__face {
 			transition: none;
 		}
+	}
+	.resources__image {
+		width: 100%;
+		height: auto;
 	}
 	.resources__title {
 		font-size: 24px;

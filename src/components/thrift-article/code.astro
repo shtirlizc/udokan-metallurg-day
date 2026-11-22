@@ -1,14 +1,20 @@
+---
+import CodeMark from './assets/code-mark.svg';
+
+const values = ['Бережливость', 'Постоянное совершенствование', 'Честность', 'Безопасность', 'Уважение', 'Командная\nработа'];
+---
+
 <section class='code' id='value'>
 	<div class='code__inner'>
 		<h2>Бережливость на Удокане — это в первую очередь история про эффективность</h2>
 		<p class='code__text'>Такой подход зафиксирован в нашем Кодексе:</p>
 		<blockquote class='code__quote'>
-			<span class='code__mark' aria-hidden='true'>“</span>
-			<p>«Я действую бережливо, рационально использую ресурсы, ценю время и усилия команды»</p>
+			<CodeMark class='code__mark' aria-hidden='true' />
+			<p>«Я действую бережливо, рационально использую ресурсы, ценю время и усилия команды».</p>
 		</blockquote>
-		<p class='code__text'>
-			Постулаты Кодекса раскрывают наши корпоративные ценности — Бережливость, Уважение, Постоянное совершенствование, Честность, Командная работа, Безопасность.
-		</p>
+		<ul class='code__values' aria-label='Корпоративные ценности Удокана'>
+			{values.map((value, index) => <li class:list={{ 'code__core': index === 0 }}>{value}</li>)}
+		</ul>
 	</div>
 </section>
 
@@ -18,11 +24,16 @@
 		justify-content: center;
 		padding: 170px 20px 160px;
 		background: #eaebe8;
+		background-image: url('./assets/light-pattern.webp');
+		background-blend-mode: screen;
+		background-size: 1440px auto;
+		background-position: center;
 		color: #0a140e;
 	}
 	.code__inner {
 		width: 100%;
 		max-width: 781px;
+		text-align: center;
 	}
 	h2 {
 		font-size: 54px;
@@ -43,21 +54,72 @@
 			line-height: 39px;
 		}
 	}
-	.code__quote + .code__text {
-		margin-top: 100px;
-	}
 	.code__mark {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 80px;
-		height: 80px;
-		border-radius: 50%;
-		background: #e0f68a;
-		color: #223535;
-		font-size: 64px;
-		line-height: 1;
-		padding-top: 24px;
+		display: block;
+		width: 72px;
+		height: 82px;
+		margin: 0 auto;
+	}
+
+	.code__values {
+		margin: 40px 0 0;
+		left: 50%;
+		transform: translateX(-50%);
+		position: relative;
+		height: 48.619em;
+		width: 100vw;
+		max-width: 1440px;
+		font-size: min(calc(21 * 100vw / 1440), 21px);
+		list-style: none;
+		li {
+			position: absolute;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
+			aspect-ratio: 1.12;
+			clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+			width: 12.857em;
+			height: 14.857em;
+			background: #ca9477;
+			color: var(--color-white);
+			font-size: inherit;
+			line-height: 150%;
+			font-weight: bold;
+			text-transform: uppercase;
+			white-space: pre-wrap;
+			&:nth-child(2) {
+				top: 8.333em;
+				left: 3.714em;
+			}
+			&:nth-child(3) {
+				top: 23em;
+				left: 12.286em;
+			}
+			&:nth-child(4) {
+				top: 31.286em;
+				left: 50%;
+				transform: translate(-50%);
+			}
+			&:nth-child(5) {
+				top: 23em;
+				right: 12.286em;
+			}
+			&:nth-child(6) {
+				top: 8.333em;
+				right: 3.714em;
+			}
+		}
+
+		.code__core {
+			top: 1.109em;
+			left: 50%;
+			transform: translate(-50%);
+			width: 10.522em;
+			height: 12.152em;
+			background: var(--brand-gradient-original);
+			font-size: min(calc(46 * 100vw / 1440), 46px);
+		}
 	}
 
 	@media (width < 960px) {
@@ -65,7 +127,7 @@
 			padding: 80px 20px;
 		}
 		h2 {
-			font-size: 30px;
+			font-size: clamp(28px, 7.6923vw, 30px);
 			line-height: 32px;
 		}
 		.code__text {
@@ -81,14 +143,12 @@
 				line-height: 30px;
 			}
 		}
-		.code__quote + .code__text {
-			margin-top: 40px;
-		}
 		.code__mark {
 			width: 56px;
-			height: 56px;
-			font-size: 48px;
-			padding-top: 18px;
+			height: auto;
+		}
+		.code__values {
+			margin-top: 4px;
 		}
 	}
 </style>

@@ -1,4 +1,7 @@
 ---
+import { Image } from "astro:assets";
+import characters from "./assets/hero-chars.webp";
+
 interface Props {
 	title: string;
 }
@@ -7,11 +10,12 @@ const { title } = Astro.props;
 ---
 
 <section class='hero'>
+	<Image src={characters} alt='' class='hero__characters' data-article-reveal loading='eager' />
 	<div class='hero__inner'>
 		<p class='hero__eyebrow'>Наша ценность</p>
 		<h1>{title}</h1>
 		<p class='hero__text'>
-			В рамках масштабной кампании по внедрению Кодекса Удокана в рабочие процессы продолжаем серию интерактивных статей. Сегодня в нашем фокусе — «Бережливость и рациональное использование ресурсов». Расскажем и покажем, как принципы Кодекса и наши ценности проявляются в реалиях рабочего дня на Удокане.
+			В рамках масштабной кампании по внедрению Кодекса Удокана в рабочие процессы продолжаем серию интерактивных статей. <span class='hero__sentence'>Сегодня в нашем фокусе — «Бережливость и рациональное использование ресурсов».</span><span class='hero__sentence'>Расскажем и покажем, как принципы Кодекса и наши ценности проявляются в реалиях рабочего дня на Удокане.</span>
 		</p>
 	</div>
 	<div class='hero__edge' aria-hidden='true'></div>
@@ -21,29 +25,28 @@ const { title } = Astro.props;
 	.hero {
 		position: relative;
 		display: flex;
-		align-items: center;
-		min-height: max(640px, min(100svh, 880px));
+		align-items: flex-start;
+		height: clamp(740px, 59.7222vw, 1000px);
 		padding: 120px max(20px, calc((100% - 1322px) / 2)) 140px;
 		overflow: hidden;
-		background: #203334;
+		background: #203334 url('./assets/hero-bg.webp') center top / 100% 112% no-repeat;
 		color: var(--color-white);
 	}
-	/* glow in place of the hero photo until it arrives */
-	.hero::before {
+	.hero__characters {
 		position: absolute;
-		content: '';
-		right: -10%;
-		bottom: -30%;
-		width: 80%;
-		height: 90%;
-		border-radius: 50%;
-		background: #85fe7d;
-		opacity: 0.2;
-		filter: blur(160px);
+		right: max(5.5556%, calc((100% - 1440px) / 2 + 80px));
+		bottom: 0;
+		width: min(710px, 50%);
+		height: calc(100% - 120px);
+		object-fit: contain;
+		object-position: right bottom;
+	}
+	.hero__sentence {
+		display: block;
 	}
 	.hero__inner {
 		position: relative;
-		max-width: 778px;
+		width: min(650px, 48%);
 	}
 	.hero__eyebrow {
 		font-size: 14px;
@@ -52,7 +55,7 @@ const { title } = Astro.props;
 	}
 	h1 {
 		margin-top: 16px;
-		font-size: 70px;
+		font-size: clamp(44px, 4.8611vw, 70px);
 		font-weight: 600;
 		line-height: 1;
 	}
@@ -68,20 +71,33 @@ const { title } = Astro.props;
 		left: 0;
 		bottom: -1px;
 		width: 100%;
-		height: 70px;
+		height: 52px;
 		background: #eaebe8;
-		clip-path: polygon(0 0, 50% 100%, 100% 0, 100% 100%, 0 100%);
+		clip-path: polygon(0 100%, 100% 0, 100% 100%);
 	}
 
 	@media (width < 960px) {
 		.hero {
 			align-items: flex-start;
+			height: auto;
 			min-height: 640px;
-			padding: 104px 20px 120px;
+			background-image: linear-gradient(135deg, #153a38, #2d713e);
+			background-size: cover;
+			padding: 104px 20px 430px;
+		}
+		.hero__characters {
+			width: 100%;
+			height: 370px;
+			bottom: 0;
+			right: 0;
+			object-position: center bottom;
+		}
+		.hero__inner {
+			width: 100%;
 		}
 		h1 {
-			font-size: 40px;
-			line-height: 40px;
+			font-size: clamp(30px, 10.2564vw, 40px);
+			line-height: 1;
 		}
 		.hero__text {
 			font-size: 17px;

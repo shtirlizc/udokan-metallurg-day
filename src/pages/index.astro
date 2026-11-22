@@ -7,11 +7,16 @@ import Presentation from "../components/main/presentation.astro";
 import OurValues from "../components/main/our-values.astro";
 import Safety from "../components/main/safety.astro";
 import CodexArticle from "../components/main/codex-article.astro";
+import ThriftCards from "../components/main/thrift-cards.astro";
 ---
 
 <MainLayout>
   <div class="grid">
     <Hero />
+
+    <div class="grid__cols">
+      <ThriftCards />
+    </div>
 
     <div class="grid__cols">
       <Safety />

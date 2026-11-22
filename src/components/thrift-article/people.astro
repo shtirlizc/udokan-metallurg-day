@@ -1,5 +1,9 @@
 ---
-import Placeholder from './placeholder.astro';
+import { Image } from 'astro:assets';
+import planningCard from './assets/planning-card.webp';
+import equipmentCard from './assets/equipment-card.webp';
+
+const cardImages = [equipmentCard, planningCard];
 
 const cards = [
 	'Просчитываем и планируем свои действия для достижения максимальной эффективности',
@@ -11,26 +15,26 @@ const thrift = ['Планировать работу заранее', 'Бере�
 
 <section class='people'>
 	<div class='people__inner'>
-		<h2>Мы — люди Удокана</h2>
+		<h2>Мы — люди <span>Удокана</span></h2>
 		<ul class='people__cards'>
 			{
-				cards.map((card) => (
+				cards.map((card, index) => (
 					<li class='people__card'>
-						<Placeholder />
+						<Image src={cardImages[index]} alt='' class='people__image' />
 						<h3>{card}</h3>
 					</li>
 				))
 			}
 		</ul>
 		<p class='people__text'>
-			Бережливость проявляется в заранее продуманном плане работы, бережном отношении к технике, разумном использовании ресурсов и порядке на рабочем месте. Кажется, что один убранный на место инструмент почти ничего не меняет — но именно из таких ежедневных решений складывается эффективность всей компании.
+			Бережливость проявляется в заранее продуманном плане работы, бережном отношении к технике, разумном использовании ресурсов и порядке на рабочем месте. Кажется, что один убранный на место инструмент почти ничего не меняет, но именно из таких ежедневных решений складывается эффективность всей компании.
 		</p>
 		<div class='people__lists'>
 			<ul class='people__list people__list--no' aria-label='Бережливость — это не'>
 				{notThrift.map((item) => <li>{item}</li>)}
 			</ul>
 			<ul class='people__list people__list--yes' aria-label='Бережливость — это'>
-				{thrift.map((item) => <li>{item}</li>)}
+				{thrift.map((item, index) => <li>{index === 3 ? <>Ценить время —<br />своё и коллег</> : item}</li>)}
 			</ul>
 		</div>
 		<div class='people__statement'>
@@ -48,7 +52,8 @@ const thrift = ['Планировать работу заранее', 'Бере�
 		justify-content: center;
 		padding: 230px 20px 220px;
 		overflow: hidden;
-		background: #233738;
+		background: #233738 url('./assets/pattern.webp') center / 1440px auto;
+		background-blend-mode: multiply;
 		color: var(--white-0);
 	}
 	.people::before,
@@ -83,8 +88,12 @@ const thrift = ['Планировать работу заранее', 'Бере�
 		line-height: 1;
 		text-align: center;
 	}
+	h2 span {
+		color: #e0f68a;
+	}
 	.people__cards {
 		display: grid;
+		gap: 16px;
 		grid-template-columns: 1fr 1fr;
 		align-items: start;
 		margin-top: 80px;
@@ -97,6 +106,7 @@ const thrift = ['Планировать работу заранее', 'Бере�
 		gap: 20px;
 		padding: 20px 20px 40px;
 		background: var(--color-white);
+		border: 2px solid #425b58;
 		color: var(--black-100);
 
 		h3 {
@@ -108,6 +118,10 @@ const thrift = ['Планировать работу заранее', 'Бере�
 		&:first-child {
 			margin-top: 40px;
 		}
+	}
+	.people__image {
+		width: 100%;
+		height: auto;
 	}
 	.people__text {
 		max-width: 780px;
@@ -163,6 +177,7 @@ const thrift = ['Планировать работу заранее', 'Бере�
 			center no-repeat;
 	}
 	.people__statement {
+		position: relative;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -176,6 +191,15 @@ const thrift = ['Планировать работу заранее', 'Бере�
 			line-height: 1;
 			color: #eaebe8;
 		}
+	}
+	.people__statement::before {
+		content: '';
+		position: absolute;
+		left: 50%;
+		top: -150px;
+		width: 1px;
+		height: 150px;
+		background: #425b58;
 	}
 	.people__mark {
 		display: flex;
@@ -195,9 +219,9 @@ const thrift = ['Планировать работу заранее', 'Бере�
 		left: 0;
 		bottom: -1px;
 		width: 100%;
-		height: 70px;
+		height: 52px;
 		background: #eaebe8;
-		clip-path: polygon(0 0, 50% 100%, 100% 0, 100% 100%, 0 100%);
+		clip-path: polygon(0 100%, 100% 0, 100% 100%);
 	}
 
 	@media (width < 960px) {
@@ -259,6 +283,9 @@ const thrift = ['Планировать работу заранее', 'Бере�
 				font-size: 28px;
 				line-height: 32px;
 			}
+		}
+		.people__statement::before {
+			display: none;
 		}
 		.people__mark {
 			width: 56px;

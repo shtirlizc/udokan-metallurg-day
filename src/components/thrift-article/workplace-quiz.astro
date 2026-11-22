@@ -1,23 +1,28 @@
 ---
-import Placeholder from './placeholder.astro';
+import { Image } from 'astro:assets';
+import workplace from './assets/workplace.webp';
+import workplaceMobile from './assets/workplace-mobile.webp';
 
-// Hotspot positions are provisional until the workplace illustration arrives.
 const riskPoints = [
 	{
-		title: 'Инструмент лежит не на своём месте',
-		text: 'Верно! Нужно убрать инструмент на его место.',
+		title: 'Тяжёлый редуктор на верхней полке.',
+		text: 'Тяжёлое оборудование размещено на высоте. При падении оно может травмировать работника. Тяжёлые предметы необходимо хранить на нижних полках.',
 	},
 	{
-		title: 'Шкаф с оборудованием открыт',
-		text: 'Верно! Шкаф нужно закрывать: так инструменты не теряются, а проход остаётся свободным.',
+		title: 'Отсутствующие гаечные ключи.',
+		text: 'На инструментальной панели пустуют два обозначенных места. Инструменты не возвращены после использования, что нарушает порядок хранения и затрудняет их поиск.',
 	},
 	{
-		title: 'На самом удобном месте лежит инструмент, которым пользуются раз в месяц',
-		text: 'Верно! Сварочный аппарат используется редко, поэтому его удобнее хранить на складе.',
+		title: 'Смешанные крепёжные элементы.',
+		text: 'Болты, гайки и шайбы лежат в одном лотке. Отсутствие сортировки затрудняет поиск нужных деталей и увеличивает время работы.',
 	},
 	{
-		title: 'Мусор лежит на пути и занимает место',
-		text: 'Верно! Отходы нужно утилизировать.',
+		title: 'Грязная ветошь на рабочей поверхности.',
+		text: 'Использованная ветошь оставлена на верстаке. Она загрязняет рабочее место, мешает выполнению операций и может создавать пожарную опасность.',
+	},
+	{
+		title: 'Инструментальный ящик за пределами обозначенной зоны.',
+		text: 'Ящик расположен вне специально отведённого места. Он загромождает рабочее пространство, мешает передвижению и создаёт риск споткнуться.',
 	},
 ];
 ---
@@ -26,8 +31,8 @@ const riskPoints = [
 <section class='risk-map' id='workplace'>
 	<div class='risk-map__inner'>
 		<aside class='risk-map__aside'>
-			<h2 class='risk-map__title'>Что не так с рабочим местом?</h2>
-			<p class='risk-map__text'>Найдите на иллюстрации четыре ошибки. Каждая такая мелочь — это небольшая потеря времени или ресурсов, которых можно избежать.<span class='risk-map__text-hint'> Нажмите на точку, чтобы проверить себя.</span></p>
+			<h2 class='risk-map__title'>Что не так с рабочим местом?</h2>
+			<p class='risk-map__text'>Внимательно посмотрите на иллюстрацию и найдите все пять нарушений системы 5S.<span class='risk-map__text-hint'> Нажмите на точку, чтобы проверить себя.</span></p>
 			<div class='risk-map__details' aria-live='polite'>
 				<p class='risk-map__placeholder' data-risk-placeholder>Нажмите на точку на иллюстрации — здесь появится объяснение.</p>
 				<h3 data-risk-display-title></h3>
@@ -37,7 +42,10 @@ const riskPoints = [
 		<div class='risk-map__scene'>
 			<div class='risk-map__stage'>
 			<div class='risk-map__img'>
-				<Placeholder ratio='16 / 9' />
+				<picture>
+					<source media='(width < 960px)' srcset={workplaceMobile.src} width={workplaceMobile.width} height={workplaceMobile.height} type='image/webp' />
+					<Image src={workplace} alt='Мастерская с пятью нарушениями порядка хранения и организации рабочего места' />
+				</picture>
 			</div>
 
 			<div class='risk-map__points'>
@@ -46,7 +54,7 @@ const riskPoints = [
 						<button
 							class='risk-map__point'
 							type='button'
-							aria-label={`Ошибка ${index + 1}`}
+							aria-label={`Ошибка ${index + 1}: ${point.title}`}
 							aria-pressed='false'
 							data-title={point.title}
 							data-text={point.text}
@@ -138,7 +146,7 @@ const riskPoints = [
 		position: relative;
 		display: flex;
 		justify-content: center;
-		background: #e8edd5;
+		background: #e5ecfd;
 	}
 
 	.risk-map__text {
@@ -157,7 +165,7 @@ const riskPoints = [
 	.risk-map__aside {
 		display: flex;
 		flex-direction: column;
-		background: #e8edd5;
+		background: #e5ecfd;
 	}
 	.risk-map__details {
 		flex: 0 1 291px;
@@ -165,7 +173,7 @@ const riskPoints = [
 		margin-top: 40px;
 		padding: 18px;
 		overflow: auto;
-		border: 2px dashed #223535;
+		border: 2px dashed #f83833;
 		border-radius: 10px;
 		font-size: 16px;
 		line-height: 120%;
@@ -305,9 +313,9 @@ const riskPoints = [
 			width: 24px;
 			height: 24px;
 			border-radius: 50%;
-			background: rgba(38, 172, 26, 0.35);
-			border: 3px solid #26ac1a;
-			box-shadow: 0 0 10px rgba(38, 172, 26, 0.9);
+			background: rgba(201, 39, 28, 0.35);
+			border: 3px solid #c9271c;
+			box-shadow: 0 0 10px rgba(201, 39, 28, 0.9);
 			box-sizing: border-box;
 			z-index: -1;
 			transition: background ease 0.15s;
@@ -318,12 +326,12 @@ const riskPoints = [
 			content: '';
 			inset: 0;
 			box-sizing: border-box;
-			background: #26ac1a;
+			background: #c9271c;
 			border: 2px solid #ffffff;
 			border-radius: 50%;
 			box-shadow:
-				0 0 0 2px rgba(38, 172, 26, 0.45),
-				0 0 12px 2px rgba(38, 172, 26, 0.8);
+				0 0 0 2px rgba(201, 39, 28, 0.45),
+				0 0 12px 2px rgba(201, 39, 28, 0.8);
 			z-index: 0;
 			transition:
 				border ease 0.15s,
@@ -362,29 +370,34 @@ const riskPoints = [
 	}
 
 	.risk-map__point:nth-child(1) {
-		top: 65%;
-		left: 43.2%;
+		top: 10%;
+		left: 90%;
 	}
 	.risk-map__point:nth-child(2) {
-		top: 26.3%;
-		left: 65.4%;
+		top: 23.5%;
+		left: 43%;
 		&::before {
 			animation-delay: 0.35s;
 		}
 	}
 	.risk-map__point:nth-child(3) {
-		top: 41.4%;
-		left: 80.9%;
+		top: 48%;
+		left: 55%;
 		&::before {
 			animation-delay: 0.7s;
 		}
 	}
 	.risk-map__point:nth-child(4) {
-		top: 55.3%;
-		left: 60.8%;
+		top: 54.5%;
+		left: 43%;
 		&::before {
 			animation-delay: 1.05s;
 		}
+	}
+
+	.risk-map__point:nth-child(5) {
+		top: 85%;
+		left: 89%;
 	}
 
 	.risk-map__bubble {
@@ -425,21 +438,26 @@ const riskPoints = [
 			transform: translate(-50%, -50%);
 		}
 		.risk-map__point:nth-child(1) {
-			top: 66.1%;
-			left: 16.7%;
+			top: 10%;
+			left: 87.68%;
 		}
 		.risk-map__point:nth-child(2) {
-			top: 28%;
-			left: 55.9%;
+			top: 23.5%;
+			left: 29.79%;
 		}
 		.risk-map__point:nth-child(3) {
-			top: 43.3%;
-			left: 83.4%;
+			top: 48%;
+			left: 44.57%;
 		}
 		.risk-map__point:nth-child(4) {
-			top: 56.9%;
-			left: 47.5%;
+			top: 54.5%;
+			left: 29.79%;
 		}
+		.risk-map__point:nth-child(5) {
+			top: 85%;
+			left: 86.45%;
+		}
+
 		.risk-map__bubble {
 			position: absolute;
 			display: block;

@@ -1,7 +1,10 @@
 ---
+import { Image } from 'astro:assets';
+import avatar from './assets/master-avatar.webp';
+
 const tips = [
 	'Планируйте задачи заранее, но будьте готовы к изменениям.',
-	'Относитесь к технике и оборудованию бережно, как к своим вещам.',
+	'Относитесь к технике и оборудованию бережно, как к своим вещам.',
 	'Цените и экономьте время команды.',
 	'Предлагайте улучшения, если видите возможность оптимизировать процесс.',
 	'Берегите природные ресурсы.',
@@ -10,7 +13,7 @@ const tips = [
 
 <section class='checklist' id='checklist'>
 	<div class='checklist__inner'>
-		<h2>Как применять принципы бережливости</h2>
+		<h2>Как применять принципы бережливости</h2>
 		<p class='checklist__text'>
 			Собрали чек-лист, который поможет каждому сотруднику Удокана применять принципы бережливости на работе и в повседневной жизни.
 		</p>
@@ -25,11 +28,11 @@ const tips = [
 			}
 		</ol>
 		<figure class='checklist__quote'>
-			<span class='checklist__avatar' aria-hidden='true'></span>
+			<Image src={avatar} alt='' class='checklist__avatar' />
 			<div>
 				<p class='checklist__label'>Слово мастера</p>
 				<blockquote>
-					«Удокан — современный комбинат с новым дорогостоящим оборудованием. В начале работы я пылинки с него сдувал, так опасался что-то повредить. Сейчас привык, но всё равно очень аккуратно обращаюсь. Я на нём не год-два работать собираюсь, можно сказать, это моё хозяйство, вот я к нему бережно и отношусь».
+					«Удокан — современный комбинат с новым дорогостоящим оборудованием. В начале работы я пылинки с него сдувал: так опасался что-то повредить. Сейчас привык, но всё равно очень аккуратно обращаюсь. Я на нём не год-два работать собираюсь, можно сказать, это моё хозяйство, вот я к нему бережно и отношусь».
 				</blockquote>
 			</div>
 		</figure>
@@ -43,19 +46,11 @@ const tips = [
 		justify-content: center;
 		padding: 195px 20px 100px;
 		overflow: hidden;
-		background: #233738;
+		background: #233738 url('./assets/pattern.webp') center / 1440px auto;
+		background-blend-mode: multiply;
 		color: #f8fafd;
 	}
-	.checklist::before {
-		position: absolute;
-		content: '';
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 70px;
-		background: #eaebe8;
-		clip-path: polygon(0 0, 100% 0, 50% 100%);
-	}
+
 	.checklist::after {
 		position: absolute;
 		content: '';
@@ -142,9 +137,6 @@ const tips = [
 	@media (width < 960px) {
 		.checklist {
 			padding: 96px 20px 64px;
-		}
-		.checklist::before {
-			height: 32px;
 		}
 		h2 {
 			font-size: 30px;

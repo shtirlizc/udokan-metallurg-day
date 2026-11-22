@@ -34,7 +34,6 @@ const {
   data-quiz-home={withBase(homePath)}
   data-quiz-storage-key={storageKey}
 >
-  <!-- Placeholder scene until the final illustrations arrive. -->
   <div class="start__art" aria-hidden="true"><slot name="art" /></div>
 
   <div class="start__body">
@@ -153,19 +152,6 @@ const {
         clip-path: polygon(100% 62%, 100% 100%, 84% 100%);
       }
     }
-  }
-
-  /* Thrift: green glow from below, as on the cover options. */
-  :global(.value-quiz--thrift) .start .start__art::after {
-    content: "";
-    position: absolute;
-    right: 6%;
-    bottom: 12%;
-    width: min(60vw, 873px);
-    aspect-ratio: 873 / 394;
-    background: linear-gradient(180deg, rgb(95 249 81 / 0) 0%, #26ac1a 100%);
-    opacity: 0.4;
-    clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
   }
 </style>
 

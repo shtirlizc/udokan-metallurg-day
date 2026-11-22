@@ -9,7 +9,6 @@ import Tag from "../tag.astro";
 
   <div class="safety__head">
     <ul>
-      <Tag color="#FF4400" textColor="light">Новинка</Tag>
       <Tag color="#C8FF00">Ценность | Игра</Tag>
     </ul>
 
@@ -36,6 +35,12 @@ import Tag from "../tag.astro";
 
     &.is-tile-visible .safety__bg {
       transform: scale(1);
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      &.is-tile-visible:hover .safety__bg {
+        transform: scale(1.05);
+      }
     }
 
     &::before {

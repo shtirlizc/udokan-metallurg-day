@@ -203,6 +203,8 @@ const {
 
     const messages = JSON.parse(body.dataset.messages ?? "{}");
     const count = result.correctAnswersCount;
+    const level = count <= 3 ? "low" : count <= 5 ? "mid" : "high";
+    body.closest<HTMLElement>(".result")!.dataset.resultLevel = level;
     const legend = body.querySelector(".result__legend");
     const text = body.querySelector(".result__text");
 
@@ -210,8 +212,7 @@ const {
       legend.textContent = `${count}/${result.totalAnswers} правильных ответов`;
     }
     if (text) {
-      text.textContent =
-        count <= 3 ? messages.low : count <= 5 ? messages.mid : messages.high;
+      text.textContent = messages[level];
     }
 
     const icons = Array.from(
@@ -227,9 +228,7 @@ const {
       return;
     }
 
-    const delay = document.documentElement.hasAttribute(
-      "data-astro-transition",
-    )
+    const delay = document.documentElement.hasAttribute("data-astro-transition")
       ? 1.5
       : 0;
 

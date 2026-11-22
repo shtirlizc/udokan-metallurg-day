@@ -1,0 +1,187 @@
+---
+import { Image } from "astro:assets";
+import { withBase } from "../../utils/paths";
+import Tag from "../tag.astro";
+import gameBackground from "./assets/thrift-game-bg.webp";
+import articleBackground from "./assets/thrift-article-bg.webp";
+import articleCharacters from "./assets/thrift-article-chars.webp";
+
+const cards = [
+  {
+    type: "game",
+    title: ["Заботимся", "о природе", "и ресурсах"],
+    label: "Ценность | Игра",
+    color: "#C8FF00",
+    href: "/бережливость/",
+    background: gameBackground,
+  },
+  {
+    type: "article",
+    title: [
+      "Кодекс Удокана.",
+      "Бережливость",
+      "и рациональное",
+      "использование",
+      "ресурсов",
+    ],
+    label: "Кодекс Удокана | Статья",
+    color: "#E88EED",
+    href: "/бережливость-и-рациональное-использование-ресурсов/",
+    background: articleBackground,
+  },
+];
+---
+
+{
+  cards.map((card) => (
+    <section
+      class:list={["thrift-card", `thrift-card--${card.type}`]}
+      data-tile-reveal
+    >
+      <Image
+        src={card.background}
+        class="thrift-card__background"
+        widths={[480, 720, 1080, 1440]}
+        sizes="(width < 960px) 100vw, 50vw"
+        alt=""
+      />
+      {card.type === "article" && (
+        <div class="thrift-card__characters">
+          <Image
+            src={articleCharacters}
+            widths={[480, 720, 1080]}
+            sizes="(width < 960px) 82vw, 41vw"
+            alt=""
+          />
+        </div>
+      )}
+      <div class="thrift-card__head">
+        <ul>
+          <Tag color="#FF4400" textColor="light">
+            Новинка
+          </Tag>
+          <Tag color={card.color}>{card.label}</Tag>
+        </ul>
+        <h2>
+          {card.title.map((line) => (
+            <span>{line} </span>
+          ))}
+        </h2>
+      </div>
+      <a href={withBase(card.href)}>{card.title.join(" ")}</a>
+    </section>
+  ))
+}
+
+<style>
+  .thrift-card {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 720 / 1014;
+    container-type: inline-size;
+    color: var(--color-white);
+    background: #171d2c;
+  }
+
+  .thrift-card__background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.2);
+    transition: transform calc(1.5 * var(--transition-long)) var(--transition-f);
+  }
+
+  .thrift-card.is-tile-visible .thrift-card__background {
+    transform: scale(1);
+  }
+
+  .thrift-card__characters {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 82%;
+    opacity: 0;
+    transform: translateX(48px);
+    transition:
+      opacity calc(1.5 * var(--transition-long)) var(--transition-f),
+      transform calc(1.5 * var(--transition-long)) var(--transition-f);
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  .thrift-card.is-tile-visible .thrift-card__characters {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .thrift-card--article.is-tile-visible:hover .thrift-card__characters {
+      transform: scale(1.05);
+      transform-origin: right bottom;
+    }
+
+    .thrift-card--game.is-tile-visible:hover .thrift-card__background {
+      transform: scale(1.05);
+    }
+  }
+
+  .thrift-card__head {
+    position: relative;
+    padding: clamp(16px, 4.1667cqw, 30px);
+
+    ul {
+      display: flex;
+      gap: 5px;
+      padding: 0;
+    }
+
+    :global(.tag) {
+      height: clamp(24px, 5.5556cqw, 40px);
+      font-size: clamp(10px, 1.9444cqw, 14px);
+      line-height: 1;
+    }
+
+    h2 {
+      margin-top: clamp(10px, 2.7778cqw, 20px);
+      font-family: var(--font-bebas-neue-cyrillic), sans-serif;
+      font-size: 13.8889cqw;
+      font-weight: 700;
+      line-height: 90%;
+      text-transform: uppercase;
+    }
+
+    span {
+      display: block;
+    }
+  }
+
+  .thrift-card--article h2 {
+    font-size: 9.7222cqw;
+  }
+
+  .thrift-card a {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    font-size: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .thrift-card__background,
+    .thrift-card__characters {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import "../../scripts/tile-reveal";
+</script>

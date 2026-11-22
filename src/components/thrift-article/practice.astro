@@ -1,20 +1,23 @@
 ---
-import Placeholder from './placeholder.astro';
+import { Image } from 'astro:assets';
+import planningScene from './assets/planning-scene-new.webp';
+import equipmentScene from './assets/equipment-scene.webp';
 
-// Each scene will become an animated illustration (see the article brief).
 const scenes = [
 	{
 		title: 'Чёткое планирование и организация работы',
+		image: planningScene,
 		text: [
 			'На карьере логистика часто сопряжена со сложностями, поэтому задача горного диспетчера — выстроить процессы так, чтобы минимизировать риски и не допускать простоев. Команда работает по заранее согласованным схемам, но при изменении условий готова оперативно перестроиться и применить другое решение. Такой подход позволяет нам не тратить время и силы и добиваться стабильно высоких результатов без перерасхода ресурсов.',
 		],
-		formula: 'Чёткое планирование работы → меньше простоев и потерянного времени → выше эффективность',
+		formula: ['Чёткое планирование работы →', 'меньше простоев и потерянного времени →', 'выше эффективность'],
 	},
 	{
 		title: 'Бережное отношение к технике',
+		image: equipmentScene,
 		text: [
-			'В карьерах Удокана работают десятки самосвалов, в том числе БелАЗы грузоподъёмностью 240 тонн, экскаваторы, бульдозеры, погрузчики, автогрейдеры и другие машины. Суточный рекорд добычи — 168 000 кубометров горной массы. Выдающийся результат мы получили благодаря грамотной организации процессов и эффективному использованию оборудования.',
-			'Рост производительности за счёт перегруза техники — не наш метод. В условиях санкций и импортозамещающих поставок замену самосвала или буровой машины можно прождать полгода. Поставить рекорд ценой потерянной машины — значит подвести всю компанию.',
+			'В карьерах Удокана работают десятки самосвалов, в том числе БелАЗы грузоподъёмностью 240 тонн, экскаваторы, бульдозеры, погрузчики, автогрейдеры и другие машины. Суточный рекорд добычи — 168 000 кубометров горной массы. Этот результат мы получили благодаря грамотной организации процессов и эффективному использованию оборудования.',
+			'Рост производительности за счёт перегруза техники — не наш метод. В условиях санкций и импортозамещающих поставок замену самосвала или буровой машины можно прождать не один месяц. Установить рекорд ценой потерянной машины — значит подвести всю компанию.',
 		],
 		formula: 'Беречь оборудование — значит заботиться о стабильной работе всего предприятия',
 	},
@@ -25,12 +28,12 @@ const scenes = [
 	<h2>Что для нас бережливость на деле</h2>
 	{
 		scenes.map((scene) => (
-			<article class='practice__scene'>
-				<Placeholder class='practice__art' ratio='960 / 810' />
+			<article class='practice__scene' data-article-reveal>
+				<Image src={scene.image} alt='' class='practice__art' />
 				<div class='practice__body'>
 					<h3>{scene.title}</h3>
 					{scene.text.map((paragraph) => <p>{paragraph}</p>)}
-					<p class='practice__formula'>{scene.formula}</p>
+					<p class='practice__formula'>{Array.isArray(scene.formula) ? scene.formula.map((line) => <span>{line}</span>) : scene.formula}</p>
 				</div>
 			</article>
 		))
@@ -46,34 +49,40 @@ const scenes = [
 		max-width: 781px;
 		margin: 0 auto;
 		padding: 100px 0;
+		text-align: center;
 		font-size: 54px;
 		font-weight: 600;
 		line-height: 1;
 	}
 	.practice__scene {
 		display: grid;
-		grid-template-columns: 2fr 1fr;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 		align-items: center;
-		gap: 50px;
-		min-height: 810px;
-		padding-right: 50px;
+		gap: 0;
+		min-height: min(56.25vw, 1080px);
+
 
 		&:nth-of-type(even) {
-			grid-template-columns: 1fr 2fr;
-			padding: 0 0 0 50px;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+
 			:global(.practice__art) {
 				order: 1;
 			}
 		}
 	}
 	:global(.practice__art) {
+		width: 100%;
 		height: 100%;
+		object-fit: cover;
 	}
 	.practice__body {
 		display: flex;
 		flex-direction: column;
 		gap: 20px;
-		max-width: 380px;
+		width: 100%;
+		max-width: 480px;
+		justify-self: center;
+		padding: 40px 50px;
 
 		h3 {
 			font-size: 30px;
@@ -87,9 +96,12 @@ const scenes = [
 			line-height: 20px;
 		}
 	}
+	.practice__formula span {
+		display: block;
+	}
 	.practice__body .practice__formula {
 		padding: 16px 0 16px 16px;
-		border-left: 5px solid #e0f68a;
+		border-left: 5px solid #223535;
 		color: #223535;
 		font-size: 16px;
 		font-weight: 600;
@@ -112,6 +124,9 @@ const scenes = [
 				order: 0;
 			}
 		}
+		:global(.practice__art) {
+			height: auto;
+		}
 		.practice__body {
 			max-width: none;
 			padding: 0 20px;
@@ -126,3 +141,29 @@ const scenes = [
 		}
 	}
 </style>
+
+<script>
+	import { gsap } from 'gsap';
+
+	function initArticleReveal() {
+		const scenes = document.querySelectorAll<HTMLElement>('[data-article-reveal]:not([data-reveal-initialized])');
+		if (!scenes.length) return;
+		scenes.forEach((scene) => scene.dataset.revealInitialized = 'true');
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+		const observer = new IntersectionObserver((entries) => {
+			entries.forEach(({ target, isIntersecting }) => {
+				if (!isIntersecting) return;
+				gsap.to(target, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' });
+				observer.unobserve(target);
+			});
+		}, { threshold: 0.15 });
+		scenes.forEach((scene) => observer.observe(scene));
+		document.addEventListener('astro:before-swap', () => {
+			observer.disconnect();
+			gsap.killTweensOf(scenes);
+		}, { once: true });
+	}
+
+	document.addEventListener('astro:page-load', initArticleReveal);
+</script>

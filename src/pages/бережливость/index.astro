@@ -1,11 +1,13 @@
 ---
+import { Image } from "astro:assets";
+import background from "./assets/bg.webp";
+import characters from "./assets/start-chars.webp";
 import MainLayout from "../../layouts/main.astro";
 import ValueQuizLayout from "../../layouts/value-quiz-layout.astro";
 import Start from "../../components/value-quiz/start.astro";
 import { QUIZ_STORAGE_KEYS, THRIFT_META } from "../../config/quizzes";
 ---
 
-<!-- Cover placeholder: the client is choosing between three cover options. -->
 <MainLayout {...THRIFT_META}>
   <ValueQuizLayout theme="thrift">
     <Start
@@ -15,6 +17,70 @@ import { QUIZ_STORAGE_KEYS, THRIFT_META } from "../../config/quizzes";
       homePath="/бережливость"
       storageKey={QUIZ_STORAGE_KEYS.thrift}
       buttonView="round"
-    />
+    >
+      <div slot="art" class="thrift-start">
+        <div class="thrift-start__background" data-transition-image>
+          <Image src={background} alt="" loading="eager" />
+        </div>
+        <div
+          class="thrift-start__characters"
+          data-thrift-characters
+          data-transition-image
+        >
+          <Image src={characters} alt="" loading="eager" />
+        </div>
+      </div>
+    </Start>
   </ValueQuizLayout>
 </MainLayout>
+
+<style>
+  .thrift-start,
+  .thrift-start__background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .thrift-start__background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .thrift-start__characters {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: min(90vw, 480px);
+
+    @media (prefers-reduced-motion: no-preference) {
+      opacity: 0;
+      transform: translateY(32px);
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: right bottom;
+    }
+
+    @media (width >= 960px) and (orientation: landscape) {
+      width: 60%;
+      height: 100%;
+    }
+  }
+
+  :global(.value-quiz--thrift .start) {
+    @media (width < 960px), (orientation: portrait) {
+      padding-bottom: min(90vw, 480px);
+    }
+  }
+</style>
+
+<script>
+  import "../../scripts/thrift-characters";
+</script>
