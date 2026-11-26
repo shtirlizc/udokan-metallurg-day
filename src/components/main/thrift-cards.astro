@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import { withBase } from "../../utils/paths";
 import Tag from "../tag.astro";
+import Logo from "../../assets/logo.svg";
 import gameBackground from "./assets/thrift-game-bg.webp";
 import articleBackground from "./assets/thrift-article-bg.webp";
 import articleCharacters from "./assets/thrift-article-chars.webp";
@@ -55,6 +56,11 @@ const cards = [
           />
         </div>
       )}
+      {card.type === "game" && (
+        <div class="thrift-card__logo" aria-label="Удоканская медь">
+          <Logo />
+        </div>
+      )}
       <div class="thrift-card__head">
         <ul>
           <Tag color="#FF4400" textColor="light">
@@ -95,6 +101,19 @@ const cards = [
 
   .thrift-card.is-tile-visible .thrift-card__background {
     transform: scale(1);
+  }
+
+  .thrift-card__logo {
+    position: absolute;
+    left: 3%;
+    bottom: 3%;
+    width: 32%;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
   }
 
   .thrift-card__characters {
