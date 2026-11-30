@@ -1,5 +1,6 @@
 ---
 import Link from "../link.astro";
+import Logo from "../logo.astro";
 import ResultIcon from "../../assets/result-icon.svg";
 import type { QuizStorageKey } from "../../config/quizzes";
 import { pageSlide } from "../../transitions/page-slide";
@@ -42,6 +43,9 @@ const {
     data-quiz-storage-key={storageKey}
     data-messages={JSON.stringify(messages)}
   >
+    <div class="result__logo">
+      <Logo />
+    </div>
     <ul class="result__chart">
       {
         questionNumbers.map(() => (
@@ -107,6 +111,10 @@ const {
         padding: 0 59px;
         max-width: min(46vw, 726px);
       }
+    }
+
+    & .result__logo {
+      margin-bottom: var(--space24);
     }
 
     & .result__chart {
