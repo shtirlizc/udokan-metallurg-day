@@ -27,7 +27,6 @@ const cards = [
     ],
     label: "Кодекс Удокана | Статья",
     color: "#E88EED",
-    href: "/бережливость-и-рациональное-использование-ресурсов/",
     background: articleBackground,
   },
 ];
@@ -64,7 +63,7 @@ const cards = [
       <div class="thrift-card__head">
         <ul>
           <Tag color="#FF4400" textColor="light">
-            Новинка
+            {card.type === "article" ? "Скоро" : "Новинка"}
           </Tag>
           <Tag color={card.color}>{card.label}</Tag>
         </ul>
@@ -74,7 +73,7 @@ const cards = [
           ))}
         </h2>
       </div>
-      <a href={withBase(card.href)}>{card.title.join(" ")}</a>
+      {card.href && <a href={withBase(card.href)}>{card.title.join(" ")}</a>}
     </section>
   ))
 }
@@ -140,11 +139,6 @@ const cards = [
   }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .thrift-card--article.is-tile-visible:hover .thrift-card__characters {
-      transform: scale(1.05);
-      transform-origin: right bottom;
-    }
-
     .thrift-card--game.is-tile-visible:hover .thrift-card__background {
       transform: scale(1.05);
     }
@@ -178,6 +172,10 @@ const cards = [
     span {
       display: block;
     }
+  }
+
+  .thrift-card--article {
+    filter: grayscale(1);
   }
 
   .thrift-card--article h2 {
