@@ -72,7 +72,12 @@ const { id, title, video, dialogLabel, bg, charts = null } = Astro.props;
   </div>
 </section>
 
-<dialog id={`${id}-video`} class="video-dialog" aria-label={dialogLabel}>
+<dialog
+  id={`${id}-video`}
+  class="video-dialog"
+  aria-label={dialogLabel}
+  data-video-id={id}
+>
   <div class="video-dialog__wrap is-paused">
     <button
       type="button"
@@ -613,6 +618,9 @@ const { id, title, video, dialogLabel, bg, charts = null } = Astro.props;
 </script>
 
 <script>
+  import { reachGoal } from "../utils/metrika";
+  import { trackVideo } from "../utils/video-metrika";
+
   function initVideoBlock(dialog: HTMLDialogElement) {
     const trigger = document.getElementById(`${dialog.id}-trigger`);
     const videoWrap = dialog?.querySelector<HTMLElement>(".video-dialog__wrap");
@@ -640,6 +648,9 @@ const { id, title, video, dialogLabel, bg, charts = null } = Astro.props;
       return;
 
     dialog.dataset.initialized = "true";
+    const videoId = dialog.dataset.videoId || dialog.id;
+    const videoTitle = dialog.getAttribute("aria-label") || videoId;
+    const resetVideoTracking = trackVideo(video, videoId, videoTitle);
 
     let closeFallback: number | undefined;
     let closeOnTransitionEnd: ((event: TransitionEvent) => void) | undefined;
@@ -697,7 +708,10 @@ const { id, title, video, dialogLabel, bg, charts = null } = Astro.props;
 
     const playVideo = () => {
       cancelPendingClose();
-      if (video.ended) video.currentTime = 0;
+      if (video.ended) {
+        resetVideoTracking();
+        video.currentTime = 0;
+      }
       void video.play().catch(updatePlaybackState);
     };
 
@@ -708,6 +722,7 @@ const { id, title, video, dialogLabel, bg, charts = null } = Astro.props;
       videoWrap.classList.remove("is-closing");
       video.currentTime = 0;
       resetProgress();
+      resetVideoTracking();
     };
 
     const closeDialog = () => {
@@ -732,7 +747,10 @@ const { id, title, video, dialogLabel, bg, charts = null } = Astro.props;
       cancelPendingClose();
       dialog.classList.remove("is-closing");
       videoWrap.classList.remove("is-closing");
-      if (!dialog.open) dialog.showModal();
+      if (!dialog.open) {
+        dialog.showModal();
+        reachGoal("video_open", { video_id: videoId, video_title: videoTitle });
+      }
       playVideo();
     });
 
@@ -773,6 +791,15 @@ const { id, title, video, dialogLabel, bg, charts = null } = Astro.props;
     video.addEventListener("loadedmetadata", updateProgress);
     video.addEventListener("durationchange", updateProgress);
     video.addEventListener("timeupdate", updateProgress);
+
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        video.pause();
+        cancelPendingClose();
+      },
+      { once: true },
+    );
   }
 
   function initVideoBlocks() {

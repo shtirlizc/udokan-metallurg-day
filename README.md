@@ -1,5 +1,10 @@
 # Astro Starter Kit: Minimal
 
+## Яндекс Метрика
+
+События переходов, кликов и просмотров видео: [настройка целей и проверка](docs/metrika.md).
+Проверка логики аналитики: `npm test`.
+
 ## Деплой на GitHub Pages
 
 Workflow `.github/workflows/deploy.yml` собирает сайт на Node.js 24 и публикует

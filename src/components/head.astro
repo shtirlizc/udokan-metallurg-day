@@ -111,18 +111,11 @@ const cover = new URL(withBase(coverSrc), Astro.site);
       trackLinks: true,
       defer: true,
     });
-
-    let previousUrl = document.referrer;
-
-    document.addEventListener("astro:page-load", () => {
-      const currentUrl = location.href;
-      ym(113155978, "hit", currentUrl, { referer: previousUrl });
-      previousUrl = currentUrl;
-    });
   </script>
   <!-- Yandex.Metrika counter -->
 
   <script>
+    import "../scripts/metrika";
     import type { TransitionBeforeSwapEvent } from "astro:transitions/client";
     import { prepareSafetyResultCharacters } from "../scripts/safety-result-characters";
 
