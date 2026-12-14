@@ -113,6 +113,26 @@ function initNewYear() {
   const screenHash = (screen: Screen) =>
     screen.type === "intro" ? "" : `#${screen.type}-${screen.index + 1}`;
 
+  const revealScene = (active: HTMLElement) => {
+    if (reducedMotion.matches) return;
+    active
+      .querySelectorAll<HTMLElement>("[data-ny-reveal]")
+      .forEach((part, index) => {
+        part.animate(
+          [
+            { opacity: 0, translate: "0 14px" },
+            { opacity: 1, translate: "0 0" },
+          ],
+          {
+            duration: 650,
+            delay: index * 90,
+            easing: "cubic-bezier(.2,.7,.2,1)",
+            fill: "backwards",
+          },
+        );
+      });
+  };
+
   const showScreen = (
     screen: Screen,
     history: "push" | "replace" | "none" = "push",
@@ -131,6 +151,10 @@ function initNewYear() {
       (candidate) => candidate.dataset.nyScreen === screenId,
     )!;
     screens.forEach((candidate) => {
+      candidate.getAnimations({ subtree: true }).forEach((animation) => {
+        if (animation.effect?.getTiming().iterations !== Infinity)
+          animation.cancel();
+      });
       candidate.hidden = candidate !== active;
     });
     root
@@ -160,14 +184,7 @@ function initNewYear() {
         `${location.pathname}${location.search}${hash}`,
       );
     }
-    if (!reducedMotion.matches)
-      active.animate(
-        [
-          { opacity: 0, transform: "translateY(12px)" },
-          { opacity: 1, transform: "translateY(0)" },
-        ],
-        { duration: 360, easing: "cubic-bezier(.2,.7,.2,1)" },
-      );
+    if (root.dataset.nyReady === "ready") revealScene(active);
     if (focus) {
       active.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -312,7 +329,28 @@ function initNewYear() {
   document.addEventListener("visibilitychange", updateVisibility, { signal });
   updateVisibility();
   showScreen(resolveScreen(), "replace", false);
+  const finishAppearance = () => {
+    if (signal.aborted || root.dataset.nyReady === "ready") return;
+    root.dataset.nyReady = "ready";
+    revealScene(screens.find((screen) => !screen.hidden)!);
+  };
+  const appearanceTimeout = window.setTimeout(finishAppearance, 2500);
+  const backdrop =
+    current.type === "intro"
+      ? ".ny-backdrop--intro img"
+      : ".ny-backdrop--game img";
+  const initialImages = root.querySelectorAll<HTMLImageElement>(
+    `${backdrop}, .ny-garland > img, [data-ny-screen]:not([hidden]) img`,
+  );
+  void Promise.all([
+    document.fonts.ready,
+    ...[...initialImages].map((image) => image.decode().catch(() => undefined)),
+  ]).then(() => {
+    window.clearTimeout(appearanceTimeout);
+    finishAppearance();
+  });
   cleanup = () => {
+    window.clearTimeout(appearanceTimeout);
     controller.abort();
     cleanup = undefined;
   };

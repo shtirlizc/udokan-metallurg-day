@@ -1,3 +1,6 @@
+html:has([data-new-year]) {
+  background: #6a53a8;
+}
 .new-year {
   --ny-purple: #6a53a8;
   --ny-gold: #ffbf00;
@@ -30,6 +33,12 @@
   h1:focus {
     outline: none;
   }
+}
+.new-year[data-ny-ready="pending"] {
+  opacity: 0;
+}
+.new-year[data-ny-ready="ready"] {
+  animation: ny-page-in 900ms ease-out both;
 }
 
 .ny-backdrops,
@@ -395,7 +404,7 @@
   z-index: 1;
   width: 34%;
   height: auto;
-  bottom: 8%;
+  bottom: -35px;
   left: -2%;
 }
 .ny-result__pair {
@@ -403,7 +412,7 @@
   z-index: 3;
   width: 61%;
   height: auto;
-  bottom: -10px;
+  bottom: -35px;
   right: -25px;
 }
 .ny-share {
@@ -505,38 +514,30 @@
 }
 .ny-garland > img {
   display: block;
-  filter: blur(5px);
+}
+.ny-garland > .ny-garland__shine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  filter: brightness(1.7) blur(2px);
+  mix-blend-mode: screen;
+  animation: ny-garland-shine 5.2s ease-in-out infinite;
+}
+.ny-garland--bottom .ny-garland__shine {
+  animation-delay: -2.6s;
 }
 .ny-garland--top {
   right: -24px;
   top: -35px;
   transform-origin: right top;
+  mask-image: linear-gradient(to bottom, #000 0% 78%, transparent 100%);
 }
 .ny-garland--bottom {
   left: -120px;
   bottom: 70px;
   transform-origin: left bottom;
   transform: rotate(18deg) scale(0.8);
-}
-.ny-glow {
-  position: absolute;
-  left: var(--glow-x);
-  top: var(--glow-y);
-  width: 54px;
-  height: 85px;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  filter: blur(15px);
-  animation: ny-bulb-glow 4.8s ease-in-out infinite;
-}
-.ny-glow--gold {
-  background: #ffd100;
-  box-shadow: 0 0 30px 12px #ffc60080;
-  animation-delay: -2.4s;
-}
-.ny-glow--cream {
-  background: #fff9d8;
-  box-shadow: 0 0 30px 12px #fff5d080;
 }
 .ny-sr-only {
   position: absolute !important;
@@ -583,13 +584,21 @@
     transform: translate3d(var(--drift), calc(100svh + 32px), 0);
   }
 }
-@keyframes ny-bulb-glow {
+@keyframes ny-page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ny-garland-shine {
   0%,
   100% {
-    opacity: 0.08;
+    opacity: 0;
   }
   50% {
-    opacity: 0.8;
+    opacity: 0.65;
   }
 }
 .new-year.is-inactive * {
@@ -801,7 +810,7 @@
   .ny-result__gesture {
     left: 0;
     width: 36%;
-    bottom: 13%;
+    bottom: 0;
   }
   .ny-result__pair {
     width: 58%;
@@ -826,6 +835,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .new-year,
   .new-year *,
   .new-year *::before,
   .new-year *::after {
@@ -842,7 +852,7 @@
   .ny-snow {
     display: none;
   }
-  .ny-glow {
-    opacity: 0.2;
+  .ny-garland__shine {
+    opacity: 0;
   }
 }
