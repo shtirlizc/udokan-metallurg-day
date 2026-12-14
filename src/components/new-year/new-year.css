@@ -530,6 +530,9 @@ html:has([data-new-year]) {
 .ny-garland {
   position: absolute;
 }
+.ny-light-filters {
+  position: absolute;
+}
 .ny-garland > img {
   display: block;
 }
@@ -538,12 +541,12 @@ html:has([data-new-year]) {
   top: 0;
   left: 0;
   opacity: 0;
-  filter: brightness(1.7) blur(2px);
+  filter: var(--ny-color-filter) brightness(1.7) blur(4px);
   mix-blend-mode: screen;
-  animation: ny-garland-shine 5.2s ease-in-out infinite;
+  animation: ny-garland-shine 4.8s ease-in-out infinite;
 }
-.ny-garland--bottom .ny-garland__shine {
-  animation-delay: -2.6s;
+.ny-garland > .ny-garland__shine--cream {
+  animation-delay: -2.4s;
 }
 .ny-garland--top {
   right: -24px;
@@ -552,6 +555,9 @@ html:has([data-new-year]) {
   mask-image: linear-gradient(to bottom, #000 0% 78%, transparent 100%);
 }
 .ny-garland--bottom {
+  /* Preserve the original anchor while the SVG continues below its former crop. */
+  width: 1008px;
+  height: 259px;
   left: -120px;
   bottom: 70px;
   transform-origin: left bottom;
@@ -625,10 +631,10 @@ html:has([data-new-year]) {
 @keyframes ny-garland-shine {
   0%,
   100% {
-    opacity: 0;
+    opacity: 0.08;
   }
   50% {
-    opacity: 0.65;
+    opacity: 0.8;
   }
 }
 .new-year.is-inactive * {

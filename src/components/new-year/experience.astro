@@ -52,10 +52,37 @@ const snowflakes = Array.from({ length: 60 }, (_, i) => ({
   </header>
 
   <div class="ny-garlands" aria-hidden="true">
+    <svg class="ny-light-filters" width="0" height="0" focusable="false">
+      <defs>
+        <filter id="ny-gold-lamps" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 -7 0 4.2"
+            result="color"></feColorMatrix>
+          <feComposite in="color" in2="SourceAlpha" operator="in"></feComposite>
+        </filter>
+        <filter id="ny-cream-lamps" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 5 0 -3"
+            result="color"></feColorMatrix>
+          <feComposite in="color" in2="SourceAlpha" operator="in"></feComposite>
+        </filter>
+      </defs>
+    </svg>
     <div class="ny-garland ny-garland--top">
       <img src={asset("garland-top.svg")} width="413" height="333" alt="" />
       <img
-        class="ny-garland__shine"
+        class="ny-garland__shine ny-garland__shine--gold"
+        style="--ny-color-filter: url(#ny-gold-lamps)"
+        src={asset("garland-top.svg")}
+        width="413"
+        height="333"
+        alt=""
+      />
+      <img
+        class="ny-garland__shine ny-garland__shine--cream"
+        style="--ny-color-filter: url(#ny-cream-lamps)"
         src={asset("garland-top.svg")}
         width="413"
         height="333"
@@ -63,12 +90,21 @@ const snowflakes = Array.from({ length: 60 }, (_, i) => ({
       />
     </div>
     <div class="ny-garland ny-garland--bottom">
-      <img src={asset("garland-bottom.svg")} width="1008" height="259" alt="" />
+      <img src={asset("garland-bottom.svg")} width="1008" height="350" alt="" />
       <img
-        class="ny-garland__shine"
+        class="ny-garland__shine ny-garland__shine--gold"
+        style="--ny-color-filter: url(#ny-gold-lamps)"
         src={asset("garland-bottom.svg")}
         width="1008"
-        height="259"
+        height="350"
+        alt=""
+      />
+      <img
+        class="ny-garland__shine ny-garland__shine--cream"
+        style="--ny-color-filter: url(#ny-cream-lamps)"
+        src={asset("garland-bottom.svg")}
+        width="1008"
+        height="350"
         alt=""
       />
     </div>
