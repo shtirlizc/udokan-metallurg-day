@@ -340,7 +340,7 @@ function initNewYear() {
       ? ".ny-backdrop--intro img"
       : ".ny-backdrop--game img";
   const initialImages = root.querySelectorAll<HTMLImageElement>(
-    `${backdrop}, .ny-garland > img, [data-ny-screen]:not([hidden]) img`,
+    `${backdrop}, .ny-frost img, .ny-garland > img, [data-ny-screen]:not([hidden]) img`,
   );
   void Promise.all([
     document.fonts.ready,

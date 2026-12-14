@@ -24,8 +24,15 @@ const snowflakes = Array.from({ length: 60 }, (_, i) => ({
 >
   <div class="ny-backdrops" aria-hidden="true">
     <picture class="ny-backdrop ny-backdrop--intro" data-transition-image>
-      <source media="(max-width: 767px)" srcset={asset("intro-mobile.webp")} />
-      <img src={asset("intro-desktop.webp")} alt="" fetchpriority="high" />
+      <source
+        media="(prefers-reduced-motion: reduce) and (max-width: 767px)"
+        srcset={asset("intro-mobile.webp")}
+      />
+      <source
+        media="(prefers-reduced-motion: reduce)"
+        srcset={asset("intro-desktop.webp")}
+      />
+      <img src={asset("belaz-orbit-demo.webp")} alt="" fetchpriority="high" />
     </picture>
     <picture class="ny-backdrop ny-backdrop--game">
       <source
@@ -34,6 +41,10 @@ const snowflakes = Array.from({ length: 60 }, (_, i) => ({
       />
       <img src={asset("background-desktop.webp")} alt="" />
     </picture>
+  </div>
+
+  <div class="ny-frost" aria-hidden="true">
+    <img src={asset("intro-frost.webp")} width="1440" height="810" alt="" />
   </div>
 
   <header class="ny-header">
