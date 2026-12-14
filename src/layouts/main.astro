@@ -1,6 +1,5 @@
 ---
 import Head from "../components/head.astro";
-import MetrikaNoscript from "../components/metrika-noscript.astro";
 
 interface Props {
   title?: string;
@@ -23,8 +22,6 @@ const { title, description, coverSrc, coverAlt, ogType } = Astro.props;
   />
 
   <body>
-    <MetrikaNoscript />
-
     <slot />
   </body>
 </html>
