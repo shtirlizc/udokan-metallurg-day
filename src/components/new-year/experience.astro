@@ -1,0 +1,358 @@
+---
+import Logo from "../logo.astro";
+import { withBase } from "../../utils/paths";
+import { newYearGifts, newYearQuestions } from "../../data/new-year";
+import "./new-year.css";
+
+const asset = (name: string) => withBase(`/new-year/${name}`);
+const snowflakes = Array.from({ length: 60 }, (_, i) => ({
+  x: (i * 37 + 13) % 101,
+  size: 2 + (i % 5),
+  duration: 13 + ((i * 7) % 18),
+  delay: -((i * 13) % 35),
+  drift: ((i * 19) % 100) - 50,
+  opacity: 0.2 + ((i * 3) % 6) / 10,
+}));
+---
+
+<main
+  class="new-year"
+  data-new-year
+  data-stage="intro"
+  style={`--ny-choice-paper: url("${asset("choice-paper.webp")}")`}
+>
+  <div class="ny-backdrops" aria-hidden="true">
+    <picture class="ny-backdrop ny-backdrop--intro" data-transition-image>
+      <source media="(max-width: 767px)" srcset={asset("intro-mobile.webp")} />
+      <img src={asset("intro-desktop.webp")} alt="" fetchpriority="high" />
+    </picture>
+    <picture class="ny-backdrop ny-backdrop--game">
+      <source
+        media="(max-width: 767px)"
+        srcset={asset("background-mobile.webp")}
+      />
+      <img src={asset("background-desktop.webp")} alt="" />
+    </picture>
+  </div>
+
+  <header class="ny-header">
+    <Logo />
+  </header>
+
+  <div class="ny-garlands" aria-hidden="true">
+    <div class="ny-garland ny-garland--top">
+      <img src={asset("garland-top.svg")} width="413" height="333" alt="" />
+      <span class="ny-glow ny-glow--cream" style="--glow-x: 46%; --glow-y: 26%"
+      ></span>
+      <span class="ny-glow ny-glow--gold" style="--glow-x: 62%; --glow-y: 43%"
+      ></span>
+      <span class="ny-glow ny-glow--cream" style="--glow-x: 85%; --glow-y: 57%"
+      ></span>
+    </div>
+    <div class="ny-garland ny-garland--bottom">
+      <img src={asset("garland-bottom.svg")} width="1008" height="259" alt="" />
+      {
+        Array.from({ length: 9 }, (_, i) => (
+          <span
+            class:list={["ny-glow", i % 2 ? "ny-glow--gold" : "ny-glow--cream"]}
+            style={`--glow-x: ${8 + i * 10.5}%; --glow-y: ${i < 5 ? 66 - i * 5 : 47 + (i - 5) * 8}%`}
+          />
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="ny-snow" aria-hidden="true">
+    {
+      snowflakes.map((flake) => (
+        <span
+          style={`--x:${flake.x}%;--size:${flake.size}px;--duration:${flake.duration}s;--delay:${flake.delay}s;--drift:${flake.drift}px;--opacity:${flake.opacity}`}
+        />
+      ))
+    }
+  </div>
+
+  <section
+    class="ny-screen ny-intro"
+    data-ny-screen="intro"
+    aria-labelledby="ny-intro-title"
+  >
+    <div class="ny-intro__copy">
+      <h1 id="ny-intro-title" tabindex="-1">Новый год<br />уже на Удокане!</h1>
+      <p>
+        Помогите нарядить к празднику главную ёлку Удокана и заберите свой
+        подарок от Деда Мороза.
+      </p>
+      <button class="ny-button" type="button" data-ny-start>Поехали</button>
+    </div>
+  </section>
+
+  {
+    newYearQuestions.map((question, questionIndex) => (
+      <section
+        class="ny-screen ny-question"
+        data-ny-screen={`question-${questionIndex + 1}`}
+        aria-labelledby={`ny-question-${questionIndex + 1}`}
+        hidden
+      >
+        <ol class="ny-progress" aria-label={`Вопрос ${questionIndex + 1} из 7`}>
+          {newYearQuestions.map((_, index) => (
+            <li
+              aria-current={index === questionIndex ? "step" : undefined}
+              class:list={{ "is-done": index < questionIndex }}
+            >
+              <span aria-hidden="true">{index + 1}</span>
+              <span class="ny-sr-only">
+                {index === questionIndex ? "Текущий вопрос " : "Вопрос "}
+                {index + 1}
+              </span>
+            </li>
+          ))}
+        </ol>
+        <h1 id={`ny-question-${questionIndex + 1}`} tabindex="-1">
+          {question.title}
+        </h1>
+        <div
+          class="ny-choices"
+          role="group"
+          aria-labelledby={`ny-question-${questionIndex + 1}`}
+        >
+          {question.answers.map((answer, answerIndex) => (
+            <div class="ny-choice-float">
+              <button
+                class="ny-choice"
+                type="button"
+                data-ny-answer={answerIndex}
+                data-ny-question={questionIndex}
+                aria-pressed="false"
+              >
+                <span class="ny-choice__picture">
+                  <img
+                    src={asset(`${answer.image}.webp`)}
+                    alt=""
+                    loading={questionIndex === 0 ? "eager" : "lazy"}
+                    decoding="async"
+                  />
+                </span>
+                <span class="ny-choice__caption">{answer.text}</span>
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))
+  }
+
+  <section
+    class="ny-screen ny-tree-screen"
+    data-ny-screen="tree"
+    aria-labelledby="ny-tree-title"
+    hidden
+  >
+    <h1 class="ny-sr-only" id="ny-tree-title" tabindex="-1">Выбор сохранён</h1>
+    <div class="ny-tree-scene" data-ny-tree-scene>
+      <img
+        class="ny-tree-scene__tree"
+        src={asset("tree.webp")}
+        width="1230"
+        height="1562"
+        alt="Новогодняя ёлка Удокана"
+      />
+      <!-- Full-canvas ornament layers and answer characters will be supplied later. -->
+      <div
+        class="ny-tree-scene__ornaments"
+        data-ny-ornaments
+        aria-hidden="true"
+      >
+      </div>
+      <div
+        class="ny-tree-scene__characters"
+        data-ny-characters
+        aria-hidden="true"
+      >
+      </div>
+    </div>
+    <button class="ny-button" type="button" data-ny-next>Наряжаем дальше</button
+    >
+  </section>
+
+  {
+    newYearGifts.map((gift, giftIndex) => (
+      <section
+        class="ny-screen ny-result"
+        data-ny-screen={`gift-${giftIndex + 1}`}
+        aria-labelledby={`ny-gift-${giftIndex + 1}`}
+        hidden
+      >
+        <div class="ny-result__card-area">
+          <img
+            class="ny-result__person"
+            src={asset("result-person.webp")}
+            width="981"
+            height="1677"
+            alt=""
+            loading="lazy"
+          />
+          <div class="ny-postcard-float">
+            <figure class="ny-postcard">
+              <div class="ny-postcard__art" aria-hidden="true">
+                <img
+                  class="ny-postcard__image"
+                  src={asset(`postcards/gift-${giftIndex + 1}.png`)}
+                  width="1242"
+                  height="1998"
+                  alt=""
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="ny-postcard__paper">
+                <h1 id={`ny-gift-${giftIndex + 1}`} tabindex="-1">
+                  {gift.title}
+                </h1>
+                <p>{gift.text}</p>
+                <div class="ny-postcard__actions">
+                  <a
+                    href={asset(`postcards/gift-${giftIndex + 1}.png`)}
+                    download={`Подарок-Удокана-${giftIndex + 1}.png`}
+                  >
+                    <img
+                      src={asset("download.svg")}
+                      width="26"
+                      height="26"
+                      alt=""
+                    />
+                    Скачать
+                  </a>
+                  <span class="ny-postcard__divider" aria-hidden="true" />
+                  <button
+                    type="button"
+                    data-ny-share={giftIndex + 1}
+                    aria-expanded="false"
+                    aria-controls={`ny-share-${giftIndex + 1}`}
+                  >
+                    <img
+                      src={asset("share.svg")}
+                      width="24"
+                      height="24"
+                      alt=""
+                    />
+                    Поделиться
+                  </button>
+                </div>
+                <div
+                  class="ny-share"
+                  id={`ny-share-${giftIndex + 1}`}
+                  data-ny-share-menu
+                  hidden
+                >
+                  <a
+                    data-ny-social="max"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Поделиться в MAX"
+                  >
+                    <img
+                      src={asset("social-max.svg")}
+                      width="18"
+                      height="18"
+                      alt=""
+                    />
+                  </a>
+                  <a
+                    data-ny-social="vk"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Поделиться ВКонтакте"
+                  >
+                    <img
+                      src={asset("social-vk.svg")}
+                      width="23"
+                      height="14"
+                      alt=""
+                    />
+                  </a>
+                  <a
+                    data-ny-social="ok"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Поделиться в Одноклассниках"
+                  >
+                    <img
+                      src={asset("social-ok.svg")}
+                      width="13"
+                      height="23"
+                      alt=""
+                    />
+                  </a>
+                  <button
+                    type="button"
+                    data-ny-copy
+                    aria-label="Скопировать ссылку на открытку"
+                  >
+                    <img
+                      src={asset("link.svg")}
+                      width="19"
+                      height="19"
+                      alt=""
+                    />
+                  </button>
+                </div>
+              </figcaption>
+            </figure>
+            <button class="ny-restart" type="button" data-ny-start>
+              Нарядить ещё раз
+            </button>
+          </div>
+        </div>
+        <div class="ny-result__scene" aria-hidden="true">
+          <img
+            class="ny-result__gesture"
+            src={asset("result-gesture.webp")}
+            width="717"
+            height="1728"
+            alt=""
+            loading="lazy"
+          />
+          <img
+            class="ny-result__tree"
+            src={asset("tree.webp")}
+            width="1230"
+            height="1562"
+            alt=""
+            loading="lazy"
+          />
+          <img
+            class="ny-result__pair"
+            src={asset("result-pair.webp")}
+            width="1266"
+            height="1596"
+            alt=""
+            loading="lazy"
+          />
+        </div>
+      </section>
+    ))
+  }
+
+  <p
+    class="ny-status ny-sr-only"
+    role="status"
+    aria-live="polite"
+    data-ny-status
+  >
+  </p>
+  <div class="ny-copy-fallback" data-ny-copy-fallback hidden>
+    <label for="ny-share-url">Ссылка на открытку</label>
+    <input id="ny-share-url" type="url" readonly />
+    <button type="button" data-ny-copy-close>Закрыть</button>
+  </div>
+  <noscript
+    ><p class="ny-noscript">
+      Включите JavaScript, чтобы выбрать украшения и получить открытку.
+    </p></noscript
+  >
+</main>
+
+<script>
+  import "../../scripts/new-year";
+</script>
