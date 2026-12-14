@@ -57,6 +57,9 @@ function initNewYear() {
   const screens = [...root.querySelectorAll<HTMLElement>("[data-ny-screen]")];
   const next = root.querySelector<HTMLButtonElement>("[data-ny-next]")!;
   const tree = root.querySelector<HTMLElement>("[data-ny-tree-scene]")!;
+  const ornaments = [
+    ...root.querySelectorAll<HTMLImageElement>("[data-ny-ornament]"),
+  ];
   const treeTitle = root.querySelector<HTMLElement>("#ny-tree-title")!;
   const status = root.querySelector<HTMLElement>("[data-ny-status]")!;
   const fallback = root.querySelector<HTMLElement>("[data-ny-copy-fallback]")!;
@@ -156,6 +159,14 @@ function initNewYear() {
           animation.cancel();
       });
       candidate.hidden = candidate !== active;
+    });
+    const lastDecoration =
+      screen.type === "gift" ? 6 : screen.type === "tree" ? screen.index : -1;
+    ornaments.forEach((image) => {
+      const question = Number(image.dataset.nyOrnamentQuestion);
+      image.hidden =
+        question > lastDecoration ||
+        state.answers[question] !== Number(image.dataset.nyOrnamentAnswer);
     });
     root
       .querySelectorAll<HTMLButtonElement>("[data-ny-answer]")
@@ -328,7 +339,8 @@ function initNewYear() {
   };
   document.addEventListener("visibilitychange", updateVisibility, { signal });
   updateVisibility();
-  showScreen(resolveScreen(), "replace", false);
+  const initialScreen = resolveScreen();
+  showScreen(initialScreen, "replace", false);
   const finishAppearance = () => {
     if (signal.aborted || root.dataset.nyReady === "ready") return;
     root.dataset.nyReady = "ready";
@@ -336,9 +348,11 @@ function initNewYear() {
   };
   const appearanceTimeout = window.setTimeout(finishAppearance, 2500);
   const backdrop =
-    current.type === "intro"
+    initialScreen.type === "intro"
       ? ".ny-backdrop--intro img"
-      : ".ny-backdrop--game img";
+      : initialScreen.type === "tree" || initialScreen.type === "gift"
+        ? ".ny-backdrop--tree img"
+        : ".ny-backdrop--game img";
   const initialImages = root.querySelectorAll<HTMLImageElement>(
     `${backdrop}, .ny-frost img, .ny-garland > img, [data-ny-screen]:not([hidden]) img`,
   );

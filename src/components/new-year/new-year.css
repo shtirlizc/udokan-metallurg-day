@@ -1,11 +1,18 @@
 html:has([data-new-year]) {
   background: #6a53a8;
 }
+body:has([data-new-year]) {
+  background: #6a53a8;
+}
 .new-year {
   --ny-purple: #6a53a8;
   --ny-gold: #ffbf00;
+  --ny-stage-width: min(100vw, 1920px);
   position: relative;
   isolation: isolate;
+  width: 100%;
+  max-width: 1920px;
+  margin-inline: auto;
   min-height: 100svh;
   overflow: clip;
   background: #6a53a8;
@@ -48,6 +55,14 @@ html:has([data-new-year]) {
   z-index: -2;
   pointer-events: none;
 }
+.ny-backdrops,
+.ny-backdrop,
+.ny-frost,
+.ny-snow,
+.ny-garlands {
+  max-width: 1920px;
+  margin-inline: auto;
+}
 .ny-backdrop img {
   width: 100%;
   height: 100%;
@@ -71,21 +86,28 @@ html:has([data-new-year]) {
 .new-year[data-stage="intro"][data-ny-ready="ready"] .ny-frost {
   animation: ny-frost-in 3.8s ease-out 650ms both;
 }
-.ny-backdrop--intro {
+.ny-backdrop--intro,
+.ny-backdrop--tree {
   opacity: 0;
 }
 .new-year[data-stage="intro"] .ny-backdrop--intro {
   opacity: 1;
 }
-.new-year[data-stage="intro"] .ny-backdrop--game {
+.new-year[data-stage="intro"] .ny-backdrop--game,
+.new-year[data-stage="tree"] .ny-backdrop--game,
+.new-year[data-stage="gift"] .ny-backdrop--game {
   opacity: 0;
+}
+.new-year[data-stage="tree"] .ny-backdrop--tree,
+.new-year[data-stage="gift"] .ny-backdrop--tree {
+  opacity: 1;
 }
 
 .ny-header {
   position: absolute;
   z-index: 15;
   top: 40px;
-  left: max(40px, calc((100vw - 1440px) / 2 + 60px));
+  left: clamp(40px, calc(var(--ny-stage-width) / 24), 80px);
   filter: brightness(0) invert(1);
 }
 .ny-header .logo {
@@ -270,13 +292,19 @@ html:has([data-new-year]) {
   width: min(660px, 80vw);
   height: min(69svh, 710px);
 }
-.ny-tree-scene__tree {
-  display: block;
+.ny-decorated-tree {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.ny-decorated-tree > img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
+  object-position: center bottom;
 }
-.ny-tree-scene__ornaments,
 .ny-tree-scene__characters {
   position: absolute;
   inset: 0;
@@ -289,20 +317,21 @@ html:has([data-new-year]) {
 .ny-result {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: max(810px, 100svh);
-  padding: 110px max(35px, calc((100vw - 1440px) / 2 + 45px)) 35px;
+  min-height: max(100svh, calc(var(--ny-stage-width) * 0.5625));
+  padding: 0;
 }
 .ny-result__card-area {
   position: relative;
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  padding-right: 20px;
+  padding: calc(var(--ny-stage-width) * 0.035) calc(var(--ny-stage-width) / 60)
+    0 0;
 }
 .ny-postcard-float {
   position: relative;
   z-index: 3;
-  width: min(360px, 28vw);
+  width: calc(var(--ny-stage-width) * 0.2875);
   animation: ny-postcard-float 7s ease-in-out infinite;
 }
 .ny-postcard-float:hover,
@@ -332,20 +361,20 @@ html:has([data-new-year]) {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 285px;
+  min-height: calc(var(--ny-stage-width) * 0.1945);
   margin: -1px 3% 3%;
-  padding: 24px 20px 10px;
+  padding: 24px 36px 10px;
   text-align: center;
   background: white;
 }
 .ny-postcard__paper h1 {
-  font-size: 19px;
+  font-size: clamp(16px, calc(var(--ny-stage-width) / 80), 24px);
   line-height: 1.2;
   font-weight: 600;
 }
 .ny-postcard__paper p {
   margin-top: 20px;
-  font-size: 14px;
+  font-size: clamp(12px, calc(var(--ny-stage-width) * 0.00973), 19px);
   line-height: 1.4;
 }
 .ny-postcard__actions {
@@ -384,10 +413,10 @@ html:has([data-new-year]) {
 .ny-result__person {
   position: absolute;
   z-index: 4;
-  width: min(290px, 22vw);
+  width: calc(var(--ny-stage-width) * 0.235);
   height: auto;
-  bottom: -35px;
-  left: -22px;
+  bottom: calc(var(--ny-stage-width) * -0.014);
+  left: calc(var(--ny-stage-width) * 0.0125);
   pointer-events: none;
 }
 .ny-restart {
@@ -405,33 +434,31 @@ html:has([data-new-year]) {
 .ny-result__scene {
   position: relative;
   align-self: stretch;
-  min-height: 620px;
+  min-height: 0;
 }
 .ny-result__tree {
   position: absolute;
   z-index: 2;
   bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center bottom;
+  left: 8%;
+  width: 84%;
+  height: 96%;
 }
 .ny-result__gesture {
   position: absolute;
   z-index: 1;
-  width: 34%;
+  width: 33.2%;
   height: auto;
-  bottom: -35px;
-  left: -2%;
+  bottom: 8.6%;
+  left: 6.5%;
 }
 .ny-result__pair {
   position: absolute;
   z-index: 3;
-  width: 61%;
+  width: 58%;
   height: auto;
-  bottom: -35px;
-  right: -25px;
+  bottom: 1%;
+  right: -0.4%;
 }
 .ny-share {
   position: absolute;
@@ -686,14 +713,16 @@ html:has([data-new-year]) {
     font-size: 45px;
   }
   .ny-result__person {
-    left: -45px;
+    left: 0;
   }
   .ny-result__card-area {
     padding-right: 5px;
   }
   .ny-postcard-float {
-    width: 310px;
-    max-width: 38vw;
+    width: 35vw;
+  }
+  .ny-postcard__paper {
+    padding-inline: 16px;
   }
   .ny-postcard__actions {
     gap: 8px;
@@ -828,13 +857,16 @@ html:has([data-new-year]) {
   .ny-postcard__paper h1 {
     font-size: 18px;
   }
+  .ny-postcard__paper p {
+    font-size: 14px;
+  }
   .ny-postcard__actions {
-    gap: 14px;
+    gap: 10px;
     padding-top: 22px;
   }
   .ny-postcard__actions a,
   .ny-postcard__actions button {
-    font-size: 14px;
+    font-size: clamp(12px, 3.7vw, 14px);
   }
   .ny-result__person {
     display: none;

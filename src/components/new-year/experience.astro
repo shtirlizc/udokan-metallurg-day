@@ -1,5 +1,6 @@
 ---
 import Logo from "../logo.astro";
+import DecoratedTree from "./decorated-tree.astro";
 import { withBase } from "../../utils/paths";
 import { newYearGifts, newYearQuestions } from "../../data/new-year";
 import "./new-year.css";
@@ -40,6 +41,13 @@ const snowflakes = Array.from({ length: 60 }, (_, i) => ({
         srcset={asset("background-mobile.webp")}
       />
       <img src={asset("background-desktop.webp")} alt="" />
+    </picture>
+    <picture class="ny-backdrop ny-backdrop--tree">
+      <source
+        media="(max-width: 767px)"
+        srcset={asset("tree-background-mobile.webp")}
+      />
+      <img src={asset("tree-background-desktop.webp")} alt="" />
     </picture>
   </div>
 
@@ -211,20 +219,8 @@ const snowflakes = Array.from({ length: 60 }, (_, i) => ({
   >
     <h1 class="ny-sr-only" id="ny-tree-title" tabindex="-1">Выбор сохранён</h1>
     <div class="ny-tree-scene" data-ny-tree-scene data-ny-reveal>
-      <img
-        class="ny-tree-scene__tree"
-        src={asset("tree.webp")}
-        width="1230"
-        height="1562"
-        alt="Новогодняя ёлка Удокана"
-      />
-      <!-- Full-canvas ornament layers and answer characters will be supplied later. -->
-      <div
-        class="ny-tree-scene__ornaments"
-        data-ny-ornaments
-        aria-hidden="true"
-      >
-      </div>
+      <DecoratedTree />
+      <!-- Answer characters will be supplied later. -->
       <div
         class="ny-tree-scene__characters"
         data-ny-characters
@@ -375,14 +371,7 @@ const snowflakes = Array.from({ length: 60 }, (_, i) => ({
             alt=""
             loading="lazy"
           />
-          <img
-            class="ny-result__tree"
-            src={asset("tree.webp")}
-            width="1230"
-            height="1562"
-            alt=""
-            loading="lazy"
-          />
+          <DecoratedTree class="ny-result__tree" />
           <img
             class="ny-result__pair"
             src={asset("result-pair.webp")}
