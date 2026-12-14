@@ -27,6 +27,7 @@ const cards = [
     ],
     label: "Кодекс Удокана | Статья",
     color: "#E88EED",
+    href: "/бережливость-и-рациональное-использование-ресурсов/",
     background: articleBackground,
   },
 ];
@@ -63,7 +64,7 @@ const cards = [
       <div class="thrift-card__head">
         <ul>
           <Tag color="#FF4400" textColor="light">
-            {card.type === "article" ? "Скоро" : "Новинка"}
+            Новинка
           </Tag>
           <Tag color={card.color}>{card.label}</Tag>
         </ul>
@@ -172,10 +173,6 @@ const cards = [
     span {
       display: block;
     }
-  }
-
-  .thrift-card--article {
-    filter: grayscale(1);
   }
 
   .thrift-card--article h2 {
