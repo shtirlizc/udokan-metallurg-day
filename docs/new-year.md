@@ -69,6 +69,9 @@
   `postcard 01`, `postcard 2`…`postcard 5`, 3×. Это готовые файлы для скачивания.
   На странице используется верхняя иллюстративная часть этих карточек и
   обычный HTML-текст; текст в готовых PNG меняется в исходнике Figma.
+- `garland-sand.webp` — жёлто-белая гирлянда для первого ответа в вопросе 3,
+  `1440/image 361.png` из архива «Удоканская медь_ новогодний спец (1).zip».
+  Второй ответ сохраняет медно-белую гирлянду `garland-copper.webp`.
 - `garland-top.svg`, `garland-bottom.svg` — `1.svg`, `2.svg`.
 - `social-max.svg`, `social-vk.svg`, `social-ok.svg` — `Vector.svg`,
   `Frame.svg`, `Frame 191.svg`. Формат ссылки MAX сверён с
