@@ -305,6 +305,12 @@ body:has([data-new-year]) {
   object-fit: contain;
   object-position: center bottom;
 }
+.ny-decorated-tree > [data-ny-ornament] {
+  z-index: 2;
+}
+.ny-decorated-tree > [data-ny-ornament-question="2"] {
+  z-index: 1;
+}
 .ny-tree-scene__characters {
   position: absolute;
   inset: 0;
@@ -315,9 +321,14 @@ body:has([data-new-year]) {
 }
 
 .ny-result {
+  --ny-stage-width: min(100vw, 1920px, calc(100svh * 16 / 9));
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: max(100svh, calc(var(--ny-stage-width) * 0.5625));
+  grid-template-rows: minmax(0, 1fr);
+  width: var(--ny-stage-width);
+  height: 100svh;
+  min-height: 0;
+  margin-inline: auto;
   padding: 0;
 }
 .ny-result__card-area {
@@ -325,6 +336,7 @@ body:has([data-new-year]) {
   display: flex;
   justify-content: flex-end;
   align-items: center;
+  min-height: 0;
   padding: calc(var(--ny-stage-width) * 0.035) calc(var(--ny-stage-width) / 60)
     0 0;
 }
@@ -416,7 +428,7 @@ body:has([data-new-year]) {
   width: calc(var(--ny-stage-width) * 0.235);
   height: auto;
   bottom: calc(var(--ny-stage-width) * -0.014);
-  left: calc(var(--ny-stage-width) * 0.0125);
+  left: 0;
   pointer-events: none;
 }
 .ny-restart {
@@ -672,10 +684,6 @@ body:has([data-new-year]) {
   .ny-intro__copy {
     max-width: 48%;
   }
-  .ny-result {
-    grid-template-columns: minmax(0, 660px) minmax(0, 660px);
-    justify-content: center;
-  }
 }
 @media (min-width: 768px) and (max-height: 760px) {
   .ny-question {
@@ -698,9 +706,6 @@ body:has([data-new-year]) {
     padding: 16px 10px 10px;
     font-size: 16px;
   }
-  .ny-result {
-    min-height: 740px;
-  }
 }
 @media (max-width: 959px) and (min-width: 768px) {
   .ny-intro {
@@ -719,7 +724,7 @@ body:has([data-new-year]) {
     padding-right: 5px;
   }
   .ny-postcard-float {
-    width: 35vw;
+    width: calc(var(--ny-stage-width) * 0.35);
   }
   .ny-postcard__paper {
     padding-inline: 16px;
@@ -833,10 +838,11 @@ body:has([data-new-year]) {
     min-width: 230px;
   }
   .ny-result {
-    display: flex;
-    flex-direction: column;
-    min-height: 100svh;
-    padding: 100px 20px 0;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 8px;
+    width: 100%;
+    padding: 82px 20px 8px;
   }
   .ny-result__card-area {
     padding: 0;
@@ -851,13 +857,14 @@ body:has([data-new-year]) {
     border-width: 2px;
   }
   .ny-postcard__paper {
-    min-height: 290px;
-    padding: 24px 20px 12px;
+    min-height: 0;
+    padding: 18px 16px 10px;
   }
   .ny-postcard__paper h1 {
     font-size: 18px;
   }
   .ny-postcard__paper p {
+    margin-top: 12px;
     font-size: 14px;
   }
   .ny-postcard__actions {
@@ -872,11 +879,11 @@ body:has([data-new-year]) {
     display: none;
   }
   .ny-result__scene {
-    flex: 0 0 620px;
-    align-self: center;
-    width: min(130vw, 620px);
-    min-height: 620px;
-    margin-top: 35px;
+    justify-self: center;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    aspect-ratio: 8 / 9;
   }
   .ny-result__gesture {
     left: 0;
@@ -885,7 +892,7 @@ body:has([data-new-year]) {
   }
   .ny-result__pair {
     width: 58%;
-    right: -10px;
+    right: 0;
     bottom: 0;
   }
   .ny-restart {
@@ -903,6 +910,38 @@ body:has([data-new-year]) {
   }
   .ny-snow > span:nth-child(n + 41) {
     display: none;
+  }
+}
+@media (min-width: 768px) and (max-height: 700px) {
+  .ny-result .ny-postcard-float {
+    zoom: min(1, calc(100svh / 650px));
+  }
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  .ny-result {
+    padding-top: 72px;
+  }
+  .ny-result .ny-postcard-float {
+    zoom: min(1, calc((100svh - 180px) / 460px));
+  }
+  .ny-result .ny-postcard__paper {
+    padding: 12px 12px 8px;
+  }
+  .ny-result .ny-postcard__paper h1 {
+    font-size: 16px;
+  }
+  .ny-result .ny-postcard__paper p {
+    margin-top: 8px;
+    font-size: 12px;
+  }
+  .ny-result .ny-postcard__actions {
+    min-height: 44px;
+    padding-top: 8px;
+  }
+  .ny-result .ny-restart {
+    min-height: 36px;
+    margin-top: 8px;
+    padding: 4px 8px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
