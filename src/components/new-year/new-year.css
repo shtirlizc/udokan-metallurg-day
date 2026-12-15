@@ -137,6 +137,8 @@ body:has([data-new-year]) {
   min-height: 100svh;
 }
 .ny-button {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -145,19 +147,28 @@ body:has([data-new-year]) {
   padding: 18px 34px;
   border: 0;
   border-radius: 100px;
-  background: linear-gradient(180deg, #f9c107 0%, #fc940e 61.748%);
+  background: #fc940e;
   color: #fff;
-  transition:
-    background 0.25s,
-    translate 0.25s;
+  transition: translate 0.25s;
+}
+.ny-button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #f9c107 0%, #fc940e 61.748%);
+  opacity: 1;
+  transition: opacity 0.25s;
+  pointer-events: none;
 }
 .new-year .ny-button {
   font-size: 16px;
   font-weight: 500;
   line-height: 1.2;
 }
-.ny-button:hover {
-  background: #fc940e;
+.ny-button:hover::before {
+  opacity: 0;
 }
 .ny-button:active {
   translate: 0 2px;
@@ -191,6 +202,7 @@ body:has([data-new-year]) {
 }
 
 .ny-question {
+  z-index: 13;
   padding: clamp(115px, 15.5svh, 150px) 28px 80px;
   text-align: center;
 }
@@ -294,6 +306,8 @@ body:has([data-new-year]) {
   position: relative;
   grid-area: 1 / 1;
   width: 78%;
+  height: 88%;
+  min-height: 0;
   max-height: 88%;
   object-fit: contain;
 }
@@ -313,12 +327,16 @@ body:has([data-new-year]) {
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  padding: 115px 24px 48px;
+  padding: 100px 24px 20px;
 }
 .ny-tree-scene {
   position: relative;
   width: min(660px, 80vw);
-  height: min(69svh, 710px);
+  height: min(calc(100svh - 120px), 710px);
+}
+.ny-tree-scene .ny-decorated-tree {
+  transform-origin: center bottom;
+  transform: translateY(5.8%) scale(1.19);
 }
 .ny-decorated-tree {
   position: relative;
@@ -345,7 +363,9 @@ body:has([data-new-year]) {
   pointer-events: none;
 }
 .ny-tree-screen .ny-button {
-  margin-top: 24px;
+  position: absolute;
+  right: 40px;
+  bottom: 48px;
 }
 
 .ny-result {
@@ -410,7 +430,7 @@ body:has([data-new-year]) {
   background: white;
 }
 .ny-postcard__paper h1 {
-  font-size: clamp(16px, calc(var(--ny-stage-width) / 80), 24px);
+  font-size: clamp(16px, calc(var(--ny-stage-width) / 72), 27px);
   line-height: 1.2;
   font-weight: 600;
 }
@@ -503,6 +523,9 @@ body:has([data-new-year]) {
   bottom: 1%;
   right: -0.4%;
 }
+.ny-result__mobile-person {
+  display: none;
+}
 .ny-share {
   position: absolute;
   z-index: 10;
@@ -540,6 +563,18 @@ body:has([data-new-year]) {
 .ny-share a:hover,
 .ny-share button:hover {
   background: #f0ebfb;
+}
+.ny-share__status,
+.ny-share.is-copied > a,
+.ny-share.is-copied > button {
+  display: none;
+}
+.ny-share.is-copied .ny-share__status {
+  display: block;
+  padding: 8px;
+  color: var(--ny-purple);
+  font-size: 14px;
+  white-space: nowrap;
 }
 .ny-copy-fallback {
   position: fixed;
@@ -632,6 +667,41 @@ body:has([data-new-year]) {
   bottom: 0;
   transform-origin: left bottom;
   transform: scale(var(--ny-garland-scale));
+}
+.ny-garland--questions-top,
+.ny-garland--questions-bottom {
+  display: none;
+}
+.new-year:is([data-stage="question"], [data-stage="tree"]) {
+  .ny-garland--top,
+  .ny-garland--bottom {
+    display: none;
+  }
+  .ny-garland--questions-top,
+  .ny-garland--questions-bottom {
+    display: block;
+  }
+}
+.ny-garland--questions-top {
+  top: 0;
+  right: 0;
+  transform-origin: right top;
+  transform: scale(calc(0.5 * var(--ny-garland-scale)));
+}
+.new-year[data-stage="gift"] {
+  .ny-garland--bottom {
+    display: none;
+  }
+  .ny-garland--questions-bottom {
+    display: block;
+    left: calc(-73px * var(--ny-garland-scale));
+  }
+}
+.ny-garland--questions-bottom {
+  bottom: 0;
+  left: 0;
+  transform-origin: left bottom;
+  transform: scale(calc(0.5 * var(--ny-garland-scale)));
 }
 .ny-sr-only {
   position: absolute !important;
@@ -784,7 +854,7 @@ body:has([data-new-year]) {
   }
   .ny-intro h1 {
     max-width: 420px;
-    font-size: clamp(32px, 8.6vw, 42px);
+    font-size: clamp(32px, 9.6vw, 42px);
     line-height: 1.08;
     letter-spacing: 0;
   }
@@ -813,8 +883,8 @@ body:has([data-new-year]) {
     font-size: 16px;
   }
   .ny-question {
-    min-height: 770px;
-    padding: 105px 20px 32px;
+    min-height: 100svh;
+    padding: 89px 20px 32px;
   }
   .ny-progress {
     gap: 7px;
@@ -826,7 +896,7 @@ body:has([data-new-year]) {
   }
   .ny-question h1 {
     max-width: 360px;
-    margin-top: 24px;
+    margin-top: 12px;
     font-size: 26px;
     line-height: 1.1;
   }
@@ -835,24 +905,31 @@ body:has([data-new-year]) {
     gap: 0;
     max-width: 380px;
     margin-top: 30px;
-    padding: 0 15px;
+    padding: 0 23px 0 8px;
   }
   .ny-choice-float {
     align-self: flex-start;
-    width: 225px;
+    width: 205px;
     max-width: 78%;
   }
   .ny-choice-float:nth-child(2) {
     align-self: flex-end;
-    margin-top: -6px;
+    margin-top: 8px;
     padding-top: 0;
   }
   .ny-choice {
+    --card-tilt: -5deg;
     border-width: 6px;
   }
+  .ny-choice-float:nth-child(2) .ny-choice {
+    --card-tilt: 5deg;
+  }
+  .ny-choice__picture {
+    aspect-ratio: 852 / 535;
+  }
   .ny-choice__caption {
-    min-height: 75px;
-    padding: 16px 9px 10px;
+    min-height: 65px;
+    padding: 12px 9px 10px;
     font-size: 14px;
   }
   .ny-tree-screen {
@@ -864,18 +941,27 @@ body:has([data-new-year]) {
     height: min(69svh, 550px);
     min-height: 440px;
   }
+  .ny-tree-scene .ny-decorated-tree {
+    transform: none;
+  }
   .ny-tree-screen .ny-button {
+    position: relative;
+    right: auto;
+    bottom: auto;
     margin-top: 24px;
     min-width: 230px;
   }
   .ny-result {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: 8px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 40px;
     width: 100%;
-    padding: 82px 20px 8px;
+    height: auto;
+    min-height: 100svh;
+    padding: 82px 20px 20px;
   }
   .ny-result__card-area {
+    min-width: 0;
     padding: 0;
     display: block;
   }
@@ -911,10 +997,10 @@ body:has([data-new-year]) {
   }
   .ny-result__scene {
     justify-self: center;
-    height: 100%;
-    width: auto;
-    max-width: 100%;
-    aspect-ratio: 8 / 9;
+    height: auto;
+    width: calc(100% + 40px);
+    max-width: none;
+    aspect-ratio: 8 / 11;
   }
   .ny-result__gesture {
     left: 0;
@@ -926,6 +1012,15 @@ body:has([data-new-year]) {
     right: 0;
     bottom: 0;
   }
+  .ny-result__mobile-person {
+    display: block;
+    position: absolute;
+    z-index: 4;
+    width: 45%;
+    height: auto;
+    bottom: -20px;
+    left: 0;
+  }
   .ny-restart {
     font-size: 13px;
   }
@@ -936,6 +1031,21 @@ body:has([data-new-year]) {
   }
   .ny-garland--bottom {
     transform: scale(0.55);
+  }
+  .new-year[data-stage="intro"] .ny-garlands {
+    display: none;
+  }
+  .ny-garland--questions-top,
+  .ny-garland--questions-bottom {
+    transform: scale(0.345);
+  }
+  .new-year[data-stage="gift"] {
+    .ny-garland--top {
+      display: none;
+    }
+    .ny-garland--questions-top {
+      display: block;
+    }
   }
   .ny-snow > span:nth-child(n + 81) {
     display: none;
@@ -949,28 +1059,6 @@ body:has([data-new-year]) {
 @media (max-width: 767px) and (max-height: 700px) {
   .ny-result {
     padding-top: 72px;
-  }
-  .ny-result .ny-postcard-float {
-    zoom: min(1, calc((100svh - 180px) / 460px));
-  }
-  .ny-result .ny-postcard__paper {
-    padding: 12px 12px 8px;
-  }
-  .ny-result .ny-postcard__paper h1 {
-    font-size: 16px;
-  }
-  .ny-result .ny-postcard__paper p {
-    margin-top: 8px;
-    font-size: 12px;
-  }
-  .ny-result .ny-postcard__actions {
-    min-height: 44px;
-    padding-top: 8px;
-  }
-  .ny-result .ny-restart {
-    min-height: 36px;
-    margin-top: 8px;
-    padding: 4px 8px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -116,6 +116,31 @@ const snowflakes = Array.from({ length: 160 }, (_, i) => ({
         alt=""
       />
     </div>
+    {
+      [
+        { position: "top", width: 903, height: 494 },
+        { position: "bottom", width: 2035, height: 916 },
+      ].map(({ position, width, height }) => (
+        <div class={`ny-garland ny-garland--questions-${position}`}>
+          <img
+            src={asset(`garland-questions-${position}.webp`)}
+            width={width}
+            height={height}
+            alt=""
+          />
+          {(["gold", "cream"] as const).map((color) => (
+            <img
+              class={`ny-garland__shine ny-garland__shine--${color}`}
+              style={`--ny-color-filter: url(#ny-${color}-lamps)`}
+              src={asset(`garland-questions-${position}.webp`)}
+              width={width}
+              height={height}
+              alt=""
+            />
+          ))}
+        </div>
+      ))
+    }
   </div>
 
   <div class="ny-snow" aria-hidden="true">
@@ -354,6 +379,9 @@ const snowflakes = Array.from({ length: 160 }, (_, i) => ({
                       alt=""
                     />
                   </button>
+                  <span class="ny-share__status" aria-live="polite">
+                    Ссылка скопирована
+                  </span>
                 </div>
               </figcaption>
             </figure>
@@ -377,6 +405,14 @@ const snowflakes = Array.from({ length: 160 }, (_, i) => ({
             src={asset("result-pair.webp")}
             width="1266"
             height="1596"
+            alt=""
+            loading="lazy"
+          />
+          <img
+            class="ny-result__mobile-person"
+            src={asset("result-person.webp")}
+            width="981"
+            height="1677"
             alt=""
             loading="lazy"
           />

@@ -90,6 +90,7 @@ function initNewYear() {
       .querySelectorAll<HTMLElement>("[data-ny-share-menu]")
       .forEach((menu) => {
         menu.hidden = true;
+        menu.classList.remove("is-copied");
       });
     fallback.hidden = true;
   };
@@ -185,7 +186,7 @@ function initNewYear() {
       tree.dataset.answers = JSON.stringify(state.answers);
       treeTitle.textContent = `Выбрано: ${newYearQuestions[screen.index].answers[answer].text}`;
       next.textContent =
-        screen.index === 6 ? "Развернуть подарок" : "Наряжаем дальше";
+        screen.index === 6 ? "Получить подарок" : "Наряжать дальше";
     }
     const hash = screenHash(screen);
     if (history !== "none" && location.hash !== hash) {
@@ -237,6 +238,9 @@ function initNewYear() {
     try {
       await navigator.clipboard.writeText(url);
       status.textContent = "Ссылка на открытку скопирована";
+      root
+        .querySelector<HTMLElement>("[data-ny-share-menu]:not([hidden])")
+        ?.classList.add("is-copied");
     } catch {
       fallback.hidden = false;
       fallbackInput.value = url;
