@@ -6,9 +6,9 @@ import { newYearGifts, newYearQuestions } from "../../data/new-year";
 import "./new-year.css";
 
 const asset = (name: string) => withBase(`/new-year/${name}`);
-const snowflakes = Array.from({ length: 60 }, (_, i) => ({
+const snowflakes = Array.from({ length: 160 }, (_, i) => ({
   x: (i * 37 + 13) % 101,
-  size: 2 + (i % 5),
+  size: 3 + (i % 7),
   duration: 13 + ((i * 7) % 18),
   delay: -((i * 13) % 35),
   drift: ((i * 19) % 100) - 50,

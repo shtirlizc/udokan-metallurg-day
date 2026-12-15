@@ -8,6 +8,11 @@ body:has([data-new-year]) {
   --ny-purple: #6a53a8;
   --ny-gold: #ffbf00;
   --ny-stage-width: min(100vw, 1920px);
+  --ny-garland-scale: clamp(
+    0.65,
+    calc(var(--ny-stage-width) / 1440px),
+    1.333333
+  );
   position: relative;
   isolation: isolate;
   width: 100%;
@@ -19,6 +24,7 @@ body:has([data-new-year]) {
   color: #fff;
   font-family: var(--font-primary), sans-serif;
   line-height: 1.4;
+  letter-spacing: 0;
 
   [hidden] {
     display: none !important;
@@ -67,6 +73,18 @@ body:has([data-new-year]) {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.ny-backdrop--intro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    270deg,
+    rgb(81 65 130 / 0) 30.22%,
+    rgb(81 65 130 / 0.539) 53.85%,
+    rgb(53 34 109 / 0.727) 72.733%,
+    #1f0d52 100%
+  );
 }
 .ny-frost {
   display: none;
@@ -127,18 +145,19 @@ body:has([data-new-year]) {
   padding: 18px 34px;
   border: 0;
   border-radius: 100px;
-  background: linear-gradient(175deg, #ffc300 0%, #ff9800 100%);
+  background: linear-gradient(180deg, #f9c107 0%, #fc940e 61.748%);
   color: #fff;
-  font-size: 18px;
-  font-weight: 500;
   transition:
-    filter 0.25s,
-    box-shadow 0.25s,
+    background 0.25s,
     translate 0.25s;
 }
+.new-year .ny-button {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+}
 .ny-button:hover {
-  filter: brightness(1.09);
-  box-shadow: 0 6px 26px #ffc0003b;
+  background: #fc940e;
 }
 .ny-button:active {
   translate: 0 2px;
@@ -156,14 +175,14 @@ body:has([data-new-year]) {
   max-width: 48%;
 }
 .ny-intro h1 {
-  font-size: clamp(44px, 4.86vw, 70px);
+  font-size: clamp(44px, 4.72vw, 68px);
   line-height: 1.05;
   font-weight: 600;
-  letter-spacing: -0.035em;
+  letter-spacing: 0;
 }
 .ny-intro p {
   margin-top: 24px;
-  max-width: 490px;
+  max-width: 454px;
   font-size: 18px;
   line-height: 1.4;
 }
@@ -206,7 +225,7 @@ body:has([data-new-year]) {
   font-size: clamp(32px, 3.2vw, 44px);
   font-weight: 600;
   line-height: 1.12;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   text-wrap: balance;
   white-space: pre-line;
 }
@@ -214,12 +233,12 @@ body:has([data-new-year]) {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  gap: 46px;
-  max-width: 800px;
+  gap: calc(var(--ny-stage-width) * 0.031945);
+  max-width: calc(var(--ny-stage-width) * 0.6);
   margin: 48px auto 0;
 }
 .ny-choice-float {
-  width: 300px;
+  width: calc(var(--ny-stage-width) * 0.208334);
   animation: ny-float 5.5s ease-in-out infinite;
 }
 .ny-choice-float:nth-child(2) {
@@ -251,20 +270,29 @@ body:has([data-new-year]) {
   filter: brightness(1.035);
   box-shadow: 0 10px 38px #25164535;
 }
-.ny-choice[aria-pressed="true"] {
-  outline: 3px solid var(--ny-gold);
-  outline-offset: 5px;
-}
 .ny-choice:disabled {
   cursor: default;
 }
 .ny-choice__picture {
+  position: relative;
   display: grid;
   place-items: center;
   aspect-ratio: 852 / 717;
   background: var(--ny-choice-paper) center / 100% 100% no-repeat;
 }
+.ny-choice__picture::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 65%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #d3c4f4;
+  filter: blur(24px);
+  pointer-events: none;
+}
 .ny-choice__picture img {
+  position: relative;
+  grid-area: 1 / 1;
   width: 78%;
   max-height: 88%;
   object-fit: contain;
@@ -322,6 +350,7 @@ body:has([data-new-year]) {
 
 .ny-result {
   --ny-stage-width: min(100vw, 1920px, calc(100svh * 16 / 9));
+  z-index: auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: minmax(0, 1fr);
@@ -333,6 +362,7 @@ body:has([data-new-year]) {
 }
 .ny-result__card-area {
   position: relative;
+  z-index: 13;
   display: flex;
   justify-content: flex-end;
   align-items: center;
@@ -437,8 +467,9 @@ body:has([data-new-year]) {
   margin: 16px auto 0;
   padding: 8px 12px;
   border: 0;
+  border-radius: 100px;
   color: white;
-  background: transparent;
+  background: #514182;
   font-size: 14px;
   text-decoration: underline;
   text-underline-offset: 5px;
@@ -553,7 +584,7 @@ body:has([data-new-year]) {
   pointer-events: none;
 }
 .ny-snow {
-  z-index: 13;
+  z-index: 14;
 }
 .ny-snow > span {
   position: absolute;
@@ -588,19 +619,19 @@ body:has([data-new-year]) {
   animation-delay: -2.4s;
 }
 .ny-garland--top {
-  right: -24px;
-  top: -35px;
+  right: calc(-65.87px * var(--ny-garland-scale));
+  top: calc(-71px * var(--ny-garland-scale));
   transform-origin: right top;
-  mask-image: linear-gradient(to bottom, #000 0% 78%, transparent 100%);
+  transform: scale(var(--ny-garland-scale));
 }
 .ny-garland--bottom {
   /* Preserve the original anchor while the SVG continues below its former crop. */
   width: 1008px;
   height: 259px;
-  left: -120px;
-  bottom: 70px;
+  left: 0;
+  bottom: 0;
   transform-origin: left bottom;
-  transform: rotate(18deg) scale(0.8);
+  transform: scale(var(--ny-garland-scale));
 }
 .ny-sr-only {
   position: absolute !important;
@@ -699,7 +730,7 @@ body:has([data-new-year]) {
     gap: 40px;
   }
   .ny-choice-float {
-    width: 250px;
+    width: min(calc(var(--ny-stage-width) * 0.208334), 45svh);
   }
   .ny-choice__caption {
     min-height: 84px;
@@ -755,7 +786,7 @@ body:has([data-new-year]) {
     max-width: 420px;
     font-size: clamp(32px, 8.6vw, 42px);
     line-height: 1.08;
-    letter-spacing: -0.03em;
+    letter-spacing: 0;
   }
   .ny-intro p {
     max-width: 450px;
@@ -808,8 +839,8 @@ body:has([data-new-year]) {
   }
   .ny-choice-float {
     align-self: flex-start;
-    width: 205px;
-    max-width: 74%;
+    width: 225px;
+    max-width: 78%;
   }
   .ny-choice-float:nth-child(2) {
     align-self: flex-end;
@@ -899,16 +930,14 @@ body:has([data-new-year]) {
     font-size: 13px;
   }
   .ny-garland--top {
-    right: -86px;
-    top: -74px;
+    right: -42px;
+    top: -46px;
     transform: scale(0.65);
   }
   .ny-garland--bottom {
-    left: -90px;
-    bottom: 30px;
-    transform: rotate(30deg) scale(0.44);
+    transform: scale(0.55);
   }
-  .ny-snow > span:nth-child(n + 41) {
+  .ny-snow > span:nth-child(n + 81) {
     display: none;
   }
 }
