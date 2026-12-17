@@ -23,6 +23,8 @@ const {
 } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const cover = new URL(withBase(coverSrc), Astro.site);
+const isPreview =
+  Astro.site?.hostname === "udokan-preview-b1gs58.website.yandexcloud.net";
 ---
 
 <head>
@@ -57,6 +59,7 @@ const cover = new URL(withBase(coverSrc), Astro.site);
   <meta name="generator" content={Astro.generator} />
   <title>{title}</title>
   <meta name="description" content={description} />
+  {isPreview && <meta name="robots" content="noindex, nofollow, noimageindex" />}
   <link rel="canonical" href={url} />
 
   <meta property="og:type" content={ogType} />
