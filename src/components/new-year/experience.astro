@@ -245,12 +245,91 @@ const snowflakes = Array.from({ length: 160 }, (_, i) => ({
     <h1 class="ny-sr-only" id="ny-tree-title" tabindex="-1">Выбор сохранён</h1>
     <div class="ny-tree-scene" data-ny-tree-scene data-ny-reveal>
       <DecoratedTree />
-      <!-- Answer characters will be supplied later. -->
       <div
         class="ny-tree-scene__characters"
         data-ny-characters
         aria-hidden="true"
       >
+        <img
+          class="ny-first-choice-man"
+          src={asset("characters/first-man.webp")}
+          width="1276"
+          height="3454"
+          alt=""
+          loading="eager"
+          fetchpriority="low"
+          decoding="async"
+        />
+        <img
+          class="ny-first-choice-woman ny-first-choice-woman--truck"
+          src={asset("characters/first-truck.webp")}
+          width="2436"
+          height="2624"
+          alt=""
+          loading="eager"
+          fetchpriority="low"
+          decoding="async"
+        />
+        <img
+          class="ny-first-choice-woman ny-first-choice-woman--scroll"
+          src={asset("characters/first-scroll.webp")}
+          width="2434"
+          height="2624"
+          alt=""
+          loading="eager"
+          fetchpriority="low"
+          decoding="async"
+        />
+        <img
+          class="ny-second-choice-man ny-second-choice-man--back"
+          src={asset("characters/second-man-back.webp")}
+          width="734"
+          height="976"
+          alt=""
+          loading="eager"
+          fetchpriority="low"
+          decoding="async"
+        />
+        <img
+          class="ny-second-choice-man ny-second-choice-man--portrait"
+          src={asset("characters/second-man-portrait-front.webp")}
+          width="734"
+          height="306"
+          alt=""
+          loading="eager"
+          fetchpriority="low"
+          decoding="async"
+        />
+        <img
+          class="ny-second-choice-man ny-second-choice-man--emblem"
+          src={asset("characters/second-man-emblem-front.webp")}
+          width="734"
+          height="306"
+          alt=""
+          loading="eager"
+          fetchpriority="low"
+          decoding="async"
+        />
+        <img
+          class="ny-second-choice-right ny-second-choice-right--portrait"
+          src={asset("characters/second-portrait.webp")}
+          width="1100"
+          height="1429"
+          alt=""
+          loading="eager"
+          fetchpriority="low"
+          decoding="async"
+        />
+        <img
+          class="ny-second-choice-right ny-second-choice-right--emblem"
+          src={asset("characters/second-emblem.webp")}
+          width="2200"
+          height="2858"
+          alt=""
+          loading="eager"
+          fetchpriority="low"
+          decoding="async"
+        />
       </div>
     </div>
     <button class="ny-button" type="button" data-ny-next data-ny-reveal
