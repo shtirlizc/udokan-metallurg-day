@@ -1032,11 +1032,8 @@ body:has([data-new-year]) {
     min-height: 440px;
   }
   .ny-tree-scene:is([data-question="1"], [data-question="2"]) {
-    width: min(100%, 450px);
-    min-height: 0;
-  }
-  .ny-tree-scene[data-question="2"] {
     width: min(72vw, 450px);
+    min-height: 0;
   }
   .ny-tree-scene .ny-decorated-tree {
     transform: none;
