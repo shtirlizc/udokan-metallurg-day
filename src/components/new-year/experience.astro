@@ -1,0 +1,694 @@
+---
+import Logo from "../logo.astro";
+import DecoratedTree from "./decorated-tree.astro";
+import { withBase } from "../../utils/paths";
+import { newYearGifts, newYearQuestions } from "../../data/new-year";
+import "./new-year.css";
+
+const asset = (name: string) => withBase(`/new-year/${name}`);
+function typeset(text: string) {
+  return text
+    .replace(
+      /(^|\s)(в|во|к|ко|с|со|у|о|об|от|до|за|на|по|из|и|а|но|не|как|для|или|ещё|ведь|всё|их|наш|без|что|же|—) +/giu,
+      "$1$2\u00a0",
+    )
+    .replace(/ +—/g, "\u00a0—");
+}
+
+const snowflakes = Array.from({ length: 160 }, (_, i) => ({
+  x: (i * 37 + 13) % 101,
+  size: 3 + (i % 7),
+  duration: 13 + ((i * 7) % 18),
+  delay: -((i * 13) % 35),
+  drift: ((i * 19) % 100) - 50,
+  opacity: 0.2 + ((i * 3) % 6) / 10,
+}));
+---
+
+<main
+  class="new-year"
+  data-new-year
+  data-stage="intro"
+  data-ny-ready="pending"
+  style={`--ny-choice-paper: url("${asset("choice-paper.webp")}")`}
+>
+  <div class="ny-backdrops" aria-hidden="true">
+    <picture class="ny-backdrop ny-backdrop--intro" data-transition-image>
+      <source
+        media="(prefers-reduced-motion: reduce) and (max-width: 767px)"
+        srcset={asset("intro-mobile.webp")}
+      />
+      <source
+        media="(prefers-reduced-motion: reduce)"
+        srcset={asset("intro-desktop.webp")}
+      />
+      <img src={asset("belaz-orbit-demo.webp")} alt="" fetchpriority="high" />
+    </picture>
+    <picture class="ny-backdrop ny-backdrop--game">
+      <source
+        media="(max-width: 767px)"
+        srcset={asset("background-mobile.webp")}
+      />
+      <img src={asset("background-desktop.webp")} alt="" />
+    </picture>
+    <picture class="ny-backdrop ny-backdrop--tree">
+      <source
+        media="(max-width: 767px)"
+        srcset={asset("tree-background-mobile.webp")}
+      />
+      <img src={asset("tree-background-desktop.webp")} alt="" />
+    </picture>
+  </div>
+
+  <div class="ny-frost" aria-hidden="true">
+    <img src={asset("intro-frost.webp")} width="1440" height="810" alt="" />
+  </div>
+
+  <header class="ny-header">
+    <Logo />
+  </header>
+
+  <div class="ny-garlands" aria-hidden="true">
+    <svg class="ny-light-filters" width="0" height="0" focusable="false">
+      <defs>
+        <filter id="ny-gold-lamps" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 -7 0 4.2"
+            result="color"></feColorMatrix>
+          <feComposite in="color" in2="SourceAlpha" operator="in"></feComposite>
+        </filter>
+        <filter id="ny-cream-lamps" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 5 0 -3"
+            result="color"></feColorMatrix>
+          <feComposite in="color" in2="SourceAlpha" operator="in"></feComposite>
+        </filter>
+      </defs>
+    </svg>
+    <div class="ny-garland ny-garland--top">
+      <img src={asset("garland-top.svg")} width="413" height="333" alt="" />
+      <img
+        class="ny-garland__shine ny-garland__shine--gold"
+        style="--ny-color-filter: url(#ny-gold-lamps)"
+        src={asset("garland-top.svg")}
+        width="413"
+        height="333"
+        alt=""
+      />
+      <img
+        class="ny-garland__shine ny-garland__shine--cream"
+        style="--ny-color-filter: url(#ny-cream-lamps)"
+        src={asset("garland-top.svg")}
+        width="413"
+        height="333"
+        alt=""
+      />
+    </div>
+    <div class="ny-garland ny-garland--bottom">
+      <img src={asset("garland-bottom.svg")} width="1008" height="350" alt="" />
+      <img
+        class="ny-garland__shine ny-garland__shine--gold"
+        style="--ny-color-filter: url(#ny-gold-lamps)"
+        src={asset("garland-bottom.svg")}
+        width="1008"
+        height="350"
+        alt=""
+      />
+      <img
+        class="ny-garland__shine ny-garland__shine--cream"
+        style="--ny-color-filter: url(#ny-cream-lamps)"
+        src={asset("garland-bottom.svg")}
+        width="1008"
+        height="350"
+        alt=""
+      />
+    </div>
+    {
+      [
+        { position: "top", width: 903, height: 494 },
+        { position: "bottom", width: 2035, height: 916 },
+      ].map(({ position, width, height }) => (
+        <div class={`ny-garland ny-garland--questions-${position}`}>
+          <img
+            src={asset(`garland-questions-${position}.webp`)}
+            width={width}
+            height={height}
+            alt=""
+          />
+          {(["gold", "cream"] as const).map((color) => (
+            <img
+              class={`ny-garland__shine ny-garland__shine--${color}`}
+              style={`--ny-color-filter: url(#ny-${color}-lamps)`}
+              src={asset(`garland-questions-${position}.webp`)}
+              width={width}
+              height={height}
+              alt=""
+            />
+          ))}
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="ny-snow" aria-hidden="true">
+    {
+      snowflakes.map((flake) => (
+        <span
+          style={`--x:${flake.x}%;--size:${flake.size}px;--duration:${flake.duration}s;--delay:${flake.delay}s;--drift:${flake.drift}px;--opacity:${flake.opacity}`}
+        />
+      ))
+    }
+  </div>
+
+  <section
+    class="ny-screen ny-intro"
+    data-ny-screen="intro"
+    aria-labelledby="ny-intro-title"
+  >
+    <div class="ny-intro__copy">
+      <h1 id="ny-intro-title" tabindex="-1" data-ny-reveal>
+        Новый год<br />уже на&nbsp;Удокане!
+      </h1>
+      <p data-ny-reveal>
+        {
+          typeset(
+            "Помогите нарядить к празднику главную ёлку Удокана и заберите свой подарок от Деда Мороза.",
+          )
+        }
+      </p>
+      <button class="ny-button" type="button" data-ny-start data-ny-reveal
+        >Поехали</button
+      >
+    </div>
+  </section>
+
+  {
+    newYearQuestions.map((question, questionIndex) => (
+      <section
+        class="ny-screen ny-question"
+        data-ny-screen={`question-${questionIndex + 1}`}
+        aria-labelledby={`ny-question-${questionIndex + 1}`}
+        hidden
+      >
+        <ol
+          class="ny-progress"
+          aria-label={`Вопрос ${questionIndex + 1} из 7`}
+          data-ny-reveal
+        >
+          {newYearQuestions.map((_, index) => (
+            <li
+              aria-current={index === questionIndex ? "step" : undefined}
+              class:list={{ "is-done": index < questionIndex }}
+            >
+              <span aria-hidden="true">{index + 1}</span>
+              <span class="ny-sr-only">
+                {index === questionIndex ? "Текущий вопрос " : "Вопрос "}
+                {index + 1}
+              </span>
+            </li>
+          ))}
+        </ol>
+        <h1
+          id={`ny-question-${questionIndex + 1}`}
+          tabindex="-1"
+          data-ny-reveal
+        >
+          {typeset(question.title)}
+        </h1>
+        <div
+          class="ny-choices"
+          role="group"
+          aria-labelledby={`ny-question-${questionIndex + 1}`}
+        >
+          {question.answers.map((answer, answerIndex) => (
+            <div class="ny-choice-float" data-ny-reveal>
+              <button
+                class="ny-choice"
+                type="button"
+                data-ny-answer={answerIndex}
+                data-ny-question={questionIndex}
+                aria-pressed="false"
+              >
+                <span class="ny-choice__picture">
+                  <img
+                    src={asset(`${answer.image}.webp`)}
+                    alt=""
+                    loading={questionIndex === 0 ? "eager" : "lazy"}
+                    decoding="async"
+                  />
+                </span>
+                <span class="ny-choice__caption">{typeset(answer.text)}</span>
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))
+  }
+
+  <section
+    class="ny-screen ny-tree-screen"
+    data-ny-screen="tree"
+    aria-labelledby="ny-tree-title"
+    hidden
+  >
+    <h1 class="ny-sr-only" id="ny-tree-title" tabindex="-1">Выбор сохранён</h1>
+    <div class="ny-tree-scene" data-ny-tree-scene>
+      <DecoratedTree />
+      <div
+        class="ny-tree-scene__characters"
+        data-ny-characters
+        aria-hidden="true"
+      >
+        <img
+          class="ny-first-choice-man"
+          src={asset("characters/first-man.webp")}
+          width="1276"
+          height="3454"
+          alt=""
+          loading="eager"
+          fetchpriority="low"
+          decoding="async"
+        />
+        <img
+          class="ny-first-choice-woman ny-first-choice-woman--truck"
+          src={asset("characters/first-truck.webp")}
+          width="2436"
+          height="2624"
+          alt=""
+          loading="eager"
+          fetchpriority="low"
+          decoding="async"
+        />
+        <img
+          class="ny-first-choice-woman ny-first-choice-woman--scroll"
+          src={asset("characters/first-scroll.webp")}
+          width="2434"
+          height="2624"
+          alt=""
+          loading="eager"
+          fetchpriority="low"
+          decoding="async"
+        />
+        <img
+          class="ny-second-choice-man ny-second-choice-man--back"
+          src={asset("characters/second-man-back.webp")}
+          width="734"
+          height="976"
+          alt=""
+          loading="eager"
+          fetchpriority="low"
+          decoding="async"
+        />
+        <img
+          class="ny-second-choice-man ny-second-choice-man--portrait"
+          src={asset("characters/second-man-portrait-front.webp")}
+          width="734"
+          height="306"
+          alt=""
+          loading="eager"
+          fetchpriority="low"
+          decoding="async"
+        />
+        <img
+          class="ny-second-choice-man ny-second-choice-man--emblem"
+          src={asset("characters/second-man-emblem-front.webp")}
+          width="734"
+          height="306"
+          alt=""
+          loading="eager"
+          fetchpriority="low"
+          decoding="async"
+        />
+        <img
+          class="ny-second-choice-right ny-second-choice-right--portrait"
+          src={asset("characters/second-portrait.webp")}
+          width="1100"
+          height="1429"
+          alt=""
+          loading="eager"
+          fetchpriority="low"
+          decoding="async"
+        />
+        <img
+          class="ny-second-choice-right ny-second-choice-right--emblem"
+          src={asset("characters/second-emblem.webp")}
+          width="2200"
+          height="2858"
+          alt=""
+          loading="eager"
+          fetchpriority="low"
+          decoding="async"
+        />
+        <img
+          class="ny-third-pair ny-third-yellow"
+          src={asset("characters/third-yellow.webp")}
+          width="1562"
+          height="1007"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="ny-third-pair ny-third-copper"
+          src={asset("characters/third-copper.webp")}
+          width="1562"
+          height="1007"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="ny-fourth-worker ny-fourth-copper"
+          src={asset("characters/fourth-copper.webp")}
+          width="746"
+          height="994"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="ny-fourth-worker ny-fourth-helmet"
+          src={asset("characters/fourth-helmet.webp")}
+          width="746"
+          height="994"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="ny-fourth-man"
+          src={asset("characters/fourth-man.webp")}
+          width="1706"
+          height="3688"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="ny-fifth-left ny-fifth-base"
+          src={asset("characters/fifth-base.webp")}
+          width="711"
+          height="978"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="ny-fifth-left ny-fifth-white-front"
+          src={asset("characters/fifth-white-front.webp")}
+          width="721"
+          height="802"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="ny-fifth-left ny-fifth-yellow-front"
+          src={asset("characters/fifth-yellow-front.webp")}
+          width="721"
+          height="802"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="ny-fifth-right ny-fifth-white-right"
+          src={asset("characters/fifth-white-right.webp")}
+          width="717"
+          height="1008"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="ny-fifth-right ny-fifth-yellow-right"
+          src={asset("characters/fifth-yellow-right.webp")}
+          width="717"
+          height="1008"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="ny-sixth-left ny-sixth-kaizen"
+          src={asset("characters/sixth-left-kaizen.webp")}
+          width="2228"
+          height="2822"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="ny-sixth-left ny-sixth-pinecone"
+          src={asset("characters/sixth-left-pinecone.webp")}
+          width="2228"
+          height="2822"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="ny-sixth-right ny-sixth-kaizen"
+          src={asset("characters/sixth-right-kaizen.webp")}
+          width="1854"
+          height="3480"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="ny-sixth-right ny-sixth-pinecone"
+          src={asset("characters/sixth-right-pinecone.webp")}
+          width="1854"
+          height="3480"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="ny-victor ny-victor-star"
+          src={asset("characters/victor-star.webp")}
+          width="810"
+          height="1482"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="ny-victor ny-victor-spire"
+          src={asset("characters/victor-spire.webp")}
+          width="794"
+          height="1482"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="ny-victoria"
+          src={asset("characters/victoria.webp")}
+          width="574"
+          height="1048"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+    <button class="ny-button" type="button" data-ny-next data-ny-reveal
+      >Наряжать дальше</button
+    >
+  </section>
+
+  {
+    newYearGifts.map((gift, giftIndex) => (
+      <section
+        class="ny-screen ny-result"
+        data-ny-screen={`gift-${giftIndex + 1}`}
+        aria-labelledby={`ny-gift-${giftIndex + 1}`}
+        hidden
+      >
+        <div class="ny-result__card-area">
+          <img
+            class="ny-result__person"
+            src={asset("result-person.webp")}
+            width="981"
+            height="1677"
+            alt=""
+            loading="lazy"
+            data-ny-reveal
+          />
+          <div class="ny-postcard-float" data-ny-reveal>
+            <figure class="ny-postcard">
+              <div class="ny-postcard__art" aria-hidden="true">
+                <img
+                  class="ny-postcard__image"
+                  src={asset(`postcards/gift-${giftIndex + 1}.png`)}
+                  width="1242"
+                  height="1998"
+                  alt=""
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="ny-postcard__paper">
+                <h1 id={`ny-gift-${giftIndex + 1}`} tabindex="-1">
+                  {typeset(gift.title)}
+                </h1>
+                <p>{typeset(gift.text)}</p>
+                <div class="ny-postcard__actions">
+                  <a
+                    href={asset(`postcards/gift-${giftIndex + 1}.png`)}
+                    download={`Подарок-Удокана-${giftIndex + 1}.png`}
+                  >
+                    <img
+                      src={asset("download.svg")}
+                      width="26"
+                      height="26"
+                      alt=""
+                    />
+                    Скачать
+                  </a>
+                  <span class="ny-postcard__divider" aria-hidden="true" />
+                  <button
+                    type="button"
+                    data-ny-share={giftIndex + 1}
+                    aria-expanded="false"
+                    aria-controls={`ny-share-${giftIndex + 1}`}
+                  >
+                    <img
+                      src={asset("share.svg")}
+                      width="24"
+                      height="24"
+                      alt=""
+                    />
+                    Поделиться
+                  </button>
+                </div>
+                <div
+                  class="ny-share"
+                  id={`ny-share-${giftIndex + 1}`}
+                  data-ny-share-menu
+                  hidden
+                >
+                  <a
+                    data-ny-social="max"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Поделиться в MAX"
+                  >
+                    <img
+                      src={asset("social-max.svg")}
+                      width="18"
+                      height="18"
+                      alt=""
+                    />
+                  </a>
+                  <a
+                    data-ny-social="vk"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Поделиться ВКонтакте"
+                  >
+                    <img
+                      src={asset("social-vk.svg")}
+                      width="23"
+                      height="14"
+                      alt=""
+                    />
+                  </a>
+                  <a
+                    data-ny-social="ok"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Поделиться в Одноклассниках"
+                  >
+                    <img
+                      src={asset("social-ok.svg")}
+                      width="13"
+                      height="23"
+                      alt=""
+                    />
+                  </a>
+                  <button
+                    type="button"
+                    data-ny-copy
+                    aria-label="Скопировать ссылку на открытку"
+                  >
+                    <img
+                      src={asset("link.svg")}
+                      width="19"
+                      height="19"
+                      alt=""
+                    />
+                  </button>
+                  <span class="ny-share__status" aria-live="polite">
+                    Ссылка скопирована
+                  </span>
+                </div>
+              </figcaption>
+            </figure>
+            <button class="ny-restart" type="button" data-ny-start>
+              Нарядить ещё раз
+            </button>
+          </div>
+        </div>
+        <div class="ny-result__scene" aria-hidden="true">
+          <img
+            class="ny-result__gesture"
+            src={asset("result-gesture.webp")}
+            width="717"
+            height="1728"
+            alt=""
+            loading="lazy"
+          />
+          <DecoratedTree class="ny-result__tree" />
+          <img
+            class="ny-result__pair"
+            src={asset("result-pair.webp")}
+            width="1266"
+            height="1596"
+            alt=""
+            loading="lazy"
+          />
+          <img
+            class="ny-result__mobile-person"
+            src={asset("result-person.webp")}
+            width="981"
+            height="1677"
+            alt=""
+            loading="lazy"
+          />
+        </div>
+      </section>
+    ))
+  }
+
+  <p
+    class="ny-status ny-sr-only"
+    role="status"
+    aria-live="polite"
+    data-ny-status
+  >
+  </p>
+  <div class="ny-copy-fallback" data-ny-copy-fallback hidden>
+    <label for="ny-share-url">Ссылка на открытку</label>
+    <input id="ny-share-url" type="url" readonly />
+    <button type="button" data-ny-copy-close>Закрыть</button>
+  </div>
+  <noscript>
+    <style is:inline>
+      .new-year[data-ny-ready] {
+        opacity: 1;
+      }
+    </style>
+    <p class="ny-noscript">
+      Включите JavaScript, чтобы выбрать украшения и получить открытку.
+    </p>
+  </noscript>
+</main>
+
+<script>
+  import "../../scripts/new-year";
+</script>

@@ -1,0 +1,1305 @@
+html:has([data-new-year]) {
+  background: #6a53a8;
+}
+body:has([data-new-year]) {
+  background: #6a53a8;
+}
+.new-year {
+  --ny-purple: #6a53a8;
+  --ny-gold: #ffbf00;
+  --ny-stage-width: min(100vw, 1920px);
+  --ny-garland-scale: clamp(
+    0.65,
+    calc(var(--ny-stage-width) / 1440px),
+    1.333333
+  );
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 1920px;
+  margin-inline: auto;
+  min-height: 100svh;
+  overflow: clip;
+  background: #6a53a8;
+  color: #fff;
+  font-family: var(--font-primary), sans-serif;
+  line-height: 1.4;
+  letter-spacing: 0;
+
+  [hidden] {
+    display: none !important;
+  }
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 3px solid var(--ny-gold);
+    outline-offset: 7px;
+  }
+  h1:focus {
+    outline: none;
+  }
+}
+.new-year[data-ny-ready="pending"] {
+  opacity: 0;
+}
+.new-year[data-ny-ready="ready"] {
+  animation: ny-page-in 900ms ease-out both;
+}
+
+.ny-backdrops,
+.ny-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+.ny-backdrops,
+.ny-backdrop,
+.ny-frost,
+.ny-snow,
+.ny-garlands {
+  max-width: 1920px;
+  margin-inline: auto;
+}
+.ny-backdrop {
+  transition: opacity 450ms ease-in-out;
+}
+.ny-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ny-backdrop--intro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    270deg,
+    rgb(81 65 130 / 0) 30.22%,
+    rgb(81 65 130 / 0.539) 53.85%,
+    rgb(53 34 109 / 0.727) 72.733%,
+    #1f0d52 100%
+  );
+}
+.ny-frost {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.ny-frost img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.new-year[data-stage="intro"] .ny-frost {
+  display: block;
+}
+.new-year[data-stage="intro"][data-ny-ready="ready"] .ny-frost {
+  animation: ny-frost-in 3.8s ease-out 650ms both;
+}
+.ny-backdrop--intro,
+.ny-backdrop--tree {
+  opacity: 0;
+}
+.new-year[data-stage="intro"] .ny-backdrop--intro {
+  opacity: 1;
+}
+.new-year[data-stage="intro"] .ny-backdrop--game,
+.new-year[data-stage="tree"] .ny-backdrop--game,
+.new-year[data-stage="gift"] .ny-backdrop--game {
+  opacity: 0;
+}
+.new-year[data-stage="tree"] .ny-backdrop--tree,
+.new-year[data-stage="gift"] .ny-backdrop--tree {
+  opacity: 1;
+}
+
+.ny-header {
+  position: absolute;
+  z-index: 15;
+  top: 40px;
+  left: clamp(40px, calc(var(--ny-stage-width) / 24), 80px);
+  filter: brightness(0) invert(1);
+}
+.ny-header .logo {
+  display: block;
+}
+.ny-screen {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+}
+.ny-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60px;
+  min-width: 230px;
+  padding: 18px 34px;
+  border: 0;
+  border-radius: 100px;
+  background: #fc940e;
+  color: #fff;
+  transition: translate 0.25s;
+}
+.ny-button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #f9c107 0%, #fc940e 61.748%);
+  opacity: 1;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+.new-year .ny-button {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.ny-button:hover::before {
+  opacity: 0;
+}
+.ny-button:active {
+  translate: 0 2px;
+}
+
+.ny-intro {
+  display: flex;
+  align-items: center;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 130px 60px 110px;
+}
+.ny-intro__copy {
+  width: 570px;
+  max-width: 48%;
+}
+.ny-intro h1 {
+  font-size: clamp(44px, 4.72vw, 68px);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.ny-intro p {
+  margin-top: 24px;
+  max-width: 454px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.ny-intro .ny-button {
+  margin-top: 40px;
+}
+
+.ny-question {
+  z-index: 13;
+  padding: clamp(115px, 15.5svh, 150px) 28px 80px;
+  text-align: center;
+}
+.ny-progress {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+}
+.ny-progress li {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  background: #ffffff4d;
+  color: #6a53a899;
+  font-size: 12px;
+  line-height: 1;
+}
+.ny-progress li[aria-current] {
+  background: white;
+  color: var(--ny-purple);
+}
+.ny-progress li.is-done {
+  background: #ffdd7ab3;
+  color: #59458d;
+}
+.ny-question h1 {
+  max-width: 650px;
+  margin: 36px auto 0;
+  font-size: clamp(32px, 3.2vw, 44px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: 0;
+  text-wrap: balance;
+  white-space: pre-line;
+}
+.ny-choices {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: calc(var(--ny-stage-width) * 0.031945);
+  max-width: calc(var(--ny-stage-width) * 0.6);
+  margin: 48px auto 0;
+}
+.ny-choice-float {
+  width: calc(var(--ny-stage-width) * 0.208334);
+  animation: ny-float 5.5s ease-in-out infinite;
+}
+.ny-choice-float:nth-child(2) {
+  padding-top: 24px;
+  animation-delay: -2.7s;
+}
+.ny-choice-float:hover,
+.ny-choice-float:focus-within {
+  animation-play-state: paused;
+}
+.ny-choice {
+  --card-tilt: -3deg;
+  display: block;
+  width: 100%;
+  border: 8px solid white;
+  padding: 0;
+  background: white;
+  color: var(--ny-purple);
+  transform: rotate(var(--card-tilt));
+  box-shadow: 0 6px 20px #3421590d;
+  transition:
+    box-shadow 0.25s,
+    filter 0.25s;
+}
+.ny-choice-float:nth-child(2) .ny-choice {
+  --card-tilt: 3deg;
+}
+.ny-choice:hover {
+  filter: brightness(1.035);
+  box-shadow: 0 10px 38px #25164535;
+}
+.ny-choice:disabled {
+  cursor: default;
+}
+.ny-choice__picture {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 852 / 717;
+  background: var(--ny-choice-paper) center / 100% 100% no-repeat;
+}
+.ny-choice__picture::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 65%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #d3c4f4;
+  filter: blur(24px);
+  pointer-events: none;
+}
+.ny-choice__picture img {
+  position: relative;
+  grid-area: 1 / 1;
+  width: 78%;
+  height: 88%;
+  min-height: 0;
+  max-height: 88%;
+  object-fit: contain;
+}
+.ny-choice__caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 102px;
+  padding: 22px 18px 16px;
+  font-size: 18px;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.ny-tree-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 100px 24px 20px;
+}
+.ny-tree-scene {
+  position: relative;
+  width: min(660px, 80vw);
+  height: min(calc(100svh - 120px), 710px);
+}
+.ny-tree-scene .ny-decorated-tree {
+  z-index: 2;
+  transform-origin: center bottom;
+  transform: translateY(5.8%) scale(1.19);
+}
+.ny-decorated-tree {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.ny-decorated-tree > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.ny-decorated-tree > [data-ny-ornament] {
+  z-index: 2;
+}
+.ny-decorated-tree > [data-ny-ornament-question="2"] {
+  z-index: 1;
+}
+.ny-tree-scene__characters {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ny-tree-scene__characters > img {
+  display: none;
+  position: absolute;
+  height: auto;
+}
+.ny-first-choice-man {
+  z-index: 1;
+  left: -2.4242%;
+  top: 15.0725%;
+  width: 31.7067%;
+}
+.ny-first-choice-woman {
+  z-index: 3;
+  left: 62.1212%;
+  top: 44.6377%;
+  width: 57.5758%;
+}
+.ny-tree-screen:has(.ny-tree-scene[data-question]) {
+  z-index: 13;
+}
+.ny-tree-scene[data-question] {
+  width: min(660px, 72vw, calc((100svh - 120px) * 660 / 690));
+  height: auto;
+  aspect-ratio: 660 / 690;
+
+  .ny-decorated-tree {
+    transform: translateY(5.8%) scale(1.19);
+  }
+}
+.ny-tree-scene[data-question="1"] {
+  .ny-first-choice-man {
+    display: block;
+  }
+  [data-ny-ornament-question="0"] {
+    display: none;
+  }
+}
+.ny-tree-scene[data-question="1"][data-answer="0"]
+  .ny-first-choice-woman--truck,
+.ny-tree-scene[data-question="1"][data-answer="1"]
+  .ny-first-choice-woman--scroll {
+  display: block;
+}
+.ny-second-choice-man {
+  z-index: 3;
+  left: -10.6061%;
+  top: 23.4783%;
+  width: 54.4939%;
+}
+.ny-second-choice-man--back {
+  z-index: 1;
+}
+.ny-second-choice-right {
+  z-index: 3;
+  left: 63.0303%;
+  top: 24.9275%;
+  width: 62.3333%;
+}
+.ny-tree-scene[data-question="2"] {
+  .ny-second-choice-man--back {
+    display: block;
+  }
+  [data-ny-ornament-question="1"] {
+    /* The other two ornaments are already held by the characters. */
+    clip-path: inset(68% 65% 20% 0);
+  }
+}
+.ny-tree-scene[data-question="2"][data-answer="0"]
+  :is(.ny-second-choice-man--portrait, .ny-second-choice-right--portrait),
+.ny-tree-scene[data-question="2"][data-answer="1"]
+  :is(.ny-second-choice-man--emblem, .ny-second-choice-right--emblem) {
+  display: block;
+}
+.ny-third-pair {
+  left: -3%;
+  top: 13.5%;
+  width: 127%;
+  z-index: 1;
+}
+.ny-fourth-worker {
+  left: -2.3%;
+  top: 32.5%;
+  width: 56.5%;
+  z-index: 3;
+}
+.ny-fourth-man {
+  left: 67%;
+  top: 19.5%;
+  width: 35%;
+  z-index: 1;
+}
+.ny-tree-scene[data-question="3"][data-answer="0"] .ny-third-yellow,
+.ny-tree-scene[data-question="3"][data-answer="1"] .ny-third-copper,
+.ny-tree-scene[data-question="4"][data-answer="0"] .ny-fourth-copper,
+.ny-tree-scene[data-question="4"][data-answer="1"] .ny-fourth-helmet,
+.ny-tree-scene[data-question="4"] .ny-fourth-man {
+  display: block;
+}
+/* On these steps the characters are still holding the selected decoration. */
+.ny-tree-scene[data-question="3"] [data-ny-ornament-question="2"],
+.ny-tree-scene[data-question="4"] [data-ny-ornament-question="3"] {
+  display: none;
+}
+.ny-fifth-left {
+  left: -14%;
+  top: 24%;
+  width: 53.5%;
+  z-index: 1;
+}
+.ny-fifth-white-front,
+.ny-fifth-yellow-front {
+  width: 54.25%;
+  z-index: 3;
+  clip-path: inset(0 0 0 55%);
+}
+.ny-fifth-right {
+  left: 58%;
+  top: 24.7%;
+  width: 56%;
+  z-index: 3;
+}
+.ny-tree-scene[data-question="5"] .ny-fifth-base,
+.ny-tree-scene[data-question="5"][data-answer="0"]
+  :is(.ny-fifth-white-front, .ny-fifth-white-right),
+.ny-tree-scene[data-question="5"][data-answer="1"]
+  :is(.ny-fifth-yellow-front, .ny-fifth-yellow-right) {
+  display: block;
+}
+/* The middle two bows are in the workers' hands on this step. */
+.ny-tree-scene[data-question="5"] [data-ny-ornament-question="4"] {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 40%,
+    1% 40%,
+    1% 68%,
+    100% 68%,
+    100% 100%,
+    0 100%
+  );
+}
+.ny-sixth-left {
+  z-index: 3;
+  left: -12.7%;
+  top: 24.7%;
+  width: 63.5%;
+}
+.ny-sixth-right {
+  z-index: 3;
+  left: 70.7%;
+  top: 21.3%;
+  width: 43.1%;
+}
+.ny-tree-scene[data-question="6"][data-answer="0"] .ny-sixth-kaizen,
+.ny-tree-scene[data-question="6"][data-answer="1"] .ny-sixth-pinecone {
+  display: block;
+}
+/* The upper and middle ornaments are in the workers' hands. */
+.ny-tree-scene[data-question="6"] [data-ny-ornament-question="5"] {
+  clip-path: inset(84% 0 0);
+}
+.ny-victor {
+  z-index: 1;
+  left: -8%;
+  bottom: 7%;
+  width: 61.36%;
+}
+.ny-victor-spire {
+  width: 60.15%;
+}
+.ny-victoria {
+  z-index: 3;
+  left: 71%;
+  bottom: -3%;
+  width: 43.48%;
+}
+.ny-tree-scene[data-question="7"] .ny-victoria,
+.ny-tree-scene[data-question="7"][data-answer="0"] .ny-victor-star,
+.ny-tree-scene[data-question="7"][data-answer="1"] .ny-victor-spire {
+  display: block;
+}
+.ny-tree-scene[data-question="7"] [data-ny-ornament-question="6"] {
+  display: none;
+}
+.ny-tree-screen .ny-button {
+  position: absolute;
+  right: 40px;
+  bottom: 48px;
+}
+
+.ny-result {
+  --ny-stage-width: min(100vw, 1920px, calc(100svh * 16 / 9));
+  z-index: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  width: var(--ny-stage-width);
+  height: 100svh;
+  min-height: 0;
+  margin-inline: auto;
+  padding: 0;
+}
+.ny-result__card-area {
+  position: relative;
+  z-index: 13;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 0;
+  padding: calc(var(--ny-stage-width) * 0.035) calc(var(--ny-stage-width) / 60)
+    0 0;
+}
+.ny-postcard-float {
+  position: relative;
+  z-index: 3;
+  width: calc(var(--ny-stage-width) * 0.2875);
+  animation: ny-postcard-float 7s ease-in-out infinite;
+}
+.ny-postcard-float:hover,
+.ny-postcard-float:focus-within {
+  animation-play-state: paused;
+}
+.ny-postcard {
+  position: relative;
+  margin: 0;
+  padding: 5px;
+  border: 3px solid #ffc400;
+  border-radius: 50% 50% 0 0 / 29% 29% 0 0;
+  background: #564195;
+  color: var(--ny-purple);
+}
+.ny-postcard__art {
+  aspect-ratio: 414 / 286;
+  overflow: hidden;
+  border-radius: 50% 50% 0 0 / 69% 69% 0 0;
+}
+.ny-postcard__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ny-postcard__paper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(var(--ny-stage-width) * 0.1945);
+  margin: -1px 3% 3%;
+  padding: 24px 36px 10px;
+  text-align: center;
+  background: white;
+}
+.ny-postcard__paper h1 {
+  text-wrap: balance;
+  font-size: clamp(16px, calc(var(--ny-stage-width) / 72), 27px);
+  line-height: 1.2;
+  font-weight: 600;
+}
+.ny-postcard__paper p {
+  text-wrap: pretty;
+  margin-top: 20px;
+  font-size: clamp(12px, calc(var(--ny-stage-width) * 0.00973), 19px);
+  line-height: 1.4;
+}
+.ny-postcard__actions {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  min-height: 58px;
+  background: white;
+  margin-top: auto;
+  padding: 22px 0 0;
+}
+.ny-postcard__actions a,
+.ny-postcard__actions button {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  border: 0;
+  padding: 0;
+  color: var(--ny-purple);
+  background: transparent;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.ny-postcard__actions a:hover,
+.ny-postcard__actions button:hover {
+  color: #382569;
+}
+.ny-postcard__divider {
+  height: 26px;
+  border-right: 1px solid #6a53a84d;
+}
+.ny-result__person {
+  position: absolute;
+  z-index: 4;
+  width: calc(var(--ny-stage-width) * 0.235);
+  height: auto;
+  bottom: calc(var(--ny-stage-width) * -0.014);
+  left: 0;
+  pointer-events: none;
+}
+.ny-restart {
+  display: block;
+  min-height: 44px;
+  margin: 16px auto 0;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 100px;
+  color: white;
+  background: transparent;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.ny-result__scene {
+  position: relative;
+  align-self: stretch;
+  min-height: 0;
+}
+.ny-result__tree {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 8%;
+  width: 84%;
+  height: 96%;
+}
+.ny-result__gesture {
+  position: absolute;
+  z-index: 1;
+  width: 33.2%;
+  height: auto;
+  bottom: 8.6%;
+  left: 6.5%;
+}
+.ny-result__pair {
+  position: absolute;
+  z-index: 3;
+  width: 58%;
+  height: auto;
+  bottom: 1%;
+  right: -0.4%;
+}
+.ny-result__mobile-person {
+  display: none;
+}
+.ny-share,
+.ny-copy-fallback,
+.ny-share__status {
+  animation: ny-open 300ms ease-out both;
+}
+@keyframes ny-open {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+.ny-share {
+  position: absolute;
+  z-index: 10;
+  bottom: -41px;
+  right: 3px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 8px;
+  background: white;
+  box-shadow: 0 6px 24px #25164526;
+}
+.ny-share::before {
+  content: "";
+  position: absolute;
+  right: 65px;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  transform: rotate(45deg);
+  background: white;
+}
+.ny-share a,
+.ny-share button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  min-height: 36px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ny-purple);
+}
+.ny-share a:hover,
+.ny-share button:hover {
+  background: #f0ebfb;
+}
+.ny-share__status,
+.ny-share.is-copied > a,
+.ny-share.is-copied > button {
+  display: none;
+}
+.ny-share.is-copied .ny-share__status {
+  display: block;
+  padding: 8px;
+  color: var(--ny-purple);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.ny-copy-fallback {
+  position: fixed;
+  z-index: 50;
+  inset: auto 20px 20px;
+  max-width: 600px;
+  margin: auto;
+  border-radius: 12px;
+  padding: 20px;
+  background: white;
+  color: var(--ny-purple);
+  box-shadow: 0 10px 50px #25164555;
+}
+.ny-copy-fallback label {
+  display: block;
+  font-size: 16px;
+}
+.ny-copy-fallback input {
+  width: 100%;
+  margin-top: 12px;
+  border: 1px solid var(--ny-purple);
+  padding: 12px;
+  color: #382569;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+}
+.ny-copy-fallback button {
+  margin-top: 12px;
+  border: 0;
+  padding: 10px 16px;
+  color: white;
+  background: var(--ny-purple);
+}
+
+.ny-snow,
+.ny-garlands {
+  position: fixed;
+  z-index: 12;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ny-snow {
+  z-index: 14;
+}
+.ny-snow > span {
+  position: absolute;
+  top: -16px;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  opacity: var(--opacity);
+  border-radius: 50%;
+  background: #fff;
+  animation: ny-snowfall var(--duration) var(--delay) linear infinite;
+}
+.ny-garland {
+  position: absolute;
+}
+.ny-light-filters {
+  position: absolute;
+}
+.ny-garland > img {
+  display: block;
+}
+.ny-garland > .ny-garland__shine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  filter: var(--ny-color-filter) brightness(1.7) blur(4px);
+  mix-blend-mode: screen;
+  animation: ny-garland-shine 4.8s ease-in-out infinite;
+}
+.ny-garland > .ny-garland__shine--cream {
+  animation-delay: -2.4s;
+}
+.ny-garland--top {
+  right: calc(-65.87px * var(--ny-garland-scale));
+  top: calc(-71px * var(--ny-garland-scale));
+  transform-origin: right top;
+  transform: scale(var(--ny-garland-scale));
+}
+.ny-garland--bottom {
+  /* Preserve the original anchor while the SVG continues below its former crop. */
+  width: 1008px;
+  height: 259px;
+  left: 0;
+  bottom: 0;
+  transform-origin: left bottom;
+  transform: scale(var(--ny-garland-scale));
+}
+.ny-garland--questions-top,
+.ny-garland--questions-bottom {
+  display: none;
+}
+.new-year:is([data-stage="question"], [data-stage="tree"]) {
+  .ny-garland--top,
+  .ny-garland--bottom {
+    display: none;
+  }
+  .ny-garland--questions-top,
+  .ny-garland--questions-bottom {
+    display: block;
+  }
+}
+.ny-garland--questions-top {
+  top: 0;
+  right: 0;
+  transform-origin: right top;
+  transform: scale(calc(0.5 * var(--ny-garland-scale)));
+}
+.new-year[data-stage="gift"] {
+  .ny-garland--bottom {
+    display: none;
+  }
+  .ny-garland--questions-bottom {
+    display: block;
+    left: calc(-73px * var(--ny-garland-scale));
+  }
+}
+.ny-garland--questions-bottom {
+  bottom: 0;
+  left: 0;
+  transform-origin: left bottom;
+  transform: scale(calc(0.5 * var(--ny-garland-scale)));
+}
+.ny-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.ny-noscript {
+  position: fixed;
+  z-index: 50;
+  bottom: 15px;
+  left: 15px;
+  right: 15px;
+  padding: 16px;
+  background: white;
+  color: var(--ny-purple);
+}
+
+@keyframes ny-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes ny-postcard-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-1deg);
+  }
+}
+@keyframes ny-snowfall {
+  to {
+    transform: translate3d(var(--drift), calc(100svh + 32px), 0);
+  }
+}
+@keyframes ny-page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ny-frost-in {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+@keyframes ny-garland-shine {
+  0%,
+  100% {
+    opacity: 0.08;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+.new-year.is-inactive * {
+  animation-play-state: paused !important;
+}
+
+@media (min-width: 1441px) {
+  .ny-intro__copy {
+    max-width: 48%;
+  }
+}
+@media (min-width: 768px) and (max-width: 1399px) {
+  .ny-tree-scene[data-question] {
+    width: min(660px, 72vw, calc((100svh - 204px) * 660 / 690));
+  }
+  .ny-tree-screen:has(.ny-tree-scene[data-question]) .ny-button {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    margin-top: 24px;
+  }
+}
+@media (min-width: 768px) and (max-height: 760px) {
+  .ny-question {
+    padding-top: 95px;
+    padding-bottom: 50px;
+  }
+  .ny-question h1 {
+    font-size: 34px;
+    margin-top: 25px;
+  }
+  .ny-choices {
+    margin-top: 30px;
+    gap: 40px;
+  }
+  .ny-choice-float {
+    width: min(calc(var(--ny-stage-width) * 0.208334), 45svh);
+  }
+  .ny-choice__caption {
+    min-height: 84px;
+    padding: 16px 10px 10px;
+    font-size: 16px;
+  }
+}
+@media (max-width: 959px) and (min-width: 768px) {
+  .ny-intro {
+    padding-left: 35px;
+  }
+  .ny-intro__copy {
+    max-width: 54%;
+  }
+  .ny-intro h1 {
+    font-size: 45px;
+  }
+  .ny-result__person {
+    left: 0;
+  }
+  .ny-result__card-area {
+    padding-right: 5px;
+  }
+  .ny-postcard-float {
+    width: calc(var(--ny-stage-width) * 0.35);
+  }
+  .ny-postcard__paper {
+    padding-inline: 16px;
+  }
+  .ny-postcard__actions {
+    gap: 8px;
+  }
+  .ny-postcard__actions a,
+  .ny-postcard__actions button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 767px) {
+  .ny-header {
+    top: 24px;
+    left: 20px;
+  }
+  .ny-intro {
+    align-items: flex-end;
+    min-height: max(680px, 100svh);
+    padding: 330px 20px 24px;
+  }
+  .ny-intro__copy {
+    width: 100%;
+    max-width: none;
+  }
+  .ny-intro h1 {
+    max-width: 420px;
+    font-size: clamp(32px, 9.6vw, 42px);
+    line-height: 1.08;
+    letter-spacing: 0;
+  }
+  .ny-intro p {
+    max-width: 450px;
+    margin-top: 20px;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .ny-intro .ny-button {
+    width: 100%;
+    margin-top: 28px;
+  }
+  .ny-backdrop--intro::after {
+    content: "";
+    position: absolute;
+    inset: 38% 0 0;
+    background: linear-gradient(0deg, #3b286f80, transparent);
+  }
+  .ny-backdrop--intro img {
+    object-position: 68.6% center;
+  }
+  .ny-button {
+    min-height: 56px;
+    padding: 16px 28px;
+    font-size: 16px;
+  }
+  .ny-question {
+    min-height: 100svh;
+    padding: 89px 20px 32px;
+  }
+  .ny-progress {
+    gap: 7px;
+  }
+  .ny-progress li {
+    width: 14px;
+    height: 14px;
+    font-size: 11px;
+  }
+  .ny-question h1 {
+    max-width: 360px;
+    margin-top: 12px;
+    font-size: 26px;
+    line-height: 1.1;
+  }
+  .ny-choices {
+    flex-direction: column;
+    gap: 0;
+    max-width: 380px;
+    margin-top: 30px;
+    padding: 0 23px 0 8px;
+  }
+  .ny-choice-float {
+    align-self: flex-start;
+    width: 205px;
+    max-width: 78%;
+  }
+  .ny-choice-float:nth-child(2) {
+    align-self: flex-end;
+    margin-top: 8px;
+    padding-top: 0;
+  }
+  .ny-choice {
+    --card-tilt: -5deg;
+    border-width: 6px;
+  }
+  .ny-choice-float:nth-child(2) .ny-choice {
+    --card-tilt: 5deg;
+  }
+  .ny-choice__picture {
+    aspect-ratio: 852 / 535;
+  }
+  .ny-choice__caption {
+    min-height: 65px;
+    padding: 12px 9px 10px;
+    font-size: 14px;
+  }
+  .ny-tree-screen {
+    justify-content: center;
+    min-height: max(590px, 100svh);
+    padding: 110px 20px 60px;
+  }
+  .ny-tree-scene {
+    width: min(100%, 450px);
+    height: min(69svh, 550px);
+    min-height: 440px;
+  }
+  .ny-tree-scene[data-question] {
+    width: min(78vw, 450px);
+    min-height: 0;
+  }
+  .ny-tree-scene[data-question="2"],
+  .ny-tree-scene[data-question="3"] {
+    width: min(70vw, 450px);
+    right: 3vw;
+  }
+
+  .ny-tree-screen .ny-button {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    margin-top: 36px;
+    min-width: 230px;
+  }
+  .ny-result {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 40px;
+    width: 100%;
+    height: auto;
+    min-height: 100svh;
+    padding: 82px 20px 20px;
+  }
+  .ny-result__card-area {
+    min-width: 0;
+    padding: 0;
+    display: block;
+  }
+  .ny-postcard-float {
+    width: min(100%, 370px);
+    margin: 0 auto;
+  }
+  .ny-postcard {
+    padding: 4px;
+    border-width: 2px;
+  }
+  .ny-postcard__paper {
+    min-height: 0;
+    padding: 18px 16px 10px;
+  }
+  .ny-postcard__paper h1 {
+    font-size: 18px;
+  }
+  .ny-postcard__paper p {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+  .ny-postcard__actions {
+    gap: 10px;
+    padding-top: 22px;
+  }
+  .ny-postcard__actions a,
+  .ny-postcard__actions button {
+    font-size: clamp(12px, 3.7vw, 14px);
+  }
+  .ny-result__person {
+    display: none;
+  }
+  .ny-result__scene {
+    justify-self: center;
+    height: auto;
+    width: calc(100% + 40px);
+    max-width: none;
+    aspect-ratio: 8 / 11;
+  }
+  .ny-result__gesture {
+    left: 0;
+    width: 36%;
+    bottom: 0;
+  }
+  .ny-result__pair {
+    width: 58%;
+    right: 0;
+    bottom: 0;
+  }
+  .ny-result__mobile-person {
+    display: block;
+    position: absolute;
+    z-index: 4;
+    width: 45%;
+    height: auto;
+    bottom: -20px;
+    left: 0;
+  }
+  .ny-restart {
+    font-size: 13px;
+  }
+  .ny-garland--top {
+    right: -42px;
+    top: -46px;
+    transform: scale(0.65);
+  }
+  .ny-garland--bottom {
+    transform: scale(0.55);
+  }
+  .new-year[data-stage="intro"] .ny-garlands {
+    display: none;
+  }
+  .ny-garland--questions-top,
+  .ny-garland--questions-bottom {
+    transform: scale(0.345);
+  }
+  .new-year[data-stage="gift"] {
+    .ny-garland--top {
+      display: none;
+    }
+    .ny-garland--questions-top {
+      display: block;
+    }
+  }
+  .ny-snow > span:nth-child(n + 81) {
+    display: none;
+  }
+}
+@media (min-width: 768px) and (max-height: 700px) {
+  .ny-result .ny-postcard-float {
+    zoom: min(1, calc(100svh / 650px));
+  }
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  .ny-result {
+    padding-top: 72px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .new-year,
+  .new-year *,
+  .new-year *::before,
+  .new-year *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .ny-choice-float,
+  .ny-postcard-float {
+    transform: none;
+  }
+  .ny-postcard-float {
+    rotate: -1deg;
+  }
+  .ny-snow {
+    display: none;
+  }
+  .ny-garland__shine {
+    opacity: 0;
+  }
+}

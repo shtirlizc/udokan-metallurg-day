@@ -1,0 +1,36 @@
+---
+import { newYearQuestions } from "../../data/new-year";
+import { withBase } from "../../utils/paths";
+
+interface Props {
+  class?: string;
+}
+
+const asset = (name: string) => withBase(`/new-year/ornaments/${name}.webp`);
+---
+
+<div class:list={["ny-decorated-tree", Astro.props.class]}>
+  <img
+    src={asset("base")}
+    width="1230"
+    height="1626"
+    alt="Новогодняя ёлка Удокана"
+  />
+  {
+    newYearQuestions.map((question, questionIndex) =>
+      question.answers.map((answer, answerIndex) => (
+        <img
+          src={asset(answer.image)}
+          width="1230"
+          height="1626"
+          alt=""
+          decoding="async"
+          data-ny-ornament={answer.image}
+          data-ny-ornament-question={questionIndex}
+          data-ny-ornament-answer={answerIndex}
+          hidden
+        />
+      )),
+    )
+  }
+</div>

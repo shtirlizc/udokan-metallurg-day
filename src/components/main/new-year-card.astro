@@ -1,0 +1,96 @@
+---
+import Tag from "../tag.astro";
+import { withBase } from "../../utils/paths";
+---
+
+<a class="holiday" href={withBase("/новый-год/")} data-tile-reveal>
+  <picture>
+    <source
+      media="(width < 700px)"
+      srcset={withBase("/new-year/card-mobile.webp")}
+    />
+    <img
+      src={withBase("/new-year/card-standard.webp")}
+      srcset={`${withBase("/new-year/card-standard.webp")} 1440w, ${withBase("/new-year/card-desktop.webp")} 2880w`}
+      sizes="100vw"
+      alt=""
+    />
+  </picture>
+  <ul>
+    <Tag color="#C8FF00">Спецпроект</Tag>
+    <Tag color="#FF4400" textColor="light">Новинка</Tag>
+  </ul>
+  <h2>Новый год уже<br />на Удокане!</h2>
+</a>
+
+<style>
+  .holiday {
+    display: block;
+    position: relative;
+    container-type: inline-size;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    color: white;
+    background: #422974;
+    text-decoration: none;
+  }
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  ul {
+    position: absolute;
+    top: 5.3%;
+    left: 3.2%;
+    display: flex;
+    gap: 1.39cqw;
+    padding: 0;
+    margin: 0;
+  }
+  h2 {
+    position: absolute;
+    top: 29.6%;
+    left: 3.9%;
+    font:
+      700 6.945cqw/1 var(--font-bebas-neue-cyrillic),
+      sans-serif;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  @media (width < 700px) {
+    .holiday {
+      aspect-ratio: 752 / 1058;
+    }
+    ul {
+      top: 4%;
+      left: 5%;
+      gap: 8px;
+    }
+    ul :global(.tag) {
+      height: 30px;
+      font-size: 12px;
+    }
+    h2 {
+      top: auto;
+      bottom: 6%;
+      left: 5%;
+      font-size: 14cqw;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    img {
+      transform: scale(1.06);
+      transition: transform calc(1.5 * var(--transition-long))
+        var(--transition-f);
+    }
+    .is-tile-visible img {
+      transform: scale(1);
+    }
+    .is-tile-visible:is(:hover, :focus-visible) img {
+      transform: scale(1.03);
+    }
+  }
+</style>
