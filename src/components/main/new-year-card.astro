@@ -1,4 +1,7 @@
 ---
+import mobileCover from "../../assets/new-year/card-mobile.webp?url";
+import standardCover from "../../assets/new-year/card-standard.webp?url";
+import desktopCover from "../../assets/new-year/card-desktop.webp?url";
 import Tag from "../tag.astro";
 import { withBase } from "../../utils/paths";
 ---
@@ -7,11 +10,11 @@ import { withBase } from "../../utils/paths";
   <picture>
     <source
       media="(width < 700px)"
-      srcset={withBase("/new-year/card-mobile.webp")}
+      srcset={mobileCover}
     />
     <img
-      src={withBase("/new-year/card-standard.webp")}
-      srcset={`${withBase("/new-year/card-standard.webp")} 1440w, ${withBase("/new-year/card-desktop.webp")} 2880w`}
+      src={standardCover}
+      srcset={`${standardCover} 1440w, ${desktopCover} 2880w`}
       sizes="100vw"
       alt=""
     />
@@ -104,10 +107,6 @@ import { withBase } from "../../utils/paths";
       height: 2.78cqw;
       padding-inline: 0.7cqw;
       font-size: 0.98cqw;
-    }
-    /* The desktop artwork includes the orange badge. */
-    ul :global(.tag:last-child) {
-      opacity: 0;
     }
   }
   @media (width < 700px) {
