@@ -231,7 +231,7 @@ body:has([data-new-year]) {
   color: var(--ny-purple);
 }
 .ny-progress li.is-done {
-  background: #ffdd7ab3;
+  background: #d3c4f4;
   color: #59458d;
 }
 .ny-question h1 {
@@ -301,7 +301,7 @@ body:has([data-new-year]) {
   width: 65%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #d3c4f4;
+  background: #d3c4f473;
   filter: blur(24px);
   pointer-events: none;
 }
@@ -361,6 +361,9 @@ body:has([data-new-year]) {
 .ny-decorated-tree > [data-ny-ornament-question="2"] {
   z-index: 1;
 }
+.ny-decorated-tree > [data-ny-ornament="star"] {
+  top: 1.8%;
+}
 .ny-tree-scene__characters {
   position: absolute;
   inset: 0;
@@ -387,7 +390,7 @@ body:has([data-new-year]) {
   z-index: 13;
 }
 .ny-tree-scene[data-question] {
-  width: min(660px, 72vw, calc((100svh - 120px) * 660 / 690));
+  width: min(900px, 46vw, calc((100svh - 120px) * 660 / 690));
   height: auto;
   aspect-ratio: 660 / 690;
 
@@ -440,10 +443,14 @@ body:has([data-new-year]) {
   display: block;
 }
 .ny-third-pair {
-  left: -3%;
+  left: -3.4%;
   top: 13.5%;
   width: 127%;
   z-index: 1;
+}
+.ny-third-front {
+  z-index: 3;
+  clip-path: inset(0 0 47% 0);
 }
 .ny-fourth-worker {
   left: -2.3%;
@@ -479,7 +486,8 @@ body:has([data-new-year]) {
 .ny-fifth-yellow-front {
   width: 54.25%;
   z-index: 3;
-  clip-path: inset(0 0 0 55%);
+  /* Only the hand, forearm and bow pass in front of the branches. */
+  clip-path: polygon(72% 21%, 100% 21%, 100% 55%, 61% 55%, 61% 37%);
 }
 .ny-fifth-right {
   left: 58%;
@@ -570,7 +578,6 @@ body:has([data-new-year]) {
 }
 .ny-result__card-area {
   position: relative;
-  z-index: 13;
   display: flex;
   justify-content: flex-end;
   align-items: center;
@@ -580,7 +587,8 @@ body:has([data-new-year]) {
 }
 .ny-postcard-float {
   position: relative;
-  z-index: 3;
+  container-type: inline-size;
+  z-index: 13;
   width: calc(var(--ny-stage-width) * 0.2875);
   animation: ny-postcard-float 7s ease-in-out infinite;
 }
@@ -591,16 +599,16 @@ body:has([data-new-year]) {
 .ny-postcard {
   position: relative;
   margin: 0;
-  padding: 5px;
-  border: 3px solid #ffc400;
-  border-radius: 50% 50% 0 0 / 29% 29% 0 0;
+  padding: 1.5cqw;
+  border: max(3px, 1cqw) solid #ffc400;
+  border-radius: 50cqw 50cqw 0 0;
   background: #564195;
   color: var(--ny-purple);
 }
 .ny-postcard__art {
-  aspect-ratio: 414 / 286;
+  aspect-ratio: 310 / 210;
   overflow: hidden;
-  border-radius: 50% 50% 0 0 / 69% 69% 0 0;
+  border-radius: 50cqw 50cqw 0 0;
 }
 .ny-postcard__image {
   display: block;
@@ -612,12 +620,26 @@ body:has([data-new-year]) {
   display: flex;
   flex-direction: column;
   min-height: calc(var(--ny-stage-width) * 0.1945);
-  margin: -1px 3% 3%;
-  padding: 24px 36px 10px;
+  /* The 1242px artwork has a 36px inset and an 18px white frame. */
+  margin: -1px calc(100% * 36 / 1242) 3%;
+  padding: 8cqw 6cqw 10px;
   text-align: center;
   background: white;
 }
+.ny-postcard__paper::before {
+  content: "";
+  position: absolute;
+  inset: auto calc(100% * 18 / 1170) calc(100% - 1px);
+  height: 2.5cqw;
+  background: radial-gradient(
+      circle at 50% 100%,
+      white 1.6cqw,
+      transparent 1.8cqw
+    )
+    center bottom / calc(100% / 22) 100% repeat-x;
+}
 .ny-postcard__paper h1 {
+  margin-top: auto;
   text-wrap: balance;
   font-size: clamp(16px, calc(var(--ny-stage-width) / 72), 27px);
   line-height: 1.2;
@@ -632,7 +654,7 @@ body:has([data-new-year]) {
 .ny-postcard__actions {
   position: relative;
   display: flex;
-  gap: 14px;
+  gap: min(3cqw, 14px);
   align-items: center;
   justify-content: center;
   min-height: 58px;
@@ -643,7 +665,7 @@ body:has([data-new-year]) {
 .ny-postcard__actions a,
 .ny-postcard__actions button {
   display: inline-flex;
-  gap: 7px;
+  gap: min(1.5cqw, 7px);
   align-items: center;
   justify-content: center;
   min-height: 38px;
@@ -651,7 +673,7 @@ body:has([data-new-year]) {
   padding: 0;
   color: var(--ny-purple);
   background: transparent;
-  font-size: 14px;
+  font-size: clamp(12px, 4cqw, 14px);
   white-space: nowrap;
 }
 .ny-postcard__actions a:hover,
@@ -674,7 +696,7 @@ body:has([data-new-year]) {
 .ny-restart {
   display: block;
   min-height: 44px;
-  margin: 16px auto 0;
+  margin: 34px auto 0;
   padding: 8px 12px;
   border: 0;
   border-radius: 100px;
@@ -727,11 +749,17 @@ body:has([data-new-year]) {
     translate: 0 -6px;
   }
 }
+.ny-share-anchor {
+  position: relative;
+  display: flex;
+}
 .ny-share {
   position: absolute;
   z-index: 10;
-  bottom: -41px;
-  right: 3px;
+  top: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
   display: flex;
   align-items: center;
   gap: 3px;
@@ -742,7 +770,7 @@ body:has([data-new-year]) {
 .ny-share::before {
   content: "";
   position: absolute;
-  right: 65px;
+  left: calc(50% - 7px);
   top: -7px;
   width: 14px;
   height: 14px;
@@ -987,9 +1015,18 @@ body:has([data-new-year]) {
     max-width: 48%;
   }
 }
-@media (min-width: 768px) and (max-width: 1399px) {
+@media (min-width: 1200px) {
   .ny-tree-scene[data-question] {
-    width: min(660px, 72vw, calc((100svh - 204px) * 660 / 690));
+    /* Keep the rightmost worker clear of the next button. */
+    right: max(0px, 275px - 18.72vw);
+  }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .ny-tree-screen {
+    padding-top: 60px;
+  }
+  .ny-tree-scene[data-question] {
+    width: min(70vw, calc((100svh - 164px) * 660 / 690));
   }
   .ny-tree-screen:has(.ny-tree-scene[data-question]) .ny-button {
     position: relative;
@@ -1001,7 +1038,7 @@ body:has([data-new-year]) {
 @media (min-width: 768px) and (max-height: 760px) {
   .ny-question {
     padding-top: 95px;
-    padding-bottom: 50px;
+    padding-bottom: min(50px, 7svh);
   }
   .ny-question h1 {
     font-size: 34px;
@@ -1155,13 +1192,13 @@ body:has([data-new-year]) {
     min-height: 440px;
   }
   .ny-tree-scene[data-question] {
-    width: min(78vw, 450px);
+    width: min(81vw, 490px);
     min-height: 0;
   }
   .ny-tree-scene[data-question="2"],
   .ny-tree-scene[data-question="3"] {
-    width: min(70vw, 450px);
-    right: 3vw;
+    width: min(75vw, 490px);
+    right: 4vw;
   }
 
   .ny-tree-screen .ny-button {
@@ -1189,13 +1226,9 @@ body:has([data-new-year]) {
     width: min(100%, 370px);
     margin: 0 auto;
   }
-  .ny-postcard {
-    padding: 4px;
-    border-width: 2px;
-  }
   .ny-postcard__paper {
     min-height: 0;
-    padding: 18px 16px 10px;
+    padding: 8cqw 5cqw 10px;
   }
   .ny-postcard__paper h1 {
     font-size: 18px;
@@ -1203,14 +1236,6 @@ body:has([data-new-year]) {
   .ny-postcard__paper p {
     margin-top: 12px;
     font-size: 14px;
-  }
-  .ny-postcard__actions {
-    gap: 10px;
-    padding-top: 22px;
-  }
-  .ny-postcard__actions a,
-  .ny-postcard__actions button {
-    font-size: clamp(12px, 3.7vw, 14px);
   }
   .ny-result__person {
     display: none;

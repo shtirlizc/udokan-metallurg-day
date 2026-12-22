@@ -16,6 +16,15 @@ import { withBase } from "../../utils/paths";
       alt=""
     />
   </picture>
+  <div class="snow" aria-hidden="true">
+    {
+      Array.from({ length: 32 }, (_, i) => (
+        <span
+          style={`left:${(i * 37 + 1) % 100}%; --size:${2 + (i % 4)}px; --duration:${7 + (i % 5)}s; --delay:-${(i * 2.73) % (7 + (i % 5))}s; --drift:${((i % 5) - 2) * 7}px`}
+        />
+      ))
+    }
+  </div>
   <ul>
     <Tag color="#C8FF00">Спецпроект</Tag>
     <Tag color="#FF4400" textColor="light">Новинка</Tag>
@@ -40,6 +49,36 @@ import { withBase } from "../../utils/paths";
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  .snow {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .snow {
+      display: block;
+    }
+    .snow span {
+      position: absolute;
+      top: -6px;
+      height: calc(100% + 6px);
+      width: var(--size);
+      background: radial-gradient(
+          circle closest-side,
+          #ffffffe0 70%,
+          transparent
+        )
+        top / var(--size) var(--size) no-repeat;
+      animation: card-snow var(--duration) linear var(--delay) infinite;
+    }
+  }
+  @keyframes card-snow {
+    to {
+      transform: translate(var(--drift), 100%);
+    }
   }
   ul {
     position: absolute;
