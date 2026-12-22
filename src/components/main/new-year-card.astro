@@ -18,9 +18,9 @@ import { withBase } from "../../utils/paths";
   </picture>
   <div class="snow" aria-hidden="true">
     {
-      Array.from({ length: 32 }, (_, i) => (
+      Array.from({ length: 64 }, (_, i) => (
         <span
-          style={`left:${(i * 37 + 1) % 100}%; --size:${2 + (i % 4)}px; --duration:${7 + (i % 5)}s; --delay:-${(i * 2.73) % (7 + (i % 5))}s; --drift:${((i % 5) - 2) * 7}px`}
+          style={`left:${(i * 37 + 1) % 100}%; --size:${3 + (i % 7)}px; --duration:${7 + (i % 5)}s; --delay:-${(i * 2.73) % (7 + (i % 5))}s; --drift:${((i % 5) - 2) * 7}px`}
         />
       ))
     }
@@ -63,8 +63,8 @@ import { withBase } from "../../utils/paths";
     }
     .snow span {
       position: absolute;
-      top: -6px;
-      height: calc(100% + 6px);
+      top: calc(-1 * var(--size));
+      height: calc(100% + var(--size));
       width: var(--size);
       background: radial-gradient(
           circle closest-side,
@@ -99,7 +99,24 @@ import { withBase } from "../../utils/paths";
     text-transform: uppercase;
     margin: 0;
   }
+  @media (width >= 700px) {
+    ul :global(.tag) {
+      height: 2.78cqw;
+      padding-inline: 0.7cqw;
+      font-size: 0.98cqw;
+    }
+    /* The desktop artwork includes the orange badge. */
+    ul :global(.tag:last-child) {
+      opacity: 0;
+    }
+  }
   @media (width < 700px) {
+    picture::after {
+      content: "";
+      position: absolute;
+      inset: 45% 0 0;
+      background: linear-gradient(transparent, #24134edb);
+    }
     .holiday {
       aspect-ratio: 752 / 1058;
     }
@@ -119,7 +136,7 @@ import { withBase } from "../../utils/paths";
       font-size: 14cqw;
     }
   }
-  @media (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) and (width < 700px) {
     img {
       transform: scale(1.06);
       transition: transform calc(1.5 * var(--transition-long))
