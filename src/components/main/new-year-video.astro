@@ -1,0 +1,18 @@
+---
+import { withBase } from "../../utils/paths";
+import VideoBlock from "../video-block.astro";
+import desktopBackground from "./assets/new-year-video-desktop.webp";
+import mobileBackground from "./assets/new-year-video-mobile.webp";
+---
+
+<VideoBlock
+  id="new-year"
+  title={`Новогодний\nанимационный ролик`}
+  video={{
+    mobile: withBase("/video/new-year-mobile.mp4"),
+    desktop: withBase("/video/new-year-desktop.mp4"),
+  }}
+  dialogLabel="Новогодний анимационный ролик"
+  bg={{ mobile: mobileBackground.src, desktop: desktopBackground.src }}
+  shadedCover
+/>
